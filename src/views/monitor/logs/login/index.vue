@@ -87,7 +87,11 @@ const {
 
     <PureTableBar title="登录日志" :columns="columns" @refresh="onSearch">
       <template #buttons>
-        <el-popconfirm title="确定要删除所有日志数据吗？" @confirm="clearAll">
+        <el-popconfirm
+          v-perms="['monitor:logininfor:remove']"
+          title="确定要删除所有日志数据吗？"
+          @confirm="clearAll"
+        >
           <template #reference>
             <el-button type="danger" :icon="useRenderIcon(Delete)">
               清空日志
@@ -112,7 +116,11 @@ const {
               取消选择
             </el-button>
           </div>
-          <el-popconfirm title="是否确认删除?" @confirm="onbatchDel">
+          <el-popconfirm
+            v-perms="['monitor:logininfor:remove']"
+            title="是否确认删除?"
+            @confirm="onbatchDel"
+          >
             <template #reference>
               <el-button type="danger" text class="mr-1!"> 批量删除 </el-button>
             </template>
