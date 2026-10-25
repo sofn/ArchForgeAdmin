@@ -112,6 +112,9 @@ const onLogin = async (formEl: FormInstance | undefined) => {
     if (valid) {
       loading.value = true;
       // prod rejects a password it cannot decrypt; non-prod servers offer no key and accept it as typed
+      if (!rsaPublicKey.value) {
+        await loadLoginConfig().catch(() => undefined);
+      }
       const password = await encryptPassword(
         ruleForm.password,
         rsaPublicKey.value
