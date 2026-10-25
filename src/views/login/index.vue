@@ -20,6 +20,7 @@ import { useUserStoreHook } from "@/store/modules/user";
 import { initRouter, getTopMenu } from "@/router/utils";
 import { bg, avatar, illustration } from "./utils/static";
 import { getCaptcha, getLoginConfig } from "@/api/user";
+import { encryptPassword } from "@/utils/passwordCipher";
 import { ref, toRaw, reactive, watch, computed, onMounted } from "vue";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import { useTranslationLang } from "@/layout/hooks/useTranslationLang";
@@ -49,6 +50,8 @@ const currentPage = computed(() => {
 });
 
 const isCaptchaOn = ref(false);
+/** server-admin's RSA public key (getConfig); the login password is encrypted with it. */
+const rsaPublicKey = ref<string | null>(null);
 const captchaImg = ref("");
 const captchaCodeKey = ref("");
 
@@ -67,6 +70,7 @@ async function loadLoginConfig() {
   const { code, data } = await getLoginConfig();
   if (code === 0) {
     isCaptchaOn.value = data.isCaptchaOn ?? false;
+    rsaPublicKey.value = data.rsaPublicKey ?? null;
   }
   if (isCaptchaOn.value) {
     await loadCaptcha();
@@ -104,13 +108,18 @@ const ruleForm = reactive({
 
 const onLogin = async (formEl: FormInstance | undefined) => {
   if (!formEl) return;
-  await formEl.validate(valid => {
+  await formEl.validate(async valid => {
     if (valid) {
       loading.value = true;
+      // prod rejects a password it cannot decrypt; non-prod servers offer no key and accept it as typed
+      const password = await encryptPassword(
+        ruleForm.password,
+        rsaPublicKey.value
+      );
       useUserStoreHook()
         .loginByUsername({
           username: ruleForm.username,
-          password: ruleForm.password,
+          password,
           captchaCode: ruleForm.verifyCode,
           captchaCodeKey: captchaCodeKey.value
         })
