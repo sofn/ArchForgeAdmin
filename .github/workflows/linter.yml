@@ -55,6 +55,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: SDK sync check (generated types must match the contract)
         run: |
           pnpm gen:api
@@ -70,7 +73,6 @@ jobs:
 
       - name: Start Lint Code
         run: |
-          pnpm install --no-frozen-lockfile
           pnpm lint
           pnpm typecheck
         env:

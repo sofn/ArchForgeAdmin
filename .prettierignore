@@ -1,0 +1,3 @@
+# Generated contract types — keep exact generator output so SDK sync checks match without formatting churn.
+src/types/schema.d.ts
+src/types/enums.generated.ts

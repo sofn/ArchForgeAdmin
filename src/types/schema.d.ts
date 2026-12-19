@@ -4,7455 +4,7438 @@
  */
 
 export interface paths {
-  "/admin/auth/captchaImage": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get captcha img */
-    get: operations["getCaptchaImg"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/get-async-routes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * 获取异步路由
-     * @description 兼容vue-pure-admin前端的路由获取接口
-     */
-    get: operations["getAsyncRoutes"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/getConfig": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取系统配置 */
-    get: operations["getConfig"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/getLoginUserInfo": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取当前登录用户信息 */
-    get: operations["getLoginUserInfo"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/getRouters": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * 获取用户对应的菜单路由
-     * @description 用于动态生成路由
-     */
-    get: operations["getRouters"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 登录 */
-    post: operations["login"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/logout": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 退出登录 */
-    post: operations["logout"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/auth/refresh-token": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 刷新令牌 */
-    post: operations["refreshToken"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/chat/config": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** LLM 配置状态（不含密钥） */
-    get: operations["config"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/chat/sessions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 会话列表 */
-    get: operations["sessions"];
-    put?: never;
-    /** 新建会话 */
-    post: operations["createSession"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/chat/sessions/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** 删除会话 */
-    delete: operations["delete_5"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/chat/sessions/{id}/messages": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 会话消息 */
-    get: operations["messages"];
-    put?: never;
-    /** 发送消息（SSE：delta / done / error） */
-    post: operations["send"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** List 3 */
-    post: operations["list_3"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Create 3 */
-    post: operations["create_3"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Delete 3 */
-    post: operations["delete_3"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update 4 */
-    put: operations["update_4"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article/{id}/offline": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Offline */
-    post: operations["offline"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/article/{id}/publish": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Publish */
-    post: operations["publish"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/category": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** List 2 */
-    post: operations["list_2"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/category/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Create 2 */
-    post: operations["create_2"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/category/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Delete 2 */
-    post: operations["delete_2"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/category/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update 3 */
-    put: operations["update_3"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/cms/file/upload": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Upload markdown image */
-    post: operations["uploadMarkdownImage"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/config": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取参数列表 */
-    post: operations["getConfigList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/config/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建参数 */
-    post: operations["createConfig"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/config/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除参数 */
-    post: operations["deleteConfig"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/config/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新参数 */
-    put: operations["updateConfig"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dashboard/metrics": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 仪表盘指标 */
-    get: operations["metrics"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dashboard/recent-activities": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 最近动态 */
-    get: operations["recentActivities"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dashboard/todo": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 待办聚合 */
-    get: operations["todo"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dashboard/trends": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 仪表盘趋势 */
-    get: operations["trends"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dept": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取全量部门列表 */
-    post: operations["getDeptList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dept/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建部门 */
-    post: operations["createDept"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dept/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除部门 */
-    post: operations["deleteDept"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/dept/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新部门 */
-    put: operations["updateDept"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/file": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取文件列表 */
-    get: operations["listFiles"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/file/download/{fileId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 下载文件 */
-    get: operations["downloadFile"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/file/upload": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 上传文件 */
-    post: operations["uploadFile"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/file/upload-image": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 上传图片（头像等） */
-    post: operations["uploadImage"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/file/{fileId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** 删除文件 */
-    delete: operations["deleteFile"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/idempotent/token": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Token */
-    get: operations["token"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/login-log": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取登录日志列表 */
-    post: operations["getLoginLogsList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/login-log/clear": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 清空登录日志 */
-    post: operations["clearLoginLogs"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/login-log/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除登录日志 */
-    post: operations["deleteLoginLog"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/menu": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取全量菜单列表 */
-    post: operations["getMenuList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/menu/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建菜单 */
-    post: operations["createMenu"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/menu/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除菜单 */
-    post: operations["deleteMenu"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/menu/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新菜单 */
-    put: operations["updateMenu"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取元表格列表 */
-    post: operations["list_1"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建元表格 */
-    post: operations["create_1"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/import": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 导入已有物理表 */
-    post: operations["importTable"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/import-preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 预览物理表导入映射 */
-    get: operations["importPreview"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/importable-tables": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 列出可导入的物理表 */
-    get: operations["importableTables"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取元表格详情 */
-    get: operations["detail"];
-    /** 更新元表格（结构变更，columns 必填；仅改元信息用 PATCH） */
-    put: operations["update_2"];
-    post?: never;
-    /** 删除元表格 */
-    delete: operations["delete"];
-    options?: never;
-    head?: never;
-    /** 更新元表格元信息（仅名称/描述/状态，不动表结构） */
-    patch: operations["updateMeta"];
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/copy": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 复制元表格 */
-    post: operations["copy"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/data": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取元表格数据 */
-    post: operations["listData"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/data/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 新增元表格数据 */
-    post: operations["createData"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/data/{dataId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 修改元表格数据 */
-    put: operations["updateData"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/data/{dataId}/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除元表格数据 */
-    post: operations["deleteData"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/delete-check": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 检查删除元表格 */
-    get: operations["deleteCheck"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/export": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 导出元表格数据 */
-    get: operations["export_1"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/export-migration": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 导出元表格 Schema 迁移为 Flyway SQL */
-    get: operations["exportMigration"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/generate": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 生成元表格代码 */
-    post: operations["generate"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/import": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 导入元表格数据 */
-    post: operations["importData"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/migrations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取元表格 Schema 迁移历史 */
-    get: operations["migrations"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/meta-table/{tableCode}/schema-preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 预览 Schema 变更（diff + 违规行数 + DDL，不执行） */
-    post: operations["schemaPreview"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/monitor/cache-info": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 缓存监控信息 */
-    get: operations["getCacheInfo"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/monitor/online-logs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 在线用户列表 */
-    post: operations["getOnlineLogsList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/notice": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取通知公告列表 */
-    post: operations["getNoticeList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/notice/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建通知公告 */
-    post: operations["createNotice"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/notice/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除通知公告 */
-    post: operations["deleteNotice"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/notice/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新通知公告 */
-    put: operations["updateNotice"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/operation-log": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取操作日志列表 */
-    post: operations["getOperationLogsList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/operation-log/clear": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 清空操作日志 */
-    post: operations["clearOperLogs"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/operation-log/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除操作日志 */
-    post: operations["deleteOperLog"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/permission-matrix/menus/tree": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 菜单权限树 */
-    get: operations["menuTree"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/permission-matrix/roles/{roleId}/permissions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 角色已授权菜单 */
-    get: operations["rolePermissions"];
-    /** 保存角色授权 */
-    put: operations["saveRolePermissions"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取角色列表 */
-    post: operations["getRoleList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/all": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取全量角色列表 */
-    get: operations["listAllRoles"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建角色 */
-    post: operations["createRole"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/data-scope": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 更新角色数据权限 */
-    post: operations["updateRoleDataScope"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除角色 */
-    post: operations["deleteRole"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/menu": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取角色权限菜单树 */
-    post: operations["getRoleMenuTree"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/menu-ids": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取角色菜单ID列表 */
-    post: operations["getRoleMenuIds"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/save-menu": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 保存角色菜单权限 */
-    post: operations["saveRoleMenu"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/status": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 更新角色状态 */
-    post: operations["updateRoleStatus"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/role/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新角色 */
-    put: operations["updateRole"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 查询定时任务列表 */
-    get: operations["list_4"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/add": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 新增定时任务 */
-    post: operations["add"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/log": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 查询任务执行日志 */
-    get: operations["logList"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/pause/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 暂停定时任务 */
-    post: operations["pause"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/resume/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 恢复定时任务 */
-    post: operations["resume"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/run/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 立即执行一次 */
-    post: operations["run"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/update/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新定时任务 */
-    put: operations["update_1"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/validate-cron": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 校验 cron 表达式 */
-    post: operations["validateCron"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/scheduler-job/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** 删除定时任务 */
-    delete: operations["delete_4"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/server": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 获取服务器监控信息 */
-    get: operations["getServerInfo"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/system/dict/item/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新字典项 */
-    put: operations["updateItem"];
-    post?: never;
-    /** 删除字典项 */
-    delete: operations["deleteItem"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/system/dict/type": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 字典类型分页列表 */
-    post: operations["listTypes"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/system/dict/type/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建字典类型 */
-    post: operations["createType"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/system/dict/type/{typeId}/item": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建字典项 */
-    post: operations["createItem"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/system/dict/type/{typeKey}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 根据字典编码查询详情及全部项 */
-    get: operations["getTypeByCode"];
-    /** 更新字典类型 */
-    put: operations["updateType"];
-    post?: never;
-    /** 删除字典类型 */
-    delete: operations["deleteType"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取任务列表 */
-    post: operations["list"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 取消任务 */
-    post: operations["cancel"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/complete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 完成任务 */
-    post: operations["complete"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建任务 */
-    post: operations["create"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除任务 */
-    post: operations["delete_1"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/start": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 开始任务 */
-    post: operations["start"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/task/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新任务 */
-    put: operations["update"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取用户列表 */
-    post: operations["getUserList"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/assign-role": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 分配用户角色 */
-    post: operations["assignUserRole"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/create": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 创建用户 */
-    post: operations["createUser"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 删除用户 */
-    post: operations["deleteUser"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/export": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** 导出用户列表为 xlsx */
-    get: operations["export"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/list-role-ids": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 获取用户角色ID列表 */
-    post: operations["listRoleIds"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/reset-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 重置用户密码 */
-    post: operations["resetUserPassword"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/status": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** 更新用户状态 */
-    post: operations["updateUserStatus"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/admin/user/update": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** 更新用户 */
-    put: operations["updateUser"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/articles": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get articles */
-    get: operations["getArticles"];
-    put?: never;
-    /** Create article */
-    post: operations["createArticle"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/articles/{slug}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get article */
-    get: operations["getArticle"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/categories": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get categories */
-    get: operations["getCategories"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/dashboard/metrics": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Web metrics */
-    get: operations["webMetrics"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/file/upload": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Upload */
-    post: operations["upload"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/file/{fileId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Download */
-    get: operations["download"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/forgot-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Forgot password */
-    post: operations["forgotPassword"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/idempotent/token": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Web token */
-    get: operations["webToken"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Web login */
-    post: operations["webLogin"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/logout": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Web logout */
-    post: operations["webLogout"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/notices": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Notices */
-    get: operations["notices"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/operation-logs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Operation logs */
-    get: operations["operationLogs"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/refresh-token": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Web refresh token */
-    post: operations["webRefreshToken"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/register": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Register */
-    post: operations["register"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/reset-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Reset password */
-    post: operations["resetPassword"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/user/articles": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My articles */
-    get: operations["myArticles"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/user/change-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Change password */
-    post: operations["changePassword"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/user/profile": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Profile */
-    get: operations["profile"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/web/verification-code/send": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Send verification code */
-    post: operations["sendVerificationCode"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/admin/auth/captchaImage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get captcha img */
+        get: operations["getCaptchaImg"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/get-async-routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 获取异步路由
+         * @description 兼容vue-pure-admin前端的路由获取接口
+         */
+        get: operations["getAsyncRoutes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/getConfig": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取系统配置 */
+        get: operations["getConfig"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/getLoginUserInfo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取当前登录用户信息 */
+        get: operations["getLoginUserInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/getRouters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 获取用户对应的菜单路由
+         * @description 用于动态生成路由
+         */
+        get: operations["getRouters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 登录 */
+        post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 退出登录 */
+        post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/auth/refresh-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 刷新令牌 */
+        post: operations["refreshToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/chat/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** LLM 配置状态（不含密钥） */
+        get: operations["config"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/chat/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 会话列表 */
+        get: operations["sessions"];
+        put?: never;
+        /** 新建会话 */
+        post: operations["createSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/chat/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** 删除会话 */
+        delete: operations["delete_5"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/chat/sessions/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 会话消息 */
+        get: operations["messages"];
+        put?: never;
+        /** 发送消息（SSE：delta / done / error） */
+        post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** List 3 */
+        post: operations["list_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create 3 */
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Delete 3 */
+        post: operations["delete_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update 4 */
+        put: operations["update_4"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article/{id}/offline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Offline */
+        post: operations["offline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/article/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish */
+        post: operations["publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/category": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** List 2 */
+        post: operations["list_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/category/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create 2 */
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/category/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Delete 2 */
+        post: operations["delete_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/category/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update 3 */
+        put: operations["update_3"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/cms/file/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload markdown image */
+        post: operations["uploadMarkdownImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取参数列表 */
+        post: operations["getConfigList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/config/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建参数 */
+        post: operations["createConfig"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/config/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除参数 */
+        post: operations["deleteConfig"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/config/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新参数 */
+        put: operations["updateConfig"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dashboard/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 仪表盘指标 */
+        get: operations["metrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dashboard/recent-activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 最近动态 */
+        get: operations["recentActivities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dashboard/todo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 待办聚合 */
+        get: operations["todo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dashboard/trends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 仪表盘趋势 */
+        get: operations["trends"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取全量部门列表 */
+        post: operations["getDeptList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dept/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建部门 */
+        post: operations["createDept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dept/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除部门 */
+        post: operations["deleteDept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/dept/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新部门 */
+        put: operations["updateDept"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取文件列表 */
+        get: operations["listFiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/file/download/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 下载文件 */
+        get: operations["downloadFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/file/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 上传文件 */
+        post: operations["uploadFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/file/upload-image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 上传图片（头像等） */
+        post: operations["uploadImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/file/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** 删除文件 */
+        delete: operations["deleteFile"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/idempotent/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Token */
+        get: operations["token"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/login-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取登录日志列表 */
+        post: operations["getLoginLogsList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/login-log/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 清空登录日志 */
+        post: operations["clearLoginLogs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/login-log/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除登录日志 */
+        post: operations["deleteLoginLog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取全量菜单列表 */
+        post: operations["getMenuList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/menu/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建菜单 */
+        post: operations["createMenu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/menu/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除菜单 */
+        post: operations["deleteMenu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/menu/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新菜单 */
+        put: operations["updateMenu"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取元表格列表 */
+        post: operations["list_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建元表格 */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 导入已有物理表 */
+        post: operations["importTable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/import-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 预览物理表导入映射 */
+        get: operations["importPreview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/importable-tables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 列出可导入的物理表 */
+        get: operations["importableTables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取元表格详情 */
+        get: operations["detail"];
+        /** 更新元表格（结构变更，columns 必填；仅改元信息用 PATCH） */
+        put: operations["update_2"];
+        post?: never;
+        /** 删除元表格 */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        /** 更新元表格元信息（仅名称/描述/状态，不动表结构） */
+        patch: operations["updateMeta"];
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 复制元表格 */
+        post: operations["copy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取元表格数据 */
+        post: operations["listData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/data/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 新增元表格数据 */
+        post: operations["createData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/data/{dataId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 修改元表格数据 */
+        put: operations["updateData"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/data/{dataId}/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除元表格数据 */
+        post: operations["deleteData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/delete-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 检查删除元表格 */
+        get: operations["deleteCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 导出元表格数据 */
+        get: operations["export_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/export-migration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 导出元表格 Schema 迁移为 Flyway SQL */
+        get: operations["exportMigration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 生成元表格代码 */
+        post: operations["generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 导入元表格数据 */
+        post: operations["importData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取元表格 Schema 迁移历史 */
+        get: operations["migrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/schema-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 预览 Schema 变更（diff + 违规行数 + DDL，不执行） */
+        post: operations["schemaPreview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/monitor/cache-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 缓存监控信息 */
+        get: operations["getCacheInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/monitor/online-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 在线用户列表 */
+        post: operations["getOnlineLogsList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/notice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取通知公告列表 */
+        post: operations["getNoticeList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/notice/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建通知公告 */
+        post: operations["createNotice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/notice/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除通知公告 */
+        post: operations["deleteNotice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/notice/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新通知公告 */
+        put: operations["updateNotice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operation-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取操作日志列表 */
+        post: operations["getOperationLogsList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operation-log/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 清空操作日志 */
+        post: operations["clearOperLogs"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/operation-log/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除操作日志 */
+        post: operations["deleteOperLog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permission-matrix/menus/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 菜单权限树 */
+        get: operations["menuTree"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permission-matrix/roles/{roleId}/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 角色已授权菜单 */
+        get: operations["rolePermissions"];
+        /** 保存角色授权 */
+        put: operations["saveRolePermissions"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取角色列表 */
+        post: operations["getRoleList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取全量角色列表 */
+        get: operations["listAllRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建角色 */
+        post: operations["createRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/data-scope": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 更新角色数据权限 */
+        post: operations["updateRoleDataScope"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除角色 */
+        post: operations["deleteRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取角色权限菜单树 */
+        post: operations["getRoleMenuTree"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/menu-ids": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取角色菜单ID列表 */
+        post: operations["getRoleMenuIds"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/save-menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 保存角色菜单权限 */
+        post: operations["saveRoleMenu"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 更新角色状态 */
+        post: operations["updateRoleStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/role/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新角色 */
+        put: operations["updateRole"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 查询定时任务列表 */
+        get: operations["list_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 新增定时任务 */
+        post: operations["add"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 查询任务执行日志 */
+        get: operations["logList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/pause/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 暂停定时任务 */
+        post: operations["pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/resume/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 恢复定时任务 */
+        post: operations["resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/run/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 立即执行一次 */
+        post: operations["run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/update/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新定时任务 */
+        put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/validate-cron": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 校验 cron 表达式 */
+        post: operations["validateCron"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/scheduler-job/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** 删除定时任务 */
+        delete: operations["delete_4"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/server": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取服务器监控信息 */
+        get: operations["getServerInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/system/dict/item/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新字典项 */
+        put: operations["updateItem"];
+        post?: never;
+        /** 删除字典项 */
+        delete: operations["deleteItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/system/dict/type": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 字典类型分页列表 */
+        post: operations["listTypes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/system/dict/type/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建字典类型 */
+        post: operations["createType"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/system/dict/type/{typeId}/item": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建字典项 */
+        post: operations["createItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/system/dict/type/{typeKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 根据字典编码查询详情及全部项 */
+        get: operations["getTypeByCode"];
+        /** 更新字典类型 */
+        put: operations["updateType"];
+        post?: never;
+        /** 删除字典类型 */
+        delete: operations["deleteType"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取任务列表 */
+        post: operations["list"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 取消任务 */
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 完成任务 */
+        post: operations["complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建任务 */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除任务 */
+        post: operations["delete_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 开始任务 */
+        post: operations["start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/task/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新任务 */
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取用户列表 */
+        post: operations["getUserList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/assign-role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 分配用户角色 */
+        post: operations["assignUserRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/create": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 创建用户 */
+        post: operations["createUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 删除用户 */
+        post: operations["deleteUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 导出用户列表为 xlsx */
+        get: operations["export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/list-role-ids": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取用户角色ID列表 */
+        post: operations["listRoleIds"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 重置用户密码 */
+        post: operations["resetUserPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 更新用户状态 */
+        post: operations["updateUserStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/user/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 更新用户 */
+        put: operations["updateUser"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get articles */
+        get: operations["getArticles"];
+        put?: never;
+        /** Create article */
+        post: operations["createArticle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/articles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get article */
+        get: operations["getArticle"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get categories */
+        get: operations["getCategories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/dashboard/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Web metrics */
+        get: operations["webMetrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/file/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload */
+        post: operations["upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/file/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download */
+        get: operations["download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forgot password */
+        post: operations["forgotPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/idempotent/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Web token */
+        get: operations["webToken"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Web login */
+        post: operations["webLogin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Web logout */
+        post: operations["webLogout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Notices */
+        get: operations["notices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/operation-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Operation logs */
+        get: operations["operationLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/refresh-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Web refresh token */
+        post: operations["webRefreshToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register */
+        post: operations["register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reset password */
+        post: operations["resetPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/user/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My articles */
+        get: operations["myArticles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/user/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change password */
+        post: operations["changePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/user/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profile */
+        get: operations["profile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web/verification-code/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send verification code */
+        post: operations["sendVerificationCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    AdminCmsArticleCreateRequest: {
-      /** Format: int64 */
-      categoryId: number;
-      content: string;
-      /** Format: int64 */
-      coverImageFileId?: number;
-      slug: string;
-      /** Format: int32 */
-      status: number;
-      summary?: string;
-      title: string;
-    };
-    AdminCmsArticleListRequest: {
-      /** Format: int64 */
-      categoryId: number;
-      /** Format: int32 */
-      currentPage: number;
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int32 */
-      status: number;
-      title: string;
-    };
-    AdminCmsArticleResponse: {
-      /** Format: int64 */
-      categoryId: number;
-      categoryName: string;
-      content: string;
-      /** Format: int64 */
-      coverImageFileId: number;
-      coverImageUrl: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      id: number;
-      /** Format: date-time */
-      publishTime: string;
-      slug: string;
-      /** Format: int32 */
-      status: number;
-      statusLabel: string;
-      summary: string;
-      title: string;
-      /** Format: date-time */
-      updateTime: string;
-    };
-    AdminCmsArticleUpdateRequest: {
-      /** Format: int64 */
-      categoryId: number;
-      content: string;
-      /** Format: int64 */
-      coverImageFileId?: number;
-      /** Format: int64 */
-      id: number;
-      slug: string;
-      /** Format: int32 */
-      status: number;
-      summary?: string;
-      title: string;
-    };
-    AdminCmsCategoryCreateRequest: {
-      name: string;
-      slug: string;
-      /** Format: int32 */
-      sortOrder?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    AdminCmsCategoryListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      name: string;
-      /** Format: int32 */
-      pageSize: number;
-    };
-    AdminCmsCategoryResponse: {
-      /** Format: int64 */
-      articleCount: number;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      id: number;
-      name: string;
-      slug: string;
-      /** Format: int32 */
-      sortOrder: number;
-      /** Format: int32 */
-      status: number;
-      statusLabel: string;
-    };
-    AdminCmsCategoryUpdateRequest: {
-      /** Format: int64 */
-      id: number;
-      name: string;
-      slug: string;
-      /** Format: int32 */
-      sortOrder?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    AdminDeptDTO: {
-      /** Format: int64 */
-      createTime: number;
-      email: string;
-      /** Format: int64 */
-      id: number;
-      name: string;
-      /** Format: int64 */
-      parentId: number;
-      phone: string;
-      principal: string;
-      remark: string;
-      /** Format: int32 */
-      sort: number;
-      /** Format: int32 */
-      status: number;
-      /** Format: int32 */
-      type: number;
-    };
-    AdminMenuDTO: {
-      activePath: string;
-      auths: string;
-      component: string;
-      enterTransition: string;
-      extraIcon: string;
-      fixedTag: boolean;
-      frameLoading: boolean;
-      frameSrc: string;
-      hiddenTag: boolean;
-      icon: string;
-      /** Format: int64 */
-      id: number;
-      isButton: boolean;
-      keepAlive: boolean;
-      leaveTransition: string;
-      /** Format: int32 */
-      menuType: number;
-      name: string;
-      /** Format: int64 */
-      parentId: number;
-      path: string;
-      /** Format: int32 */
-      rank: number;
-      redirect: string;
-      showLink: boolean;
-      showParent: boolean;
-      title: string;
-    };
-    AdminPageResponseAdminCmsArticleResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["AdminCmsArticleResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseAdminCmsCategoryResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["AdminCmsCategoryResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseAdminRoleDTO: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["AdminRoleDTO"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseAdminUserDTO: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["AdminUserDTO"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseConfigResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["ConfigResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseDictTypeResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["DictTypeResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseFileResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["FileResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseLoginLogResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["LoginLogResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseMapStringObject: {
-      /** Format: int32 */
-      currentPage: number;
-      list: {
-        [key: string]: Record<string, never>;
-      }[];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseMetaTableResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["MetaTableResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseNoticeResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["NoticeResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseOnlineUserResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["OnlineUserResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseOperationLogResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["OperationLogResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseSchedulerJobResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["SchedulerJobResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminPageResponseSchedulerLogResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["SchedulerLogResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    AdminRoleDTO: {
-      code: string;
-      /** Format: int64 */
-      createTime: number;
-      customDeptIds: number[];
-      /** Format: int32 */
-      dataScope: number;
-      /** Format: int64 */
-      id: number;
-      name: string;
-      remark: string;
-      /** Format: int32 */
-      status: number;
-      /** Format: int64 */
-      updateTime: number;
-    };
-    AdminRoleIdRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    AdminRoleListRequest: {
-      code: string;
-      /** Format: int32 */
-      currentPage: number;
-      name: string;
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int32 */
-      status: number;
-    };
-    AdminRoleMenuDTO: {
-      /** Format: int64 */
-      id: number;
-      /** Format: int32 */
-      menuType: number;
-      /** Format: int64 */
-      parentId: number;
-      title: string;
-    };
-    AdminRoleSimpleDTO: {
-      /** Format: int64 */
-      id: number;
-      name: string;
-    };
-    AdminUserDTO: {
-      avatar: string;
-      /** Format: int64 */
-      createTime: number;
-      dept: components["schemas"]["DeptInfo"];
-      email: string;
-      /** Format: int64 */
-      id: number;
-      nickname: string;
-      phone: string;
-      remark: string;
-      /** Format: int32 */
-      sex: number;
-      /** Format: int32 */
-      status: number;
-      username: string;
-    };
-    AdminUserIdRequest: {
-      /** Format: int64 */
-      userId: number;
-    };
-    AdminUserListRequest: {
-      blurry: string;
-      createTime: string[];
-      /** Format: int32 */
-      currentPage: number;
-      deptId: string;
-      /** Format: int64 */
-      deptIdAsLong: number;
-      email: string;
-      /** Format: int32 */
-      pageSize: number;
-      phone: string;
-      status: string;
-      /** Format: int32 */
-      statusAsInt: number;
-      username: string;
-    };
-    BasePageRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      /** Format: int32 */
-      pageSize: number;
-    };
-    CacheInfoResponse: {
-      connectedClients: string;
-      /** Format: int64 */
-      dbSize: number;
-      info: string;
-      instantaneousOpsPerSec: string;
-      keyspaceHits: string;
-      keyspaceMisses: string;
-      totalCommandsProcessed: string;
-      usedMemory: string;
-      usedMemoryHuman: string;
-    };
-    CaptchaResponse: {
-      captchaCodeImg: string;
-      captchaCodeKey: string;
-      isCaptchaOn: boolean;
-    };
-    ChatMessageRequest: {
-      content: string;
-    };
-    ClientVersion: {
-      channel: string;
-      clientVersion: components["schemas"]["Version"];
-      device: string;
-      sdkVersion: components["schemas"]["Version"];
-      udid: string;
-    };
-    ConfigCreateRequest: {
-      configKey: string;
-      configName: string;
-      /** Format: int32 */
-      configType?: number;
-      configValue?: string;
-      remark?: string;
-    };
-    ConfigDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    ConfigResponse: {
-      configKey: string;
-      configName: string;
-      /** Format: int32 */
-      configType: number;
-      configValue: string;
-      /** Format: int64 */
-      createTime: number;
-      /** Format: int64 */
-      id: number;
-      remark: string;
-    };
-    ConfigUpdateRequest: {
-      configKey?: string;
-      configName?: string;
-      /** Format: int32 */
-      configType?: number;
-      configValue?: string;
-      /** Format: int64 */
-      id: number;
-      remark?: string;
-    };
-    CronValidateRequest: {
-      cron: string;
-    };
-    CurrentLoginUserResponse: {
-      permissions: string[];
-      roleKey: string;
-      userInfo: components["schemas"]["UserResponse"];
-    };
-    DashboardActivity: {
-      time: string;
-      title: string;
-      type: string;
-    };
-    DashboardMetricsResponse: {
-      /** Format: int64 */
-      articleCount: number;
-      /** Format: int64 */
-      metaTableCount: number;
-      /** Format: int64 */
-      taskCount: number;
-      /** Format: int64 */
-      userCount: number;
-    };
-    DashboardTodo: {
-      /** Format: int64 */
-      count: number;
-      href: string;
-      title: string;
-    };
-    DashboardTrendPoint: {
-      /** Format: int64 */
-      articles: number;
-      date: string;
-      /** Format: int64 */
-      users: number;
-    };
-    DeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    DeptCreateRequest: {
-      email?: string;
-      name: string;
-      /** Format: int64 */
-      parentId?: number;
-      phone?: string;
-      principal?: string;
-      remark?: string;
-      /** Format: int32 */
-      sort?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    DeptDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    DeptInfo: {
-      /** Format: int64 */
-      id: number;
-      name: string;
-    };
-    DeptUpdateRequest: {
-      email?: string;
-      /** Format: int64 */
-      id: number;
-      name?: string;
-      /** Format: int64 */
-      parentId?: number;
-      phone?: string;
-      principal?: string;
-      remark?: string;
-      /** Format: int32 */
-      sort?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    DictItemRequest: {
-      /** Format: int64 */
-      id?: number;
-      itemCode: string;
-      itemLabel: string;
-      /** Format: int32 */
-      sort?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    DictItemResponse: {
-      /** Format: int64 */
-      dictTypeId: number;
-      /** Format: int64 */
-      id: number;
-      itemCode: string;
-      itemLabel: string;
-      /** Format: int32 */
-      sort: number;
-      /** Format: int32 */
-      status: number;
-    };
-    DictTypeCreateRequest: {
-      description?: string;
-      dictCode: string;
-      dictName: string;
-      items?: components["schemas"]["DictItemRequest"][];
-      /** Format: int32 */
-      sort?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    DictTypeQueryRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      keyword: string;
-      /** Format: int32 */
-      pageSize: number;
-    };
-    DictTypeResponse: {
-      /** Format: date-time */
-      createTime: string;
-      description: string;
-      dictCode: string;
-      dictName: string;
-      /** Format: int64 */
-      id: number;
-      items: components["schemas"]["DictItemResponse"][];
-      /** Format: int32 */
-      sort: number;
-      /** Format: int32 */
-      status: number;
-      /** Format: date-time */
-      updateTime: string;
-    };
-    DictTypeUpdateRequest: {
-      description?: string;
-      dictName: string;
-      /** Format: int32 */
-      sort?: number;
-      /** Format: int32 */
-      status?: number;
-    };
-    DictionaryData: {
-      cssTag: string;
-      label: string;
-      /** Format: int32 */
-      value: number;
-    };
-    ExtraIconDTO: {
-      name: string;
-      svg: boolean;
-    };
-    FileListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      originalName: string;
-      /** Format: int32 */
-      pageSize: number;
-      storageType: string;
-    };
-    FileResponse: {
-      contentType: string;
-      /** Format: int64 */
-      createTime: number;
-      extension: string;
-      /** Format: int64 */
-      fileSize: number;
-      /** Format: int64 */
-      id: number;
-      originalName: string;
-      storageName: string;
-      storagePath: string;
-      storageType: string;
-    };
-    FileUploadResponse: {
-      /** Format: int64 */
-      fileId: number;
-      name: string;
-      url: string;
-    };
-    IdRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    ImportResponse: {
-      errorTruncated: boolean;
-      errors: string[];
-      /** Format: int32 */
-      failed: number;
-      /** Format: int32 */
-      success: number;
-      /** Format: int32 */
-      total: number;
-    };
-    ImportableTableInfo: {
-      /** Format: int32 */
-      columnCount: number;
-      comment: string;
-      compatible: boolean;
-      /** Format: int64 */
-      estimatedRows: number;
-      reasons: string[];
-      registered: boolean;
-      tableName: string;
-    };
-    LoginConfigResponse: {
-      dictionary: {
-        [key: string]: components["schemas"]["DictionaryData"][];
-      };
-      isCaptchaOn: boolean;
-      rsaPublicKey: string;
-    };
-    LoginLogResponse: {
-      address: string;
-      behavior: string;
-      browser: string;
-      /** Format: int64 */
-      id: number;
-      ip: string;
-      /** Format: int64 */
-      loginTime: number;
-      /** Format: int32 */
-      status: number;
-      system: string;
-      username: string;
-    };
-    /** @description 登录信息 */
-    LoginRequest: {
-      captchaCode?: string;
-      captchaCodeKey?: string;
-      password: string;
-      username: string;
-    };
-    LoginResponse: {
-      accessToken: string;
-      avatar: string;
-      expires: string;
-      nickname: string;
-      permissions: string[];
-      refreshToken: string;
-      roles: string[];
-      username: string;
-    };
-    MenuCreateRequest: {
-      auths: string;
-      frameLoading: boolean;
-      frameSrc: string;
-      hiddenTag: boolean;
-      icon: string;
-      isButton: boolean;
-      keepAlive: boolean;
-      /** Format: int32 */
-      menuType: number;
-      name: string;
-      /** Format: int64 */
-      parentId: number;
-      path: string;
-      /** Format: int32 */
-      rank: number;
-      showLink: boolean;
-      showParent: boolean;
-      /** Format: int32 */
-      status: number;
-      title: string;
-    };
-    MenuDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    MenuUpdateRequest: {
-      auths?: string;
-      frameLoading?: boolean;
-      frameSrc?: string;
-      hiddenTag?: boolean;
-      icon?: string;
-      /** Format: int64 */
-      id: number;
-      isButton?: boolean;
-      keepAlive?: boolean;
-      /** Format: int32 */
-      menuType?: number;
-      name?: string;
-      /** Format: int64 */
-      parentId?: number;
-      path?: string;
-      /** Format: int32 */
-      rank?: number;
-      showLink?: boolean;
-      showParent?: boolean;
-      /** Format: int32 */
-      status?: number;
-      title?: string;
-    };
-    MetaColumn: {
-      arrayElementType: string;
-      columnCode: string;
-      columnName: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      creatorId: number;
-      /** @enum {string} */
-      dataType:
-        | "STRING"
-        | "TEXT"
-        | "INTEGER"
-        | "DECIMAL"
-        | "BOOLEAN"
-        | "DATE"
-        | "DATETIME"
-        | "ENUM"
-        | "JSON"
-        | "FILE"
-        | "IMAGE"
-        | "MULTI_IMAGE"
-        | "UUID"
-        | "TIMESTAMPTZ"
-        | "ARRAY"
-        | "GEO"
-        | "REFERENCE";
-      defaultValue: string;
-      deleted: boolean;
-      dictCode: string;
-      displayExpression: string;
-      /** Format: int64 */
-      id: number;
-      index: boolean;
-      indexGroup: string;
-      indexType: string;
-      indexedColumn: boolean;
-      /** Format: int32 */
-      length: number;
-      listVisible: boolean;
-      listVisibleColumn: boolean;
-      nullable: boolean;
-      nullableColumn: boolean;
-      options: components["schemas"]["OptionItem"][];
-      ownerColumn: boolean;
-      /** Format: int32 */
-      precision: number;
-      referenceColumn: string;
-      referenceTable: string;
-      required: boolean;
-      /** Format: int32 */
-      scale: number;
-      searchType: string;
-      searchable: boolean;
-      searchableColumn: boolean;
-      /** Format: int32 */
-      sort: number;
-      /** Format: int64 */
-      tableId: number;
-      tenantColumn: boolean;
-      unique: boolean;
-      uniqueColumn: boolean;
-      /** Format: date-time */
-      updateTime: string;
-      /** Format: int64 */
-      updaterId: number;
-    };
-    MetaColumnRequest: {
-      arrayElementType?: string;
-      columnCode: string;
-      columnName: string;
-      dataType: string;
-      defaultValue?: string;
-      dictCode?: string;
-      displayExpression?: string;
-      /** Format: int64 */
-      id?: number;
-      index?: boolean;
-      indexGroup?: string;
-      indexType?: string;
-      /** Format: int32 */
-      length?: number;
-      listVisible?: boolean;
-      nullable?: boolean;
-      options?: components["schemas"]["OptionItem"][];
-      ownerColumn?: boolean;
-      /** Format: int32 */
-      precision?: number;
-      referenceColumn?: string;
-      referenceTable?: string;
-      required?: boolean;
-      /** Format: int32 */
-      scale?: number;
-      searchType?: string;
-      searchable?: boolean;
-      /** Format: int32 */
-      sort?: number;
-      tenantColumn?: boolean;
-      unique?: boolean;
-    };
-    MetaDTO: {
-      auths: string[];
-      /** Format: int32 */
-      dynamicLevel: number;
-      extraIcon: components["schemas"]["ExtraIconDTO"];
-      frameLoading: boolean;
-      frameSrc: string;
-      hiddenTag: boolean;
-      icon: string;
-      isFrameSrcInternal: boolean;
-      keepAlive: boolean;
-      /** Format: int32 */
-      rank: number;
-      roles: string[];
-      showLink: boolean;
-      showParent: boolean;
-      title: string;
-      transition: components["schemas"]["TransitionDTO"];
-    };
-    MetaDataListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      filters: {
-        [key: string]: Record<string, never>;
-      };
-      orderBy: string;
-      orderDir: string;
-      /** Format: int32 */
-      pageSize: number;
-      skipCount: boolean;
-    };
-    MetaTableCreateRequest: {
-      columns: components["schemas"]["MetaColumnRequest"][];
-      description?: string;
-      /** Format: int32 */
-      status?: number;
-      tableCode: string;
-      tableName: string;
-      tablePrefix?: string;
-    };
-    MetaTableGenerateRequest: {
-      backendDir: string;
-      basePath: string;
-      frontendDir: string;
-      overwrite: boolean;
-    };
-    MetaTableGenerateResponse: {
-      backendDir: string;
-      /** Format: int32 */
-      files: number;
-      frontendDir: string;
-    };
-    MetaTableImportRequest: {
-      description?: string;
-      displayName?: string;
-      tableName: string;
-    };
-    MetaTableListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      keyword: string;
-      /** Format: int32 */
-      pageSize: number;
-    };
-    MetaTableMigration: {
-      changeType: string;
-      columnCode: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      creatorId: number;
-      ddlSql: string;
-      deleted: boolean;
-      /** Format: date-time */
-      executedAt: string;
-      /** Format: int64 */
-      id: number;
-      newDefault: string;
-      newType: string;
-      oldColumnCode: string;
-      oldDefault: string;
-      oldType: string;
-      status: string;
-      /** Format: int64 */
-      tableId: number;
-      /** Format: date-time */
-      updateTime: string;
-      /** Format: int64 */
-      updaterId: number;
-      /** Format: int32 */
-      version: number;
-    };
-    MetaTableResponse: {
-      columns: components["schemas"]["MetaColumn"][];
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      creatorId: number;
-      creatorName: string;
-      description: string;
-      /** Format: int64 */
-      id: number;
-      /** Format: int32 */
-      status: number;
-      tableCode: string;
-      tableName: string;
-      tablePrefix: string;
-      /** Format: date-time */
-      updateTime: string;
-      /** Format: int64 */
-      updaterId: number;
-      updaterName: string;
-    };
-    MetaTableUpdateRequest: {
-      columns?: components["schemas"]["MetaColumnRequest"][];
-      description?: string;
-      force?: boolean;
-      /** Format: int32 */
-      status?: number;
-      tableName: string;
-    };
-    NoticeCreateRequest: {
-      noticeContent?: string;
-      noticeTitle: string;
-      /** Format: int32 */
-      noticeType?: number;
-      remark?: string;
-      /** Format: int32 */
-      status?: number;
-    };
-    NoticeDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    NoticeResponse: {
-      /** Format: int64 */
-      createTime: number;
-      /** Format: int64 */
-      id: number;
-      noticeContent: string;
-      noticeTitle: string;
-      /** Format: int32 */
-      noticeType: number;
-      remark: string;
-      /** Format: int32 */
-      status: number;
-    };
-    NoticeUpdateRequest: {
-      /** Format: int64 */
-      id: number;
-      noticeContent?: string;
-      noticeTitle?: string;
-      /** Format: int32 */
-      noticeType?: number;
-      remark?: string;
-      /** Format: int32 */
-      status?: number;
-    };
-    OnlineLogListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      /** Format: int32 */
-      pageSize: number;
-      username: string;
-    };
-    OnlineUserResponse: {
-      address: string;
-      browser: string;
-      id: string;
-      ip: string;
-      /** Format: int64 */
-      loginTime: number;
-      system: string;
-      username: string;
-    };
-    OperationLogResponse: {
-      address: string;
-      browser: string;
-      /** Format: int64 */
-      id: number;
-      ip: string;
-      module: string;
-      /** Format: int64 */
-      operatingTime: number;
-      /** Format: int32 */
-      status: number;
-      summary: string;
-      system: string;
-      username: string;
-    };
-    OptionItem: {
-      label: string;
-      value: Record<string, never>;
-    };
-    PermissionMenuNode: {
-      button: boolean;
-      children: components["schemas"]["PermissionMenuNode"][];
-      /** Format: int64 */
-      id: number;
-      name: string;
-      /** Format: int64 */
-      parentId: number;
-      permission: string;
-    };
-    PermissionUpdateRequest: {
-      menuIds: number[];
-    };
-    PreviewChange: {
-      action: string;
-      columnCode: string;
-      ddl: string[];
-      newDefault: string;
-      newNullable: boolean;
-      newType: string;
-      oldColumnCode: string;
-      oldDefault: string;
-      oldNullable: boolean;
-      oldType: string;
-      type: string;
-      /** Format: int64 */
-      violations: number;
-    };
-    PreviewColumn: {
-      audit: boolean;
-      columnCode: string;
-      comment: string;
-      dataType: string;
-      indexed: boolean;
-      /** Format: int32 */
-      length: number;
-      /** Format: int32 */
-      precision: number;
-      required: boolean;
-      /** Format: int32 */
-      scale: number;
-      /** Format: int32 */
-      sort: number;
-      unique: boolean;
-      warning: string;
-    };
-    RefreshTokenRequest: {
-      refreshToken: string;
-    };
-    RefreshTokenResponse: {
-      accessToken: string;
-      expires: string;
-      refreshToken: string;
-    };
-    RequestContext: {
-      /** Format: int32 */
-      app_id: number;
-      client_version: components["schemas"]["ClientVersion"];
-      /** Format: int64 */
-      current_uid: number;
-      ip: string;
-      is_official_app: boolean;
-      officialApp: boolean;
-      platform: string;
-      request_id: string;
-    };
-    ResponseResultString: {
-      /** Format: int32 */
-      code: number;
-      data: string;
-      message: string;
-      msg: string;
-    };
-    RoleCreateRequest: {
-      code: string;
-      name: string;
-      remark?: string;
-    };
-    RoleDataScopeRequest: {
-      /** Format: int32 */
-      dataScope: number;
-      deptIds?: number[];
-      /** Format: int64 */
-      id: number;
-    };
-    RoleDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    RoleMenuRequest: {
-      /** Format: int64 */
-      id: number;
-      menuIds?: number[];
-    };
-    RoleStatusRequest: {
-      /** Format: int64 */
-      id: number;
-      /** Format: int32 */
-      status: number;
-    };
-    RoleUpdateRequest: {
-      code?: string;
-      /** Format: int64 */
-      id: number;
-      name?: string;
-      remark?: string;
-    };
-    RouterDTO: {
-      children: components["schemas"]["RouterDTO"][];
-      meta: components["schemas"]["MetaDTO"];
-      name: string;
-      path: string;
-    };
-    SchedulerJobListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      jobGroup: string;
-      jobName: string;
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int32 */
-      status: number;
-    };
-    SchedulerJobResponse: {
-      beanName: string;
-      concurrent: boolean;
-      /** Format: date-time */
-      createTime: string;
-      cron: string;
-      description: string;
-      /** Format: int64 */
-      id: number;
-      jobGroup: string;
-      jobName: string;
-      methodName: string;
-      methodParams: string;
-      /** Format: int32 */
-      misfirePolicy: number;
-      /** Format: int32 */
-      status: number;
-      /** Format: date-time */
-      updateTime: string;
-    };
-    SchedulerJobUpsertRequest: {
-      beanName: string;
-      concurrent: boolean;
-      cron: string;
-      description: string;
-      jobGroup: string;
-      jobName: string;
-      methodName: string;
-      methodParams: string;
-      /** Format: int32 */
-      misfirePolicy: number;
-      /** Format: int32 */
-      status: number;
-    };
-    SchedulerLogListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      /** Format: int64 */
-      jobId: number;
-      /** Format: int32 */
-      pageSize: number;
-    };
-    SchedulerLogResponse: {
-      beanName: string;
-      /** Format: int64 */
-      durationMs: number;
-      errorMessage: string;
-      /** Format: date-time */
-      finishedAt: string;
-      /** Format: int64 */
-      id: number;
-      jobGroup: string;
-      /** Format: int64 */
-      jobId: number;
-      jobName: string;
-      methodName: string;
-      methodParams: string;
-      /** Format: date-time */
-      startedAt: string;
-      /** Format: int32 */
-      status: number;
-    };
-    SchemaPreview: {
-      changes: components["schemas"]["PreviewChange"][];
-      dangerous: boolean;
-    };
-    ServerInfoResponse: {
-      cpu: Record<string, never>;
-      disks: Record<string, never>;
-      error: string;
-      jvm: Record<string, never>;
-      memory: Record<string, never>;
-      os: Record<string, never>;
-    };
-    SseEmitter: {
-      /** Format: int64 */
-      timeout: number;
-    };
-    TableImportPreview: {
-      columns: components["schemas"]["PreviewColumn"][];
-      comment: string;
-      compatible: boolean;
-      compositeIndexes: string[];
-      reasons: string[];
-      tableName: string;
-    };
-    TaskActionRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    TaskCreateRequest: {
-      description?: string;
-      title: string;
-      /** Format: int64 */
-      uid?: number;
-    };
-    TaskDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    TaskListRequest: {
-      /** Format: int32 */
-      currentPage: number;
-      /** Format: int32 */
-      pageSize: number;
-      status: string;
-      title: string;
-      /** Format: int64 */
-      uid: number;
-    };
-    TaskPageResponseTaskResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["TaskResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    TaskResponse: {
-      /** Format: int64 */
-      createTime: number;
-      description: string;
-      /** Format: int64 */
-      id: number;
-      status: string;
-      statusLabel: string;
-      title: string;
-      /** Format: int64 */
-      uid: number;
-    };
-    TaskUpdateRequest: {
-      description?: string;
-      /** Format: int64 */
-      id: number;
-      title: string;
-      /** Format: int64 */
-      uid?: number;
-    };
-    TransitionDTO: {
-      enterTransition: string;
-      leaveTransition: string;
-      name: string;
-    };
-    UploadFileResponse: {
-      /** Format: int64 */
-      fileId: number;
-      /** Format: int64 */
-      fileSize: number;
-      originalName: string;
-      url: string;
-    };
-    UserCreateRequest: {
-      /** Format: email */
-      email?: string;
-      nickname: string;
-      /** Format: int64 */
-      parentId?: number;
-      password: string;
-      phone?: string;
-      remark?: string;
-      /** Format: int32 */
-      sex?: number;
-      /** Format: int32 */
-      status: number;
-      username: string;
-    };
-    UserDeleteRequest: {
-      /** Format: int64 */
-      id: number;
-    };
-    UserPasswordRequest: {
-      /** Format: int64 */
-      id: number;
-      newPwd: string;
-    };
-    UserResponse: {
-      avatar: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      creatorId: number;
-      creatorName: string;
-      /** Format: int64 */
-      deptId: number;
-      deptName: string;
-      email: string;
-      /** Format: date-time */
-      loginDate: string;
-      loginIp: string;
-      nickname: string;
-      phoneNumber: string;
-      remark: string;
-      /** Format: int64 */
-      roleId: number;
-      roleName: string;
-      /** Format: int32 */
-      sex: number;
-      /** Format: int32 */
-      status: number;
-      /** Format: date-time */
-      updateTime: string;
-      /** Format: int64 */
-      updaterId: number;
-      updaterName: string;
-      /** Format: int64 */
-      userId: number;
-      /** Format: int32 */
-      userType: number;
-      username: string;
-    };
-    UserRoleRequest: {
-      /** Format: int64 */
-      id: number;
-      ids?: number[];
-    };
-    UserStatusRequest: {
-      /** Format: int64 */
-      id: number;
-      /** Format: int32 */
-      status: number;
-    };
-    UserUpdateRequest: {
-      email?: string;
-      /** Format: int64 */
-      id: number;
-      nickname?: string;
-      /** Format: int64 */
-      parentId?: number;
-      phone?: string;
-      remark?: string;
-      /** Format: int32 */
-      sex?: number;
-      /** Format: int32 */
-      status?: number;
-      username?: string;
-    };
-    Version: {
-      /** Format: int32 */
-      build: number;
-      /** Format: int32 */
-      major: number;
-      /** Format: int32 */
-      minor: number;
-      /** Format: int32 */
-      revision: number;
-    };
-    WebArticleCreateRequest: {
-      /** Format: int64 */
-      categoryId: number;
-      content: string;
-      /** Format: int64 */
-      coverImageFileId?: number;
-      summary?: string;
-      title: string;
-    };
-    WebArticleDetailResponse: {
-      /** Format: int64 */
-      categoryId: number;
-      categoryName: string;
-      categorySlug: string;
-      content: string;
-      /** Format: int64 */
-      coverImageFileId: number;
-      coverImageUrl: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      id: number;
-      /** Format: date-time */
-      publishTime: string;
-      slug: string;
-      summary: string;
-      title: string;
-    };
-    WebArticleSummaryResponse: {
-      categoryName: string;
-      /** Format: int64 */
-      coverImageFileId: number;
-      coverImageUrl: string;
-      /** Format: int64 */
-      id: number;
-      /** Format: date-time */
-      publishTime: string;
-      slug: string;
-      summary: string;
-      title: string;
-    };
-    WebCategoryResponse: {
-      /** Format: int64 */
-      articleCount: number;
-      /** Format: int64 */
-      id: number;
-      name: string;
-      slug: string;
-      /** Format: int32 */
-      sortOrder: number;
-    };
-    WebChangePasswordRequest: {
-      confirmPassword: string;
-      newPassword: string;
-      oldPassword: string;
-    };
-    WebDashboardMetricsResponse: {
-      /** Format: int64 */
-      onlineNow: number;
-      /** Format: int64 */
-      todayLogin: number;
-      /** Format: int64 */
-      todayOperation: number;
-      /** Format: int64 */
-      userTotal: number;
-    };
-    WebLoginRequest: {
-      password: string;
-      username: string;
-    };
-    WebLoginResponse: {
-      accessToken: string;
-      avatar: string;
-      expires: string;
-      nickname: string;
-      refreshToken: string;
-      tokenName: string;
-      /** Format: int64 */
-      userId: number;
-      username: string;
-    };
-    WebLogoutRequest: {
-      refreshToken: string;
-    };
-    WebNoticeResponse: {
-      content: string;
-      /** Format: date-time */
-      createTime: string;
-      /** Format: int64 */
-      id: number;
-      /** Format: int32 */
-      noticeType: number;
-      title: string;
-    };
-    WebOperationLogResponse: {
-      /** Format: int64 */
-      id: number;
-      module: string;
-      /** Format: date-time */
-      operatingTime: string;
-      summary: string;
-      username: string;
-    };
-    WebPageResponseWebArticleSummaryResponse: {
-      /** Format: int32 */
-      currentPage: number;
-      list: components["schemas"]["WebArticleSummaryResponse"][];
-      /** Format: int32 */
-      pageSize: number;
-      /** Format: int64 */
-      total: number;
-    };
-    WebRefreshTokenRequest: {
-      refreshToken: string;
-    };
-    WebRegisterRequest: {
-      code: string;
-      confirmPassword: string;
-      /** Format: email */
-      email: string;
-      password: string;
-    };
-    WebResetPasswordRequest: {
-      code: string;
-      confirmPassword: string;
-      /** Format: email */
-      email: string;
-      newPassword: string;
-    };
-    WebSendVerificationCodeRequest: {
-      /** Format: email */
-      email: string;
-      purpose: string;
-    };
-    WebUserProfileResponse: {
-      avatar: string;
-      nickname: string;
-      /** Format: int64 */
-      userId: number;
-      username: string;
-    };
-  };
-  responses: {
-    /** @description Error response (RFC 9457 ProblemDetail) */
-    Error: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": {
-          detail: string;
-          instance: string;
-          status: number;
-          title: string;
-          type: string;
+    schemas: {
+        AdminCmsArticleCreateRequest: {
+            /** Format: int64 */
+            categoryId: number;
+            content: string;
+            /** Format: int64 */
+            coverImageFileId?: number;
+            slug: string;
+            /** Format: int32 */
+            status: number;
+            summary?: string;
+            title: string;
         };
-      };
+        AdminCmsArticleListRequest: {
+            /** Format: int64 */
+            categoryId: number;
+            /** Format: int32 */
+            currentPage: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            status: number;
+            title: string;
+        };
+        AdminCmsArticleResponse: {
+            /** Format: int64 */
+            categoryId: number;
+            categoryName: string;
+            content: string;
+            /** Format: int64 */
+            coverImageFileId: number;
+            coverImageUrl: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: date-time */
+            publishTime: string;
+            slug: string;
+            /** Format: int32 */
+            status: number;
+            statusLabel: string;
+            summary: string;
+            title: string;
+            /** Format: date-time */
+            updateTime: string;
+        };
+        AdminCmsArticleUpdateRequest: {
+            /** Format: int64 */
+            categoryId: number;
+            content: string;
+            /** Format: int64 */
+            coverImageFileId?: number;
+            /** Format: int64 */
+            id: number;
+            slug: string;
+            /** Format: int32 */
+            status: number;
+            summary?: string;
+            title: string;
+        };
+        AdminCmsCategoryCreateRequest: {
+            name: string;
+            slug: string;
+            /** Format: int32 */
+            sortOrder?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        AdminCmsCategoryListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            name: string;
+            /** Format: int32 */
+            pageSize: number;
+        };
+        AdminCmsCategoryResponse: {
+            /** Format: int64 */
+            articleCount: number;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            id: number;
+            name: string;
+            slug: string;
+            /** Format: int32 */
+            sortOrder: number;
+            /** Format: int32 */
+            status: number;
+            statusLabel: string;
+        };
+        AdminCmsCategoryUpdateRequest: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+            slug: string;
+            /** Format: int32 */
+            sortOrder?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        AdminDeptDTO: {
+            /** Format: int64 */
+            createTime: number;
+            email: string;
+            /** Format: int64 */
+            id: number;
+            name: string;
+            /** Format: int64 */
+            parentId: number;
+            phone: string;
+            principal: string;
+            remark: string;
+            /** Format: int32 */
+            sort: number;
+            /** Format: int32 */
+            status: number;
+            /** Format: int32 */
+            type: number;
+        };
+        AdminMenuDTO: {
+            activePath: string;
+            auths: string;
+            component: string;
+            enterTransition: string;
+            extraIcon: string;
+            fixedTag: boolean;
+            frameLoading: boolean;
+            frameSrc: string;
+            hiddenTag: boolean;
+            icon: string;
+            /** Format: int64 */
+            id: number;
+            isButton: boolean;
+            keepAlive: boolean;
+            leaveTransition: string;
+            /** Format: int32 */
+            menuType: number;
+            name: string;
+            /** Format: int64 */
+            parentId: number;
+            path: string;
+            /** Format: int32 */
+            rank: number;
+            redirect: string;
+            showLink: boolean;
+            showParent: boolean;
+            title: string;
+        };
+        AdminPageResponseAdminCmsArticleResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["AdminCmsArticleResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseAdminCmsCategoryResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["AdminCmsCategoryResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseAdminRoleDTO: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["AdminRoleDTO"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseAdminUserDTO: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["AdminUserDTO"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseConfigResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["ConfigResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseDictTypeResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["DictTypeResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseFileResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["FileResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseLoginLogResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["LoginLogResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseMapStringObject: {
+            /** Format: int32 */
+            currentPage: number;
+            list: {
+                [key: string]: Record<string, never>;
+            }[];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseMetaTableResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["MetaTableResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseNoticeResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["NoticeResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseOnlineUserResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["OnlineUserResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseOperationLogResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["OperationLogResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseSchedulerJobResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["SchedulerJobResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminPageResponseSchedulerLogResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["SchedulerLogResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        AdminRoleDTO: {
+            code: string;
+            /** Format: int64 */
+            createTime: number;
+            customDeptIds: number[];
+            /** Format: int32 */
+            dataScope: number;
+            /** Format: int64 */
+            id: number;
+            name: string;
+            remark: string;
+            /** Format: int32 */
+            status: number;
+            /** Format: int64 */
+            updateTime: number;
+        };
+        AdminRoleIdRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        AdminRoleListRequest: {
+            code: string;
+            /** Format: int32 */
+            currentPage: number;
+            name: string;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            status: number;
+        };
+        AdminRoleMenuDTO: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int32 */
+            menuType: number;
+            /** Format: int64 */
+            parentId: number;
+            title: string;
+        };
+        AdminRoleSimpleDTO: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+        };
+        AdminUserDTO: {
+            avatar: string;
+            /** Format: int64 */
+            createTime: number;
+            dept: components["schemas"]["DeptInfo"];
+            email: string;
+            /** Format: int64 */
+            id: number;
+            nickname: string;
+            phone: string;
+            remark: string;
+            /** Format: int32 */
+            sex: number;
+            /** Format: int32 */
+            status: number;
+            username: string;
+        };
+        AdminUserIdRequest: {
+            /** Format: int64 */
+            userId: number;
+        };
+        AdminUserListRequest: {
+            blurry: string;
+            createTime: string[];
+            /** Format: int32 */
+            currentPage: number;
+            deptId: string;
+            /** Format: int64 */
+            deptIdAsLong: number;
+            email: string;
+            /** Format: int32 */
+            pageSize: number;
+            phone: string;
+            status: string;
+            /** Format: int32 */
+            statusAsInt: number;
+            username: string;
+        };
+        BasePageRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            /** Format: int32 */
+            pageSize: number;
+        };
+        CacheInfoResponse: {
+            connectedClients: string;
+            /** Format: int64 */
+            dbSize: number;
+            info: string;
+            instantaneousOpsPerSec: string;
+            keyspaceHits: string;
+            keyspaceMisses: string;
+            totalCommandsProcessed: string;
+            usedMemory: string;
+            usedMemoryHuman: string;
+        };
+        CaptchaResponse: {
+            captchaCodeImg: string;
+            captchaCodeKey: string;
+            isCaptchaOn: boolean;
+        };
+        ChatMessageRequest: {
+            content: string;
+        };
+        ClientVersion: {
+            channel: string;
+            clientVersion: components["schemas"]["Version"];
+            device: string;
+            sdkVersion: components["schemas"]["Version"];
+            udid: string;
+        };
+        ConfigCreateRequest: {
+            configKey: string;
+            configName: string;
+            /** Format: int32 */
+            configType?: number;
+            configValue?: string;
+            remark?: string;
+        };
+        ConfigDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        ConfigResponse: {
+            configKey: string;
+            configName: string;
+            /** Format: int32 */
+            configType: number;
+            configValue: string;
+            /** Format: int64 */
+            createTime: number;
+            /** Format: int64 */
+            id: number;
+            remark: string;
+        };
+        ConfigUpdateRequest: {
+            configKey?: string;
+            configName?: string;
+            /** Format: int32 */
+            configType?: number;
+            configValue?: string;
+            /** Format: int64 */
+            id: number;
+            remark?: string;
+        };
+        CronValidateRequest: {
+            cron: string;
+        };
+        CurrentLoginUserResponse: {
+            permissions: string[];
+            roleKey: string;
+            userInfo: components["schemas"]["UserResponse"];
+        };
+        DashboardActivity: {
+            time: string;
+            title: string;
+            type: string;
+        };
+        DashboardMetricsResponse: {
+            /** Format: int64 */
+            articleCount: number;
+            /** Format: int64 */
+            metaTableCount: number;
+            /** Format: int64 */
+            taskCount: number;
+            /** Format: int64 */
+            userCount: number;
+        };
+        DashboardTodo: {
+            /** Format: int64 */
+            count: number;
+            href: string;
+            title: string;
+        };
+        DashboardTrendPoint: {
+            /** Format: int64 */
+            articles: number;
+            date: string;
+            /** Format: int64 */
+            users: number;
+        };
+        DeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        DeptCreateRequest: {
+            email?: string;
+            name: string;
+            /** Format: int64 */
+            parentId?: number;
+            phone?: string;
+            principal?: string;
+            remark?: string;
+            /** Format: int32 */
+            sort?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        DeptDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        DeptInfo: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+        };
+        DeptUpdateRequest: {
+            email?: string;
+            /** Format: int64 */
+            id: number;
+            name?: string;
+            /** Format: int64 */
+            parentId?: number;
+            phone?: string;
+            principal?: string;
+            remark?: string;
+            /** Format: int32 */
+            sort?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        DictItemRequest: {
+            /** Format: int64 */
+            id?: number;
+            itemCode: string;
+            itemLabel: string;
+            /** Format: int32 */
+            sort?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        DictItemResponse: {
+            /** Format: int64 */
+            dictTypeId: number;
+            /** Format: int64 */
+            id: number;
+            itemCode: string;
+            itemLabel: string;
+            /** Format: int32 */
+            sort: number;
+            /** Format: int32 */
+            status: number;
+        };
+        DictTypeCreateRequest: {
+            description?: string;
+            dictCode: string;
+            dictName: string;
+            items?: components["schemas"]["DictItemRequest"][];
+            /** Format: int32 */
+            sort?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        DictTypeQueryRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            keyword: string;
+            /** Format: int32 */
+            pageSize: number;
+        };
+        DictTypeResponse: {
+            /** Format: date-time */
+            createTime: string;
+            description: string;
+            dictCode: string;
+            dictName: string;
+            /** Format: int64 */
+            id: number;
+            items: components["schemas"]["DictItemResponse"][];
+            /** Format: int32 */
+            sort: number;
+            /** Format: int32 */
+            status: number;
+            /** Format: date-time */
+            updateTime: string;
+        };
+        DictTypeUpdateRequest: {
+            description?: string;
+            dictName: string;
+            /** Format: int32 */
+            sort?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        DictionaryData: {
+            cssTag: string;
+            label: string;
+            /** Format: int32 */
+            value: number;
+        };
+        ExtraIconDTO: {
+            name: string;
+            svg: boolean;
+        };
+        FileListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            originalName: string;
+            /** Format: int32 */
+            pageSize: number;
+            storageType: string;
+        };
+        FileResponse: {
+            contentType: string;
+            /** Format: int64 */
+            createTime: number;
+            extension: string;
+            /** Format: int64 */
+            fileSize: number;
+            /** Format: int64 */
+            id: number;
+            originalName: string;
+            storageName: string;
+            storagePath: string;
+            storageType: string;
+        };
+        FileUploadResponse: {
+            /** Format: int64 */
+            fileId: number;
+            name: string;
+            url: string;
+        };
+        IdRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        ImportResponse: {
+            errorTruncated: boolean;
+            errors: string[];
+            /** Format: int32 */
+            failed: number;
+            /** Format: int32 */
+            success: number;
+            /** Format: int32 */
+            total: number;
+        };
+        ImportableTableInfo: {
+            /** Format: int32 */
+            columnCount: number;
+            comment: string;
+            compatible: boolean;
+            /** Format: int64 */
+            estimatedRows: number;
+            reasons: string[];
+            registered: boolean;
+            tableName: string;
+        };
+        LoginConfigResponse: {
+            dictionary: {
+                [key: string]: components["schemas"]["DictionaryData"][];
+            };
+            isCaptchaOn: boolean;
+            rsaPublicKey: string;
+        };
+        LoginLogResponse: {
+            address: string;
+            behavior: string;
+            browser: string;
+            /** Format: int64 */
+            id: number;
+            ip: string;
+            /** Format: int64 */
+            loginTime: number;
+            /** Format: int32 */
+            status: number;
+            system: string;
+            username: string;
+        };
+        /** @description 登录信息 */
+        LoginRequest: {
+            captchaCode?: string;
+            captchaCodeKey?: string;
+            password: string;
+            username: string;
+        };
+        LoginResponse: {
+            accessToken: string;
+            avatar: string;
+            expires: string;
+            nickname: string;
+            permissions: string[];
+            refreshToken: string;
+            roles: string[];
+            username: string;
+        };
+        MenuCreateRequest: {
+            auths: string;
+            frameLoading: boolean;
+            frameSrc: string;
+            hiddenTag: boolean;
+            icon: string;
+            isButton: boolean;
+            keepAlive: boolean;
+            /** Format: int32 */
+            menuType: number;
+            name: string;
+            /** Format: int64 */
+            parentId: number;
+            path: string;
+            /** Format: int32 */
+            rank: number;
+            showLink: boolean;
+            showParent: boolean;
+            /** Format: int32 */
+            status: number;
+            title: string;
+        };
+        MenuDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        MenuUpdateRequest: {
+            auths?: string;
+            frameLoading?: boolean;
+            frameSrc?: string;
+            hiddenTag?: boolean;
+            icon?: string;
+            /** Format: int64 */
+            id: number;
+            isButton?: boolean;
+            keepAlive?: boolean;
+            /** Format: int32 */
+            menuType?: number;
+            name?: string;
+            /** Format: int64 */
+            parentId?: number;
+            path?: string;
+            /** Format: int32 */
+            rank?: number;
+            showLink?: boolean;
+            showParent?: boolean;
+            /** Format: int32 */
+            status?: number;
+            title?: string;
+        };
+        MetaColumn: {
+            arrayElementType: string;
+            columnCode: string;
+            columnName: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            creatorId: number;
+            /** @enum {string} */
+            dataType: "STRING" | "TEXT" | "INTEGER" | "DECIMAL" | "BOOLEAN" | "DATE" | "DATETIME" | "ENUM" | "JSON" | "FILE" | "IMAGE" | "MULTI_IMAGE" | "UUID" | "TIMESTAMPTZ" | "ARRAY" | "GEO" | "REFERENCE";
+            defaultValue: string;
+            deleted: boolean;
+            dictCode: string;
+            displayExpression: string;
+            /** Format: int64 */
+            id: number;
+            index: boolean;
+            indexGroup: string;
+            indexType: string;
+            indexedColumn: boolean;
+            /** Format: int32 */
+            length: number;
+            listVisible: boolean;
+            listVisibleColumn: boolean;
+            nullable: boolean;
+            nullableColumn: boolean;
+            options: components["schemas"]["OptionItem"][];
+            ownerColumn: boolean;
+            /** Format: int32 */
+            precision: number;
+            referenceColumn: string;
+            referenceTable: string;
+            required: boolean;
+            /** Format: int32 */
+            scale: number;
+            searchType: string;
+            searchable: boolean;
+            searchableColumn: boolean;
+            /** Format: int32 */
+            sort: number;
+            /** Format: int64 */
+            tableId: number;
+            tenantColumn: boolean;
+            unique: boolean;
+            uniqueColumn: boolean;
+            /** Format: date-time */
+            updateTime: string;
+            /** Format: int64 */
+            updaterId: number;
+        };
+        MetaColumnRequest: {
+            arrayElementType?: string;
+            columnCode: string;
+            columnName: string;
+            dataType: string;
+            defaultValue?: string;
+            dictCode?: string;
+            displayExpression?: string;
+            /** Format: int64 */
+            id?: number;
+            index?: boolean;
+            indexGroup?: string;
+            indexType?: string;
+            /** Format: int32 */
+            length?: number;
+            listVisible?: boolean;
+            nullable?: boolean;
+            options?: components["schemas"]["OptionItem"][];
+            ownerColumn?: boolean;
+            /** Format: int32 */
+            precision?: number;
+            referenceColumn?: string;
+            referenceTable?: string;
+            required?: boolean;
+            /** Format: int32 */
+            scale?: number;
+            searchType?: string;
+            searchable?: boolean;
+            /** Format: int32 */
+            sort?: number;
+            tenantColumn?: boolean;
+            unique?: boolean;
+        };
+        MetaDTO: {
+            auths: string[];
+            /** Format: int32 */
+            dynamicLevel: number;
+            extraIcon: components["schemas"]["ExtraIconDTO"];
+            frameLoading: boolean;
+            frameSrc: string;
+            hiddenTag: boolean;
+            icon: string;
+            isFrameSrcInternal: boolean;
+            keepAlive: boolean;
+            /** Format: int32 */
+            rank: number;
+            roles: string[];
+            showLink: boolean;
+            showParent: boolean;
+            title: string;
+            transition: components["schemas"]["TransitionDTO"];
+        };
+        MetaDataListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            filters: {
+                [key: string]: Record<string, never>;
+            };
+            orderBy: string;
+            orderDir: string;
+            /** Format: int32 */
+            pageSize: number;
+            skipCount: boolean;
+        };
+        MetaTableCreateRequest: {
+            columns: components["schemas"]["MetaColumnRequest"][];
+            description?: string;
+            /** Format: int32 */
+            status?: number;
+            tableCode: string;
+            tableName: string;
+            tablePrefix?: string;
+        };
+        MetaTableGenerateRequest: {
+            backendDir: string;
+            basePath: string;
+            frontendDir: string;
+            overwrite: boolean;
+        };
+        MetaTableGenerateResponse: {
+            backendDir: string;
+            /** Format: int32 */
+            files: number;
+            frontendDir: string;
+        };
+        MetaTableImportRequest: {
+            description?: string;
+            displayName?: string;
+            tableName: string;
+        };
+        MetaTableListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            keyword: string;
+            /** Format: int32 */
+            pageSize: number;
+        };
+        MetaTableMigration: {
+            changeType: string;
+            columnCode: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            creatorId: number;
+            ddlSql: string;
+            deleted: boolean;
+            /** Format: date-time */
+            executedAt: string;
+            /** Format: int64 */
+            id: number;
+            newDefault: string;
+            newType: string;
+            oldColumnCode: string;
+            oldDefault: string;
+            oldType: string;
+            status: string;
+            /** Format: int64 */
+            tableId: number;
+            /** Format: date-time */
+            updateTime: string;
+            /** Format: int64 */
+            updaterId: number;
+            /** Format: int32 */
+            version: number;
+        };
+        MetaTableResponse: {
+            columns: components["schemas"]["MetaColumn"][];
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            creatorId: number;
+            creatorName: string;
+            description: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: int32 */
+            status: number;
+            tableCode: string;
+            tableName: string;
+            tablePrefix: string;
+            /** Format: date-time */
+            updateTime: string;
+            /** Format: int64 */
+            updaterId: number;
+            updaterName: string;
+        };
+        MetaTableUpdateRequest: {
+            columns?: components["schemas"]["MetaColumnRequest"][];
+            description?: string;
+            force?: boolean;
+            /** Format: int32 */
+            status?: number;
+            tableName: string;
+        };
+        NoticeCreateRequest: {
+            noticeContent?: string;
+            noticeTitle: string;
+            /** Format: int32 */
+            noticeType?: number;
+            remark?: string;
+            /** Format: int32 */
+            status?: number;
+        };
+        NoticeDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        NoticeResponse: {
+            /** Format: int64 */
+            createTime: number;
+            /** Format: int64 */
+            id: number;
+            noticeContent: string;
+            noticeTitle: string;
+            /** Format: int32 */
+            noticeType: number;
+            remark: string;
+            /** Format: int32 */
+            status: number;
+        };
+        NoticeUpdateRequest: {
+            /** Format: int64 */
+            id: number;
+            noticeContent?: string;
+            noticeTitle?: string;
+            /** Format: int32 */
+            noticeType?: number;
+            remark?: string;
+            /** Format: int32 */
+            status?: number;
+        };
+        OnlineLogListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            /** Format: int32 */
+            pageSize: number;
+            username: string;
+        };
+        OnlineUserResponse: {
+            address: string;
+            browser: string;
+            id: string;
+            ip: string;
+            /** Format: int64 */
+            loginTime: number;
+            system: string;
+            username: string;
+        };
+        OperationLogResponse: {
+            address: string;
+            browser: string;
+            /** Format: int64 */
+            id: number;
+            ip: string;
+            module: string;
+            /** Format: int64 */
+            operatingTime: number;
+            /** Format: int32 */
+            status: number;
+            summary: string;
+            system: string;
+            username: string;
+        };
+        OptionItem: {
+            label: string;
+            value: Record<string, never>;
+        };
+        PermissionMenuNode: {
+            button: boolean;
+            children: components["schemas"]["PermissionMenuNode"][];
+            /** Format: int64 */
+            id: number;
+            name: string;
+            /** Format: int64 */
+            parentId: number;
+            permission: string;
+        };
+        PermissionUpdateRequest: {
+            menuIds: number[];
+        };
+        PreviewChange: {
+            action: string;
+            columnCode: string;
+            ddl: string[];
+            newDefault: string;
+            newNullable: boolean;
+            newType: string;
+            oldColumnCode: string;
+            oldDefault: string;
+            oldNullable: boolean;
+            oldType: string;
+            type: string;
+            /** Format: int64 */
+            violations: number;
+        };
+        PreviewColumn: {
+            audit: boolean;
+            columnCode: string;
+            comment: string;
+            dataType: string;
+            indexed: boolean;
+            /** Format: int32 */
+            length: number;
+            /** Format: int32 */
+            precision: number;
+            required: boolean;
+            /** Format: int32 */
+            scale: number;
+            /** Format: int32 */
+            sort: number;
+            unique: boolean;
+            warning: string;
+        };
+        RefreshTokenRequest: {
+            refreshToken: string;
+        };
+        RefreshTokenResponse: {
+            accessToken: string;
+            expires: string;
+            refreshToken: string;
+        };
+        RequestContext: {
+            /** Format: int32 */
+            app_id: number;
+            client_version: components["schemas"]["ClientVersion"];
+            /** Format: int64 */
+            current_uid: number;
+            ip: string;
+            is_official_app: boolean;
+            officialApp: boolean;
+            platform: string;
+            request_id: string;
+        };
+        ResponseResultString: {
+            /** Format: int32 */
+            code: number;
+            data: string;
+            message: string;
+            msg: string;
+        };
+        RoleCreateRequest: {
+            code: string;
+            name: string;
+            remark?: string;
+        };
+        RoleDataScopeRequest: {
+            /** Format: int32 */
+            dataScope: number;
+            deptIds?: number[];
+            /** Format: int64 */
+            id: number;
+        };
+        RoleDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        RoleMenuRequest: {
+            /** Format: int64 */
+            id: number;
+            menuIds?: number[];
+        };
+        RoleStatusRequest: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int32 */
+            status: number;
+        };
+        RoleUpdateRequest: {
+            code?: string;
+            /** Format: int64 */
+            id: number;
+            name?: string;
+            remark?: string;
+        };
+        RouterDTO: {
+            children: components["schemas"]["RouterDTO"][];
+            meta: components["schemas"]["MetaDTO"];
+            name: string;
+            path: string;
+        };
+        SchedulerJobListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            jobGroup: string;
+            jobName: string;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            status: number;
+        };
+        SchedulerJobResponse: {
+            beanName: string;
+            concurrent: boolean;
+            /** Format: date-time */
+            createTime: string;
+            cron: string;
+            description: string;
+            /** Format: int64 */
+            id: number;
+            jobGroup: string;
+            jobName: string;
+            methodName: string;
+            methodParams: string;
+            /** Format: int32 */
+            misfirePolicy: number;
+            /** Format: int32 */
+            status: number;
+            /** Format: date-time */
+            updateTime: string;
+        };
+        SchedulerJobUpsertRequest: {
+            beanName: string;
+            concurrent: boolean;
+            cron: string;
+            description: string;
+            jobGroup: string;
+            jobName: string;
+            methodName: string;
+            methodParams: string;
+            /** Format: int32 */
+            misfirePolicy: number;
+            /** Format: int32 */
+            status: number;
+        };
+        SchedulerLogListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            /** Format: int64 */
+            jobId: number;
+            /** Format: int32 */
+            pageSize: number;
+        };
+        SchedulerLogResponse: {
+            beanName: string;
+            /** Format: int64 */
+            durationMs: number;
+            errorMessage: string;
+            /** Format: date-time */
+            finishedAt: string;
+            /** Format: int64 */
+            id: number;
+            jobGroup: string;
+            /** Format: int64 */
+            jobId: number;
+            jobName: string;
+            methodName: string;
+            methodParams: string;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: int32 */
+            status: number;
+        };
+        SchemaPreview: {
+            changes: components["schemas"]["PreviewChange"][];
+            dangerous: boolean;
+        };
+        ServerInfoResponse: {
+            cpu: Record<string, never>;
+            disks: Record<string, never>;
+            error: string;
+            jvm: Record<string, never>;
+            memory: Record<string, never>;
+            os: Record<string, never>;
+        };
+        SseEmitter: {
+            /** Format: int64 */
+            timeout: number;
+        };
+        TableImportPreview: {
+            columns: components["schemas"]["PreviewColumn"][];
+            comment: string;
+            compatible: boolean;
+            compositeIndexes: string[];
+            reasons: string[];
+            tableName: string;
+        };
+        TaskActionRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        TaskCreateRequest: {
+            description?: string;
+            title: string;
+            /** Format: int64 */
+            uid?: number;
+        };
+        TaskDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        TaskListRequest: {
+            /** Format: int32 */
+            currentPage: number;
+            /** Format: int32 */
+            pageSize: number;
+            status: string;
+            title: string;
+            /** Format: int64 */
+            uid: number;
+        };
+        TaskPageResponseTaskResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["TaskResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        TaskResponse: {
+            /** Format: int64 */
+            createTime: number;
+            description: string;
+            /** Format: int64 */
+            id: number;
+            status: string;
+            statusLabel: string;
+            title: string;
+            /** Format: int64 */
+            uid: number;
+        };
+        TaskUpdateRequest: {
+            description?: string;
+            /** Format: int64 */
+            id: number;
+            title: string;
+            /** Format: int64 */
+            uid?: number;
+        };
+        TransitionDTO: {
+            enterTransition: string;
+            leaveTransition: string;
+            name: string;
+        };
+        UploadFileResponse: {
+            /** Format: int64 */
+            fileId: number;
+            /** Format: int64 */
+            fileSize: number;
+            originalName: string;
+            url: string;
+        };
+        UserCreateRequest: {
+            /** Format: email */
+            email?: string;
+            nickname: string;
+            /** Format: int64 */
+            parentId?: number;
+            password: string;
+            phone?: string;
+            remark?: string;
+            /** Format: int32 */
+            sex?: number;
+            /** Format: int32 */
+            status: number;
+            username: string;
+        };
+        UserDeleteRequest: {
+            /** Format: int64 */
+            id: number;
+        };
+        UserPasswordRequest: {
+            /** Format: int64 */
+            id: number;
+            newPwd: string;
+        };
+        UserResponse: {
+            avatar: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            creatorId: number;
+            creatorName: string;
+            /** Format: int64 */
+            deptId: number;
+            deptName: string;
+            email: string;
+            /** Format: date-time */
+            loginDate: string;
+            loginIp: string;
+            nickname: string;
+            phoneNumber: string;
+            remark: string;
+            /** Format: int64 */
+            roleId: number;
+            roleName: string;
+            /** Format: int32 */
+            sex: number;
+            /** Format: int32 */
+            status: number;
+            /** Format: date-time */
+            updateTime: string;
+            /** Format: int64 */
+            updaterId: number;
+            updaterName: string;
+            /** Format: int64 */
+            userId: number;
+            /** Format: int32 */
+            userType: number;
+            username: string;
+        };
+        UserRoleRequest: {
+            /** Format: int64 */
+            id: number;
+            ids?: number[];
+        };
+        UserStatusRequest: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int32 */
+            status: number;
+        };
+        UserUpdateRequest: {
+            email?: string;
+            /** Format: int64 */
+            id: number;
+            nickname?: string;
+            /** Format: int64 */
+            parentId?: number;
+            phone?: string;
+            remark?: string;
+            /** Format: int32 */
+            sex?: number;
+            /** Format: int32 */
+            status?: number;
+            username?: string;
+        };
+        Version: {
+            /** Format: int32 */
+            build: number;
+            /** Format: int32 */
+            major: number;
+            /** Format: int32 */
+            minor: number;
+            /** Format: int32 */
+            revision: number;
+        };
+        WebArticleCreateRequest: {
+            /** Format: int64 */
+            categoryId: number;
+            content: string;
+            /** Format: int64 */
+            coverImageFileId?: number;
+            summary?: string;
+            title: string;
+        };
+        WebArticleDetailResponse: {
+            /** Format: int64 */
+            categoryId: number;
+            categoryName: string;
+            categorySlug: string;
+            content: string;
+            /** Format: int64 */
+            coverImageFileId: number;
+            coverImageUrl: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: date-time */
+            publishTime: string;
+            slug: string;
+            summary: string;
+            title: string;
+        };
+        WebArticleSummaryResponse: {
+            categoryName: string;
+            /** Format: int64 */
+            coverImageFileId: number;
+            coverImageUrl: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: date-time */
+            publishTime: string;
+            slug: string;
+            summary: string;
+            title: string;
+        };
+        WebCategoryResponse: {
+            /** Format: int64 */
+            articleCount: number;
+            /** Format: int64 */
+            id: number;
+            name: string;
+            slug: string;
+            /** Format: int32 */
+            sortOrder: number;
+        };
+        WebChangePasswordRequest: {
+            confirmPassword: string;
+            newPassword: string;
+            oldPassword: string;
+        };
+        WebDashboardMetricsResponse: {
+            /** Format: int64 */
+            onlineNow: number;
+            /** Format: int64 */
+            todayLogin: number;
+            /** Format: int64 */
+            todayOperation: number;
+            /** Format: int64 */
+            userTotal: number;
+        };
+        WebLoginRequest: {
+            password: string;
+            username: string;
+        };
+        WebLoginResponse: {
+            accessToken: string;
+            avatar: string;
+            expires: string;
+            nickname: string;
+            refreshToken: string;
+            tokenName: string;
+            /** Format: int64 */
+            userId: number;
+            username: string;
+        };
+        WebLogoutRequest: {
+            refreshToken: string;
+        };
+        WebNoticeResponse: {
+            content: string;
+            /** Format: date-time */
+            createTime: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: int32 */
+            noticeType: number;
+            title: string;
+        };
+        WebOperationLogResponse: {
+            /** Format: int64 */
+            id: number;
+            module: string;
+            /** Format: date-time */
+            operatingTime: string;
+            summary: string;
+            username: string;
+        };
+        WebPageResponseWebArticleSummaryResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["WebArticleSummaryResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
+        WebRefreshTokenRequest: {
+            refreshToken: string;
+        };
+        WebRegisterRequest: {
+            code: string;
+            confirmPassword: string;
+            /** Format: email */
+            email: string;
+            password: string;
+        };
+        WebResetPasswordRequest: {
+            code: string;
+            confirmPassword: string;
+            /** Format: email */
+            email: string;
+            newPassword: string;
+        };
+        WebSendVerificationCodeRequest: {
+            /** Format: email */
+            email: string;
+            purpose: string;
+        };
+        WebUserProfileResponse: {
+            avatar: string;
+            nickname: string;
+            /** Format: int64 */
+            userId: number;
+            username: string;
+        };
     };
-  };
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: {
+        /** @description Error response (RFC 9457 ProblemDetail) */
+        Error: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    detail: string;
+                    instance: string;
+                    status: number;
+                    title: string;
+                    type: string;
+                };
+            };
+        };
+    };
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  getCaptchaImg: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CaptchaResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getAsyncRoutes: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RouterDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getConfig: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LoginConfigResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getLoginUserInfo: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CurrentLoginUserResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getRouters: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RouterDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  login: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["LoginRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LoginResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  logout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["RefreshTokenRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  refreshToken: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RefreshTokenRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RefreshTokenResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  config: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: Record<string, never>;
-          };
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  sessions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: Record<string, never>;
-          }[];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createSession: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: Record<string, never>;
-          };
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete_5: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  messages: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: string;
-          }[];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  send: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ChatMessageRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "text/event-stream": components["schemas"]["SseEmitter"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  list_3: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsArticleListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseAdminCmsArticleResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  create_3: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsArticleCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete_3: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["IdRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  update_4: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsArticleUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  offline: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  publish: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  list_2: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsCategoryListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseAdminCmsCategoryResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  create_2: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsCategoryCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete_2: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["IdRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  update_3: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminCmsCategoryUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  uploadMarkdownImage: {
-    parameters: {
-      query: {
-        "file[]": string[];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": {
-            [key: string]: Record<string, never>;
-          };
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getConfigList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BasePageRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseConfigResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createConfig: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConfigCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteConfig: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConfigDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateConfig: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConfigUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  metrics: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DashboardMetricsResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  recentActivities: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DashboardActivity"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  todo: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DashboardTodo"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  trends: {
-    parameters: {
-      query?: {
-        days?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DashboardTrendPoint"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getDeptList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminDeptDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createDept: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeptCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteDept: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeptDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateDept: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeptUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  listFiles: {
-    parameters: {
-      query: {
-        params: components["schemas"]["FileListRequest"];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseFileResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  downloadFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        fileId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": string;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  uploadFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["UploadFileResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  uploadImage: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["UploadFileResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        fileId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  token: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ResponseResultString"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getLoginLogsList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BasePageRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseLoginLogResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  clearLoginLogs: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteLoginLog: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getMenuList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminMenuDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createMenu: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MenuCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteMenu: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MenuDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateMenu: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MenuUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  list_1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseMetaTableResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  create_1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  importTable: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableImportRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  importPreview: {
-    parameters: {
-      query: {
-        tableName: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TableImportPreview"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  importableTables: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ImportableTableInfo"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  detail: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetaTableResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  update_2: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete: {
-    parameters: {
-      query?: {
-        force?: boolean;
-      };
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateMeta: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  copy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": string;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  listData: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaDataListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseMapStringObject"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createData: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          [key: string]: Record<string, never>;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateData: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-        dataId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          [key: string]: Record<string, never>;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteData: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-        dataId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteCheck: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  export_1: {
-    parameters: {
-      query?: {
-        format?: string;
-      };
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  exportMigration: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": string;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  generate: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableGenerateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetaTableGenerateResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  importData: {
-    parameters: {
-      query?: {
-        format?: string;
-      };
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ImportResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  migrations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetaTableMigration"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  schemaPreview: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tableCode: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MetaTableUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SchemaPreview"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getCacheInfo: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CacheInfoResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getOnlineLogsList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["OnlineLogListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseOnlineUserResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getNoticeList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BasePageRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseNoticeResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createNotice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NoticeCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteNotice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NoticeDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateNotice: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NoticeUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getOperationLogsList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BasePageRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseOperationLogResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  clearOperLogs: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteOperLog: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  menuTree: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PermissionMenuNode"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  rolePermissions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        roleId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number[];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  saveRolePermissions: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        roleId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PermissionUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getRoleList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminRoleListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseAdminRoleDTO"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  listAllRoles: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminRoleSimpleDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createRole: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateRoleDataScope: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleDataScopeRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteRole: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getRoleMenuTree: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminRoleMenuDTO"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getRoleMenuIds: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminRoleIdRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number[];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  saveRoleMenu: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleMenuRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateRoleStatus: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleStatusRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateRole: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RoleUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  list_4: {
-    parameters: {
-      query: {
-        query: components["schemas"]["SchedulerJobListRequest"];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseSchedulerJobResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  add: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SchedulerJobUpsertRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  logList: {
-    parameters: {
-      query: {
-        body: components["schemas"]["SchedulerLogListRequest"];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseSchedulerLogResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  pause: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  resume: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  run: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  update_1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SchedulerJobUpsertRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  validateCron: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CronValidateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete_4: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getServerInfo: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ServerInfoResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DictItemRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  listTypes: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DictTypeQueryRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseDictTypeResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createType: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DictTypeCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createItem: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        typeId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DictItemRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getTypeByCode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        typeKey: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DictTypeResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateType: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        typeKey: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DictTypeUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteType: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        typeKey: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  list: {
-    parameters: {
-      query: {
-        rc: components["schemas"]["RequestContext"];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TaskPageResponseTaskResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  cancel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskActionRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  complete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskActionRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  create: {
-    parameters: {
-      query: {
-        rc: components["schemas"]["RequestContext"];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  delete_1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  start: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskActionRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  update: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TaskUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getUserList: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminUserListRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AdminPageResponseAdminUserDTO"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  assignUserRole: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserRoleRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createUser: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  deleteUser: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserDeleteRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  export: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  listRoleIds: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AdminUserIdRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": number[];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  resetUserPassword: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserPasswordRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateUserStatus: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserStatusRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  updateUser: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["UserUpdateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getArticles: {
-    parameters: {
-      query?: {
-        categoryId?: number;
-        currentPage?: number;
-        pageSize?: number;
-        keyword?: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebPageResponseWebArticleSummaryResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  createArticle: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebArticleCreateRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": number;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getArticle: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        slug: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebArticleDetailResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  getCategories: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebCategoryResponse"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  webMetrics: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebDashboardMetricsResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  upload: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["FileUploadResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  download: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        fileId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": string;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  forgotPassword: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebSendVerificationCodeRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  webToken: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["ResponseResultString"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  webLogin: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebLoginRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebLoginResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  webLogout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["WebLogoutRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  notices: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebNoticeResponse"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  operationLogs: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebOperationLogResponse"][];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  webRefreshToken: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebRefreshTokenRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebLoginResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  register: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebRegisterRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebLoginResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  resetPassword: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebResetPasswordRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  myArticles: {
-    parameters: {
-      query?: {
-        currentPage?: number;
-        pageSize?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebPageResponseWebArticleSummaryResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  changePassword: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebChangePasswordRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  profile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": components["schemas"]["WebUserProfileResponse"];
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
-  sendVerificationCode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WebSendVerificationCodeRequest"];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "*/*": boolean;
-        };
-      };
-      "4XX": components["responses"]["Error"];
-    };
-  };
+    getCaptchaImg: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptchaResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getAsyncRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RouterDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginConfigResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getLoginUserInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrentLoginUserResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getRouters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RouterDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    refreshToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefreshTokenResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    config: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: Record<string, never>;
+                    };
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    sessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: Record<string, never>;
+                    }[];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: Record<string, never>;
+                    };
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    messages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    }[];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsArticleListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseAdminCmsArticleResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsArticleCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    update_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsArticleUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    offline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsCategoryListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseAdminCmsCategoryResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsCategoryCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    update_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCmsCategoryUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    uploadMarkdownImage: {
+        parameters: {
+            query: {
+                "file[]": string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: Record<string, never>;
+                    };
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getConfigList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasePageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseConfigResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    metrics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardMetricsResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    recentActivities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardActivity"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    todo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardTodo"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    trends: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardTrendPoint"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getDeptList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminDeptDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createDept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeptCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteDept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeptDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateDept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeptUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    listFiles: {
+        parameters: {
+            query: {
+                params: components["schemas"]["FileListRequest"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseFileResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    downloadFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    uploadFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadFileResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    uploadImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadFileResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    token: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseResultString"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getLoginLogsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasePageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseLoginLogResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    clearLoginLogs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteLoginLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getMenuList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminMenuDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MenuCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MenuDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MenuUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseMetaTableResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    importTable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    importPreview: {
+        parameters: {
+            query: {
+                tableName: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImportPreview"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    importableTables: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportableTableInfo"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetaTableResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete: {
+        parameters: {
+            query?: {
+                force?: boolean;
+            };
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateMeta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    copy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    listData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaDataListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseMapStringObject"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: Record<string, never>;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+                dataId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: Record<string, never>;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+                dataId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    export_1: {
+        parameters: {
+            query?: {
+                format?: string;
+            };
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    exportMigration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    generate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableGenerateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetaTableGenerateResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    importData: {
+        parameters: {
+            query?: {
+                format?: string;
+            };
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    migrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetaTableMigration"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    schemaPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemaPreview"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getCacheInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CacheInfoResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getOnlineLogsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnlineLogListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseOnlineUserResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getNoticeList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasePageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseNoticeResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createNotice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteNotice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateNotice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getOperationLogsList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BasePageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseOperationLogResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    clearOperLogs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteOperLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    menuTree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PermissionMenuNode"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    rolePermissions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                roleId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number[];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    saveRolePermissions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                roleId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PermissionUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getRoleList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminRoleListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseAdminRoleDTO"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    listAllRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminRoleSimpleDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateRoleDataScope: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleDataScopeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getRoleMenuTree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminRoleMenuDTO"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getRoleMenuIds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminRoleIdRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number[];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    saveRoleMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleMenuRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateRoleStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    list_4: {
+        parameters: {
+            query: {
+                query: components["schemas"]["SchedulerJobListRequest"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseSchedulerJobResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchedulerJobUpsertRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    logList: {
+        parameters: {
+            query: {
+                body: components["schemas"]["SchedulerLogListRequest"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseSchedulerLogResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    pause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    resume: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchedulerJobUpsertRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    validateCron: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CronValidateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getServerInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerInfoResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    listTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictTypeQueryRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseDictTypeResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictTypeCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getTypeByCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DictTypeResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeKey: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictTypeUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                typeKey: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    list: {
+        parameters: {
+            query: {
+                rc: components["schemas"]["RequestContext"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskPageResponseTaskResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    create: {
+        parameters: {
+            query: {
+                rc: components["schemas"]["RequestContext"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getUserList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUserListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseAdminUserDTO"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    assignUserRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserRoleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    deleteUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    export: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    listRoleIds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUserIdRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": number[];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    resetUserPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateUserStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    updateUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getArticles: {
+        parameters: {
+            query?: {
+                categoryId?: number;
+                currentPage?: number;
+                pageSize?: number;
+                keyword?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebPageResponseWebArticleSummaryResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    createArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebArticleCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": number;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebArticleDetailResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    getCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebCategoryResponse"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    webMetrics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebDashboardMetricsResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FileUploadResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    forgotPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebSendVerificationCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    webToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseResultString"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    webLogin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebLoginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebLoginResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    webLogout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["WebLogoutRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    notices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebNoticeResponse"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    operationLogs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebOperationLogResponse"][];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    webRefreshToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebRefreshTokenRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebLoginResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebRegisterRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebLoginResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    resetPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebResetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    myArticles: {
+        parameters: {
+            query?: {
+                currentPage?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebPageResponseWebArticleSummaryResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    changePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebChangePasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WebUserProfileResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    sendVerificationCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebSendVerificationCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
 }

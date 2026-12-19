@@ -14,7 +14,9 @@ export default defineConfig([
     "*.d.ts",
     "public/*",
     "src/assets/**",
-    "src/**/iconfont/**"
+    "src/**/iconfont/**",
+    "src/types/schema.d.ts",
+    "src/types/enums.generated.ts"
   ]),
   {
     ...js.configs.recommended,
