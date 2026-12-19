@@ -51,6 +51,16 @@ export const refreshTokenApi = (data?: object) => {
   });
 };
 
+/** 退出登录（销毁服务端会话与刷新令牌，失败不弹全局错误提示） */
+export const logoutApi = (data?: { refreshToken?: string }) => {
+  return http.request<ApiResponse<boolean>>(
+    "post",
+    "/admin/auth/logout",
+    { data },
+    { silentError: true }
+  );
+};
+
 /** 账户设置-个人信息 */
 export const getMine = (data?: object) => {
   return http.request<UserInfoResult>("get", "/mine", { data });

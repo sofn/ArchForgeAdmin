@@ -11,10 +11,17 @@ import {
   type UserResult,
   type RefreshTokenResult,
   getLogin,
+  logoutApi,
   refreshTokenApi
 } from "@/api/user";
 import { useMultiTagsStoreHook } from "./multiTags";
-import { type DataInfo, setToken, removeToken, userKey } from "@/utils/auth";
+import {
+  type DataInfo,
+  getToken,
+  setToken,
+  removeToken,
+  userKey
+} from "@/utils/auth";
 
 export const useUserStore = defineStore("pure-user", {
   state: (): userType => ({
@@ -92,8 +99,19 @@ export const useUserStore = defineStore("pure-user", {
           });
       });
     },
-    /** 前端登出（不调用接口） */
-    logOut() {
+    /** 登出：默认通知后端销毁当前会话与 refreshToken，无论接口成功与否都清理本地状态 */
+    async logOut(options?: { remote?: boolean }) {
+      const remote = options?.remote ?? true;
+      const token = getToken();
+      if (remote && token?.accessToken) {
+        try {
+          await logoutApi(
+            token.refreshToken ? { refreshToken: token.refreshToken } : {}
+          );
+        } catch {
+          // 服务端会话可能已过期或网络不可达，仍然继续清理本地状态
+        }
+      }
       this.username = "";
       this.roles = [];
       this.permissions = [];

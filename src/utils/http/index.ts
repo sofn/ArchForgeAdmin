@@ -95,7 +95,7 @@ class PureHttp {
       .catch(error => {
         PureHttp.requests.forEach(({ reject }) => reject(error));
         PureHttp.requests = [];
-        useUserStoreHook().logOut();
+        useUserStoreHook().logOut({ remote: false });
         message(transformI18n($t("login.pureLoginExpired")), {
           type: "warning"
         });
@@ -175,7 +175,9 @@ class PureHttp {
       (error: PureHttpError) => {
         const $error = error;
         $error.isCancelRequest = Axios.isCancel($error);
-        if (!$error.isCancelRequest) {
+        const silent = (error.config as PureHttpRequestConfig | undefined)
+          ?.silentError;
+        if (!$error.isCancelRequest && !silent) {
           toastHttpError($error);
         }
         // 所有的响应异常 区分来源为取消请求/非取消请求

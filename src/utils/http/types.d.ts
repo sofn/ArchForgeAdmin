@@ -44,6 +44,8 @@ export interface PureHttpResponse extends AxiosResponse {
 export interface PureHttpRequestConfig extends AxiosRequestConfig {
   beforeRequestCallback?: (request: PureHttpRequestConfig) => void;
   beforeResponseCallback?: (response: PureHttpResponse) => void;
+  /** Suppress the global error toast on HTTP errors (used by best-effort calls like logout). */
+  silentError?: boolean;
 }
 
 export default class PureHttp {
