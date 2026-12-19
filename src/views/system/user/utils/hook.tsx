@@ -47,6 +47,7 @@ import {
   onMounted
 } from "vue";
 import { latestRequest } from "@/utils/latestRequest";
+import { hasPerms } from "@/utils/auth";
 
 export function useUser(tableRef: Ref, treeRef: Ref) {
   const form = reactive({
@@ -507,17 +508,25 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
     treeLoading.value = true;
     onSearch();
 
-    // 归属部门
-    const { code, data } = await getDeptList();
-    if (code === 0) {
-      higherDeptOptions.value = handleTree(data);
-      treeData.value = handleTree(data);
+    // 归属部门（与后端 DeptController 一致：任一 list 权限即可查询）
+    if (
+      hasPerms("system:dept:list") ||
+      hasPerms("system:user:list") ||
+      hasPerms("system:role:list")
+    ) {
+      const { code, data } = await getDeptList();
+      if (code === 0) {
+        higherDeptOptions.value = handleTree(data);
+        treeData.value = handleTree(data);
+      }
     }
 
     treeLoading.value = false;
 
-    // 角色列表
-    roleOptions.value = (await getAllRoleList()).data ?? [];
+    // 角色列表（分配角色下拉使用，仅持有角色查询权限时拉取）
+    if (hasPerms("system:role:query")) {
+      roleOptions.value = (await getAllRoleList()).data ?? [];
+    }
   });
 
   return {

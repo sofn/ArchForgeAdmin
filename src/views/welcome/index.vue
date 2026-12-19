@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
 import ReCol from "@/components/ReCol";
+import { hasPerms } from "@/utils/auth";
 import { useDark } from "./utils";
 import { ReNormalCountTo } from "@/components/ReCountTo";
 import { ChartBar, ChartLine } from "./components/charts";
@@ -24,6 +25,7 @@ defineOptions({
 });
 
 const { isDark } = useDark();
+const canViewDashboard = computed(() => hasPerms("dashboard:view"));
 const metrics = reactive<DashboardMetrics>({
   userCount: 0,
   articleCount: 0,
@@ -66,6 +68,9 @@ const cards = [
 ] as const;
 
 onMounted(async () => {
+  if (!canViewDashboard.value) {
+    return;
+  }
   const [m, t, a, d] = await Promise.all([
     getDashboardMetrics(),
     getDashboardTrends(7),
@@ -81,7 +86,12 @@ onMounted(async () => {
 
 <template>
   <div>
-    <el-row :gutter="24" justify="space-around">
+    <el-card v-if="!canViewDashboard" shadow="never">
+      <el-empty
+        description="欢迎使用 ArchForge 管理后台（当前角色未开通仪表盘统计权限）"
+      />
+    </el-card>
+    <el-row v-else :gutter="24" justify="space-around">
       <re-col
         v-for="(item, index) in cards"
         :key="index"
