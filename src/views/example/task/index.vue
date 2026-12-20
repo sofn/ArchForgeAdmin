@@ -85,7 +85,7 @@ const {
     <PureTableBar title="任务管理" :columns="columns" @refresh="onSearch">
       <template #buttons>
         <el-button
-          v-perms="['example:task:add']"
+          v-perms="['task:add']"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -115,7 +115,7 @@ const {
         >
           <template #operation="{ row }">
             <el-button
-              v-if="hasPerms(['example:task:edit'])"
+              v-if="hasPerms(['task:edit'])"
               class="reset-margin"
               link
               type="primary"
@@ -126,7 +126,7 @@ const {
               修改
             </el-button>
             <el-popconfirm
-              v-if="hasPerms(['example:task:remove'])"
+              v-if="hasPerms(['task:remove'])"
               :title="`是否确认删除任务${row.title}`"
               @confirm="handleDelete(row)"
             >
@@ -143,9 +143,7 @@ const {
               </template>
             </el-popconfirm>
             <el-button
-              v-if="
-                hasPerms(['example:task:start']) && row.status === 'CREATED'
-              "
+              v-if="hasPerms(['task:start']) && row.status === 'CREATED'"
               class="reset-margin"
               link
               type="primary"
@@ -156,10 +154,7 @@ const {
               开始
             </el-button>
             <el-button
-              v-if="
-                hasPerms(['example:task:complete']) &&
-                row.status === 'IN_PROGRESS'
-              "
+              v-if="hasPerms(['task:complete']) && row.status === 'IN_PROGRESS'"
               class="reset-margin"
               link
               type="success"
@@ -170,10 +165,7 @@ const {
               完成
             </el-button>
             <el-button
-              v-if="
-                hasPerms(['example:task:cancel']) &&
-                row.status === 'IN_PROGRESS'
-              "
+              v-if="hasPerms(['task:cancel']) && row.status === 'IN_PROGRESS'"
               class="reset-margin"
               link
               type="danger"
