@@ -7,14 +7,16 @@ const {
   removeTokenMock,
   resetRouterMock,
   pushMock,
-  handleTagsMock
+  handleTagsMock,
+  storageRemoveMock
 } = vi.hoisted(() => ({
   logoutApiMock: vi.fn(),
   getTokenMock: vi.fn(),
   removeTokenMock: vi.fn(),
   resetRouterMock: vi.fn(),
   pushMock: vi.fn(),
-  handleTagsMock: vi.fn()
+  handleTagsMock: vi.fn(),
+  storageRemoveMock: vi.fn()
 }));
 
 vi.mock("@/api/user", () => ({
@@ -24,6 +26,7 @@ vi.mock("@/api/user", () => ({
 }));
 vi.mock("@/utils/auth", () => ({
   userKey: "user-info",
+  getStoredUserInfo: () => null,
   getToken: getTokenMock,
   setToken: vi.fn(),
   removeToken: removeTokenMock
@@ -36,7 +39,7 @@ vi.mock("../utils", () => ({
   router: { push: pushMock },
   resetRouter: resetRouterMock,
   routerArrays: [],
-  storageLocal: () => ({ getItem: () => null })
+  storageLocal: () => ({ getItem: () => null, removeItem: storageRemoveMock })
 }));
 
 import { useUserStore } from "./user";
@@ -56,6 +59,8 @@ describe("useUserStore.logOut", () => {
     logoutApiMock.mockResolvedValue({ code: 0, data: true });
 
     const userStore = useUserStore();
+    userStore.SET_AVATAR("https://cdn.example/a.png");
+    userStore.SET_NICKNAME("Admin");
     userStore.SET_USERNAME("admin");
     userStore.SET_ROLES(["admin"]);
     userStore.SET_PERMS(["*"]);
@@ -64,8 +69,11 @@ describe("useUserStore.logOut", () => {
 
     expect(logoutApiMock).toHaveBeenCalledWith({ refreshToken: "ref-1" });
     expect(removeTokenMock).toHaveBeenCalledTimes(1);
+    expect(storageRemoveMock).toHaveBeenCalledWith("async-routes");
     expect(resetRouterMock).toHaveBeenCalledTimes(1);
     expect(pushMock).toHaveBeenCalledWith("/login");
+    expect(userStore.avatar).toBe("");
+    expect(userStore.nickname).toBe("");
     expect(userStore.username).toBe("");
     expect(userStore.roles).toEqual([]);
     expect(userStore.permissions).toEqual([]);

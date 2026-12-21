@@ -7,13 +7,7 @@ import remainingRouter from "./modules/remaining";
 import { selectStaticRouteModules } from "./staticModules";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import { usePermissionStoreHook } from "@/store/modules/permission";
-import {
-  isUrl,
-  openLink,
-  cloneDeep,
-  isAllEmpty,
-  storageLocal
-} from "@pureadmin/utils";
+import { isUrl, openLink, cloneDeep, isAllEmpty } from "@pureadmin/utils";
 import {
   ascending,
   getTopMenu,
@@ -32,8 +26,7 @@ import {
   createRouter
 } from "vue-router";
 import {
-  type DataInfo,
-  userKey,
+  getStoredUserInfo,
   hasAnyPerm,
   removeToken,
   multipleTabsKey
@@ -136,7 +129,7 @@ router.beforeEach((to: ToRouteType, _from) => {
       handleAliveRoute(to);
     }
   }
-  const userInfo = storageLocal().getItem<DataInfo<number>>(userKey);
+  const userInfo = getStoredUserInfo();
   const externalLink = isUrl(to?.name as string);
   if (!externalLink) {
     to.matched.some(item => {

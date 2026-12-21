@@ -1,6 +1,11 @@
 import Cookies from "js-cookie";
 import { useUserStoreHook } from "@/store/modules/user";
-import { storageLocal, isString, isIncludeAllChildren } from "@pureadmin/utils";
+import {
+  storageLocal,
+  storageSession,
+  isString,
+  isIncludeAllChildren
+} from "@pureadmin/utils";
 
 export interface DataInfo<T> {
   /** token */
@@ -40,6 +45,15 @@ function cookieAttributes(): Cookies.CookieAttributes {
   return { sameSite: "strict", secure: window.location.protocol === "https:" };
 }
 
+/** 获取已存储的用户元信息（优先 sessionStorage，其次 localStorage） */
+export function getStoredUserInfo(): DataInfo<number> | null {
+  return (
+    storageSession().getItem<DataInfo<number>>(userKey) ??
+    storageLocal().getItem<DataInfo<number>>(userKey) ??
+    null
+  );
+}
+
 /** 获取`token` */
 export function getToken(): DataInfo<number> | null {
   const raw = Cookies.get(TokenKey);
@@ -50,7 +64,7 @@ export function getToken(): DataInfo<number> | null {
       Cookies.remove(TokenKey);
     }
   }
-  return storageLocal().getItem<DataInfo<number>>(userKey) ?? null;
+  return getStoredUserInfo();
 }
 
 /**
@@ -90,7 +104,7 @@ export function setToken(data: DataInfo<string>) {
     useUserStoreHook().SET_NICKNAME(nickname);
     useUserStoreHook().SET_ROLES(roles);
     useUserStoreHook().SET_PERMS(permissions);
-    storageLocal().setItem(userKey, {
+    const payload = {
       refreshToken,
       expires,
       avatar,
@@ -98,7 +112,14 @@ export function setToken(data: DataInfo<string>) {
       nickname,
       roles,
       permissions
-    });
+    };
+    if (isRemembered) {
+      storageLocal().setItem(userKey, payload);
+      storageSession().removeItem(userKey);
+    } else {
+      storageSession().setItem(userKey, payload);
+      storageLocal().removeItem(userKey);
+    }
   }
 
   if (data.username && data.roles) {
@@ -111,16 +132,12 @@ export function setToken(data: DataInfo<string>) {
       permissions: data?.permissions ?? []
     });
   } else {
-    const avatar =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.avatar ?? "";
-    const username =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.username ?? "";
-    const nickname =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.nickname ?? "";
-    const roles =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? [];
-    const permissions =
-      storageLocal().getItem<DataInfo<number>>(userKey)?.permissions ?? [];
+    const cached = getStoredUserInfo();
+    const avatar = cached?.avatar ?? "";
+    const username = cached?.username ?? "";
+    const nickname = cached?.nickname ?? "";
+    const roles = cached?.roles ?? [];
+    const permissions = cached?.permissions ?? [];
     setUserKey({
       avatar,
       username,
@@ -131,11 +148,12 @@ export function setToken(data: DataInfo<string>) {
   }
 }
 
-/** 删除`token`以及key值为`user-info`的localStorage信息 */
+/** 删除`token`以及`user-info`的 sessionStorage / localStorage 信息 */
 export function removeToken() {
   Cookies.remove(TokenKey);
   Cookies.remove(multipleTabsKey);
   storageLocal().removeItem(userKey);
+  storageSession().removeItem(userKey);
 }
 
 /** 格式化token（jwt格式） */

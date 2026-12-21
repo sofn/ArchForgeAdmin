@@ -18,7 +18,7 @@ import {
 } from "@pureadmin/utils";
 import { getConfig } from "@/config";
 import { buildHierarchyTree } from "@/utils/tree";
-import { userKey, type DataInfo } from "@/utils/auth";
+import { getStoredUserInfo } from "@/utils/auth";
 import { type menuType, routerArrays } from "@/layout/types";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import { usePermissionStoreHook } from "@/store/modules/permission";
@@ -74,19 +74,17 @@ function filterChildrenTree(data: RouteComponent[]) {
   return newTree;
 }
 
-/** 判断两个数组彼此是否存在相同值 */
+/** 判断两个数组彼此是否存在相同值（路由未声明 roles 时放行，声明了 roles 但用户无角色时拒绝） */
 function isOneOfArray(a: Array<string>, b: Array<string>) {
-  return Array.isArray(a) && Array.isArray(b)
-    ? intersection(a, b).length > 0
-      ? true
-      : false
-    : true;
+  if (!Array.isArray(a) || a.length === 0) {
+    return true;
+  }
+  return Array.isArray(b) && intersection(a, b).length > 0;
 }
 
-/** 从localStorage里取出当前登录用户的角色roles，过滤无权限的菜单 */
+/** 从当前会话存储里取出当前登录用户的角色roles，过滤无权限的菜单 */
 function filterNoPermissionTree(data: RouteComponent[]) {
-  const currentRoles =
-    storageLocal().getItem<DataInfo<number>>(userKey)?.roles ?? [];
+  const currentRoles = getStoredUserInfo()?.roles ?? [];
   const newTree = cloneDeep(data).filter((v: any) =>
     isOneOfArray(v.meta?.roles, currentRoles)
   );
@@ -210,27 +208,37 @@ function initRouter() {
       });
     } else {
       return new Promise(resolve => {
-        getAsyncRoutes().then(({ code, data }) => {
-          if (code === 0) {
-            handleAsyncRoutes(cloneDeep(data));
-            storageLocal().setItem(key, data);
+        getAsyncRoutes()
+          .then(({ code, data }) => {
+            if (code === 0) {
+              handleAsyncRoutes(cloneDeep(data));
+              storageLocal().setItem(key, data);
+            } else {
+              addPathMatch();
+            }
             resolve(router);
-          } else {
+          })
+          .catch(() => {
+            addPathMatch();
             resolve(router);
-          }
-        });
+          });
       });
     }
   } else {
     return new Promise(resolve => {
-      getAsyncRoutes().then(({ code, data }) => {
-        if (code === 0) {
-          handleAsyncRoutes(cloneDeep(data));
+      getAsyncRoutes()
+        .then(({ code, data }) => {
+          if (code === 0) {
+            handleAsyncRoutes(cloneDeep(data));
+          } else {
+            addPathMatch();
+          }
           resolve(router);
-        } else {
+        })
+        .catch(() => {
+          addPathMatch();
           resolve(router);
-        }
-      });
+        });
     });
   }
 }

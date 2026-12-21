@@ -1,21 +1,37 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { cookieSet, cookieGet, cookieRemove, storageSet, storageGet, user } =
-  vi.hoisted(() => ({
-    cookieSet: vi.fn(),
-    cookieGet: vi.fn(),
-    cookieRemove: vi.fn(),
-    storageSet: vi.fn(),
-    storageGet: vi.fn(),
-    user: { permissions: [] as string[] }
-  }));
+const {
+  cookieSet,
+  cookieGet,
+  cookieRemove,
+  storageSet,
+  storageGet,
+  storageRemove,
+  sessionSet,
+  sessionGet,
+  sessionRemove,
+  user
+} = vi.hoisted(() => ({
+  cookieSet: vi.fn(),
+  cookieGet: vi.fn(),
+  cookieRemove: vi.fn(),
+  storageSet: vi.fn(),
+  storageGet: vi.fn(),
+  storageRemove: vi.fn(),
+  sessionSet: vi.fn(),
+  sessionGet: vi.fn(),
+  sessionRemove: vi.fn(),
+  user: { permissions: [] as string[], isRemembered: false }
+}));
 
 vi.mock("js-cookie", () => ({
   default: { set: cookieSet, get: cookieGet, remove: cookieRemove }
 }));
 vi.mock("@/store/modules/user", () => ({
   useUserStoreHook: () => ({
-    isRemembered: false,
+    get isRemembered() {
+      return user.isRemembered;
+    },
     loginDay: 7,
     SET_AVATAR: vi.fn(),
     SET_USERNAME: vi.fn(),
@@ -31,7 +47,12 @@ vi.mock("@pureadmin/utils", () => ({
   storageLocal: () => ({
     getItem: storageGet,
     setItem: storageSet,
-    removeItem: vi.fn()
+    removeItem: storageRemove
+  }),
+  storageSession: () => ({
+    getItem: sessionGet,
+    setItem: sessionSet,
+    removeItem: sessionRemove
   }),
   isString: (v: unknown) => typeof v === "string",
   isIncludeAllChildren: vi.fn()
@@ -114,13 +135,47 @@ describe("hasAnyPerm (direct-URL guard for static pages)", () => {
   });
 });
 
-describe("getToken corrupted cookie recovery (H18)", () => {
+describe("getToken corrupted cookie recovery (H18) & session storage policy (M16)", () => {
   it("clears malformed token cookie and falls back safely instead of throwing", () => {
     cookieGet.mockReturnValueOnce("{broken-json");
+    sessionGet.mockReturnValueOnce(null);
     storageGet.mockReturnValueOnce(null);
 
     expect(getToken()).toBeNull();
     expect(cookieRemove).toHaveBeenCalledWith(TokenKey);
+  });
+
+  it("stores refreshToken in sessionStorage when isRemembered is false and localStorage when true", () => {
+    storageSet.mockClear();
+    sessionSet.mockClear();
+    storageRemove.mockClear();
+    sessionRemove.mockClear();
+
+    user.isRemembered = false;
+    setToken({
+      accessToken: "at",
+      refreshToken: "rt",
+      expires: new Date(Date.now() + 60_000).toISOString(),
+      username: "admin",
+      roles: ["admin"]
+    });
+    expect(sessionSet).toHaveBeenCalled();
+    expect(storageSet).not.toHaveBeenCalled();
+    expect(storageRemove).toHaveBeenCalled();
+
+    storageSet.mockClear();
+    sessionSet.mockClear();
+    user.isRemembered = true;
+    setToken({
+      accessToken: "at",
+      refreshToken: "rt",
+      expires: new Date(Date.now() + 60_000).toISOString(),
+      username: "admin",
+      roles: ["admin"]
+    });
+    expect(storageSet).toHaveBeenCalled();
+    expect(sessionRemove).toHaveBeenCalled();
+    user.isRemembered = false;
   });
 });
 

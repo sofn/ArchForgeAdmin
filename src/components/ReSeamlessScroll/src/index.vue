@@ -427,7 +427,18 @@ function scrollInitMove() {
     if (unref(scrollSwitch)) {
       let timer;
       if (timer) clearTimeout(timer);
-      copyHtml.value = unref(slotList).innerHTML;
+      const clone = unref(slotList).cloneNode(true) as HTMLElement;
+      clone
+        .querySelectorAll("script, iframe, object, embed")
+        .forEach(node => node.remove());
+      clone.querySelectorAll("*").forEach(el => {
+        for (const attr of Array.from(el.attributes)) {
+          if (attr.name.toLowerCase().startsWith("on")) {
+            el.removeAttribute(attr.name);
+          }
+        }
+      });
+      copyHtml.value = clone.innerHTML;
       setTimeout(() => {
         realBoxHeight.value = unref(realBox)?.offsetHeight;
         scrollMove();

@@ -96,7 +96,7 @@ Print.prototype = {
 
     for (let k2 = 0; k2 < textareas.length; k2++) {
       if (textareas[k2].type == "textarea") {
-        textareas[k2].innerHTML = textareas[k2].value;
+        textareas[k2].textContent = textareas[k2].value;
       }
     }
 
@@ -145,9 +145,33 @@ Print.prototype = {
 
     // eslint-disable-next-line prefer-const
     doc = f.contentDocument || f.contentWindow.document;
+    const parsed = new DOMParser().parseFromString(content, "text/html");
+    parsed
+      .querySelectorAll("script, iframe, object, embed")
+      .forEach(node => node.remove());
+    parsed.querySelectorAll("*").forEach(el => {
+      for (const attr of Array.from(el.attributes)) {
+        const lower = attr.name.toLowerCase();
+        if (
+          lower.startsWith("on") ||
+          /^\s*(?:javascript|vbscript):/i.test(attr.value)
+        ) {
+          el.removeAttribute(attr.name);
+        }
+      }
+    });
     doc.open();
-    doc.write(content);
     doc.close();
+    if (doc.head && parsed.head) {
+      Array.from(parsed.head.childNodes).forEach(node =>
+        doc.head.appendChild(doc.importNode(node, true))
+      );
+    }
+    if (doc.body && parsed.body) {
+      Array.from(parsed.body.childNodes).forEach(node =>
+        doc.body.appendChild(doc.importNode(node, true))
+      );
+    }
 
     const removes = document.querySelectorAll(".isNeedRemove");
     for (let k = 0; k < removes.length; k++) {
