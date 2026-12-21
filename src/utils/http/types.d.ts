@@ -46,6 +46,8 @@ export interface PureHttpRequestConfig extends AxiosRequestConfig {
   beforeResponseCallback?: (response: PureHttpResponse) => void;
   /** Suppress the global error toast on HTTP errors (used by best-effort calls like logout). */
   silentError?: boolean;
+  /** Internal marker preventing infinite retry loops after a 401 refresh attempt. */
+  _retried?: boolean;
 }
 
 export default class PureHttp {

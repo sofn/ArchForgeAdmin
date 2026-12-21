@@ -1,6 +1,7 @@
 import type { iconType } from "./types";
 import { h, defineComponent, type Component } from "vue";
 import { FontIcon, IconifyIconOnline, IconifyIconOffline } from "../index";
+import { sanitizeSvg } from "./sanitizeSvg";
 
 const ifReg = /^IF-/;
 const svgReg = /^\s*<svg[\s>]/;
@@ -16,24 +17,23 @@ const imgReg = /^(https?:\/\/|\/\/|data:image\/)/;
  */
 export function useRenderIcon(icon: any, attrs?: iconType): Component {
   if (typeof icon === "string" && svgReg.test(icon)) {
-    // SVG 字符串
+    // SVG 字符串：经严格白名单净化后渲染，禁止任意 HTML/事件注入
     let cleanedSvg = svgCache.get(icon);
     if (cleanedSvg === undefined) {
       if (svgCache.size > 200) svgCache.clear();
-      cleanedSvg = icon.replace(
-        /<svg([^>]*)>/,
-        (_, a) => `<svg${a.replace(/\s*(width|height)="[^"]*"/g, "")}>`
-      );
+      cleanedSvg = sanitizeSvg(icon);
       svgCache.set(icon, cleanedSvg);
     }
     return defineComponent({
       name: "SvgRawIcon",
       render: () =>
-        h("span", {
-          class: "svg-raw-icon",
-          innerHTML: cleanedSvg,
-          ...attrs
-        })
+        cleanedSvg
+          ? h("span", {
+              class: "svg-raw-icon",
+              innerHTML: cleanedSvg,
+              ...attrs
+            })
+          : null
     });
   } else if (typeof icon === "string" && imgReg.test(icon)) {
     // 图片 URL

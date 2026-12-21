@@ -144,13 +144,16 @@ export function useSchedulerJob() {
 
   async function handleDelete(row: SchedulerJob) {
     await ElMessageBox.confirm(
-      `确认要删除定时任务 <strong>${row.jobName}</strong> 吗？`,
+      h("span", [
+        "确认要删除定时任务 ",
+        h("strong", String(row.jobName ?? "")),
+        " 吗？"
+      ]),
       "系统提示",
       {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-        dangerouslyUseHTMLString: true,
         draggable: true
       }
     );

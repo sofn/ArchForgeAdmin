@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { ref, unref, watch, onMounted, nextTick } from "vue";
+import { resolveSafeFrameSrc } from "./frameSrc";
 
 defineOptions({
   name: "LayFrame"
@@ -22,7 +23,12 @@ const frameRef = ref<HTMLElement | null>(null);
 const fallbackTimer = ref<number | null>(null);
 
 if (unref(currentRoute.meta)?.frameSrc) {
-  frameSrc.value = unref(currentRoute.meta)?.frameSrc as string;
+  frameSrc.value = resolveSafeFrameSrc(
+    unref(currentRoute.meta)?.frameSrc as string
+  );
+  if (!frameSrc.value) {
+    loading.value = false;
+  }
 }
 
 function clearFallbackTimer() {
@@ -67,9 +73,15 @@ watch(
     if (props.frameInfo?.fullPath === path && isRedirect) {
       loading.value = true;
       clearFallbackTimer();
-      const url = new URL(props.frameInfo.frameSrc, window.location.origin);
-      const joinChar = url.search ? "&" : "?";
-      frameSrc.value = `${props.frameInfo.frameSrc}${joinChar}t=${Date.now()}`;
+      const safeHref = resolveSafeFrameSrc(props.frameInfo.frameSrc);
+      if (safeHref) {
+        const url = new URL(safeHref);
+        url.searchParams.set("t", String(Date.now()));
+        frameSrc.value = url.href;
+      } else {
+        frameSrc.value = "";
+        loading.value = false;
+      }
       fallbackTimer.value = window.setTimeout(() => {
         if (loading.value) {
           hideLoading();
@@ -92,7 +104,14 @@ onMounted(() => {
     class="frame"
     :element-loading-text="t('status.pureLoad')"
   >
-    <iframe ref="frameRef" :src="frameSrc" class="frame-iframe" />
+    <iframe
+      v-if="frameSrc"
+      ref="frameRef"
+      :src="frameSrc"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+      referrerpolicy="no-referrer"
+      class="frame-iframe"
+    />
   </div>
 </template>
 

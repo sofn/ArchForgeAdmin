@@ -12,7 +12,7 @@ import type {
 import { stringify } from "qs";
 import { message } from "@/utils/message";
 import { $t, transformI18n, i18n } from "@/plugins/i18n";
-import { getToken, formatToken } from "@/utils/auth";
+import { getToken, formatToken, type DataInfo } from "@/utils/auth";
 import { isTokenFree } from "./tokenFree";
 import { useUserStoreHook } from "@/store/modules/user";
 
@@ -49,21 +49,22 @@ function toastHttpError(error: PureHttpError) {
   message(text, { type: "error" });
 }
 
+export function isAccessTokenExpired(
+  data: DataInfo<number> | null | undefined
+): boolean {
+  if (!data || !data.accessToken) return true;
+  const expiresAt = Number(data.expires);
+  return !Number.isFinite(expiresAt) || expiresAt - Date.now() <= 0;
+}
+
 class PureHttp {
   constructor() {
     this.httpInterceptorsRequest();
     this.httpInterceptorsResponse();
   }
 
-  /** `token`过期后，暂存待执行的请求 */
-  private static requests: Array<{
-    config: PureHttpRequestConfig;
-    resolve: (value: PureHttpRequestConfig) => void;
-    reject: (reason?: unknown) => void;
-  }> = [];
-
-  /** 防止重复刷新`token` */
-  private static isRefreshing = false;
+  /** 单飞刷新 Promise，避免并发刷新与异常抛错导致的永久死锁 */
+  private static refreshPromise: Promise<string> | null = null;
 
   /** 初始化配置对象 */
   private static initConfig: PureHttpRequestConfig = {};
@@ -71,38 +72,41 @@ class PureHttp {
   /** 保存当前`Axios`实例对象 */
   private static axiosInstance: AxiosInstance = Axios.create(defaultConfig);
 
-  /** 重连原始请求 */
-  private static retryOriginalRequest(config: PureHttpRequestConfig) {
-    return new Promise<PureHttpRequestConfig>((resolve, reject) => {
-      PureHttp.requests.push({ config, resolve, reject });
-    });
-  }
-
-  /** 刷新`token`，成功后放行所有排队的请求，失败则全部以错误拒绝（同一时刻仅允许一次刷新） */
-  private static doRefreshToken(): void {
+  /** 刷新`token`（同一时刻仅允许一次刷新；失败则清理会话） */
+  public static refreshAccessToken(): Promise<string> {
+    if (PureHttp.refreshPromise) {
+      return PureHttp.refreshPromise;
+    }
     const data = getToken();
-    PureHttp.isRefreshing = true;
-    useUserStoreHook()
-      .handRefreshToken({ refreshToken: data.refreshToken })
+    if (!data?.refreshToken) {
+      useUserStoreHook().logOut({ remote: false });
+      return Promise.reject(new Error("Missing refresh token"));
+    }
+    const pending = Promise.resolve()
+      .then(() =>
+        useUserStoreHook().handRefreshToken({
+          refreshToken: data.refreshToken
+        })
+      )
       .then(res => {
-        const token = res.data.accessToken;
-        PureHttp.requests.forEach(({ config, resolve }) => {
-          config.headers["Authorization"] = formatToken(token);
-          resolve(config);
-        });
-        PureHttp.requests = [];
+        const nextToken = res?.data?.accessToken;
+        if (!nextToken) {
+          throw new Error("Empty refreshed access token");
+        }
+        return nextToken;
       })
       .catch(error => {
-        PureHttp.requests.forEach(({ reject }) => reject(error));
-        PureHttp.requests = [];
         useUserStoreHook().logOut({ remote: false });
         message(transformI18n($t("login.pureLoginExpired")), {
           type: "warning"
         });
+        throw error;
       })
       .finally(() => {
-        PureHttp.isRefreshing = false;
+        PureHttp.refreshPromise = null;
       });
+    PureHttp.refreshPromise = pending;
+    return pending;
   }
 
   /** 请求拦截 */
@@ -125,29 +129,25 @@ class PureHttp {
           PureHttp.initConfig.beforeRequestCallback(config);
           return config;
         }
-        return isTokenFree(config.url)
-          ? config
-          : new Promise(resolve => {
-              const data = getToken();
-              if (data) {
-                const now = new Date().getTime();
-                const expired = parseInt(data.expires) - now <= 0;
-                if (expired) {
-                  if (!PureHttp.isRefreshing) {
-                    // token过期刷新
-                    PureHttp.doRefreshToken();
-                  }
-                  resolve(PureHttp.retryOriginalRequest(config));
-                } else {
-                  config.headers["Authorization"] = formatToken(
-                    data.accessToken
-                  );
-                  resolve(config);
-                }
-              } else {
-                resolve(config);
-              }
-            });
+        if (isTokenFree(config.url)) {
+          return config;
+        }
+        const data = getToken();
+        if (!data) {
+          return config;
+        }
+        if (isAccessTokenExpired(data)) {
+          if (!data.refreshToken) {
+            return config;
+          }
+          const nextToken = await PureHttp.refreshAccessToken();
+          config.headers = config.headers ?? {};
+          config.headers["Authorization"] = formatToken(nextToken);
+          return config;
+        }
+        config.headers = config.headers ?? {};
+        config.headers["Authorization"] = formatToken(data.accessToken);
+        return config;
       },
       error => {
         return Promise.reject(error);
@@ -175,8 +175,30 @@ class PureHttp {
       (error: PureHttpError) => {
         const $error = error;
         $error.isCancelRequest = Axios.isCancel($error);
-        const silent = (error.config as PureHttpRequestConfig | undefined)
-          ?.silentError;
+        const config = error.config as PureHttpRequestConfig | undefined;
+
+        if (
+          !$error.isCancelRequest &&
+          error.response?.status === 401 &&
+          config &&
+          !isTokenFree(config.url)
+        ) {
+          if (!config._retried && getToken()?.refreshToken) {
+            config._retried = true;
+            return PureHttp.refreshAccessToken()
+              .then(nextToken => {
+                config.headers = config.headers ?? {};
+                config.headers["Authorization"] = formatToken(nextToken);
+                return PureHttp.axiosInstance.request(config);
+              })
+              .catch(() => Promise.reject($error));
+          }
+          if (config._retried) {
+            useUserStoreHook().logOut({ remote: false });
+          }
+        }
+
+        const silent = config?.silentError;
         if (!$error.isCancelRequest && !silent) {
           toastHttpError($error);
         }
@@ -231,5 +253,7 @@ class PureHttp {
     return this.request<T>("get", url, params, config);
   }
 }
+
+export const refreshAccessToken = () => PureHttp.refreshAccessToken();
 
 export const http = new PureHttp();

@@ -125,17 +125,21 @@ export function useRole(treeRef: Ref) {
 
   function onChange({ row, index }) {
     ElMessageBox.confirm(
-      `确认要<strong>${
-        row.status === 0 ? "停用" : "启用"
-      }</strong><strong style='color:var(--el-color-primary)'>${
-        row.name
-      }</strong>吗?`,
+      h("span", [
+        "确认要",
+        h("strong", row.status === 0 ? "停用" : "启用"),
+        h(
+          "strong",
+          { style: "color:var(--el-color-primary)" },
+          String(row.name ?? "")
+        ),
+        "吗?"
+      ]),
       "系统提示",
       {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-        dangerouslyUseHTMLString: true,
         draggable: true
       }
     )

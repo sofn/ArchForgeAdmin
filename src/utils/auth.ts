@@ -41,11 +41,16 @@ function cookieAttributes(): Cookies.CookieAttributes {
 }
 
 /** 获取`token` */
-export function getToken(): DataInfo<number> {
-  // 此处与`TokenKey`相同，此写法解决初始化时`Cookies`中不存在`TokenKey`报错
-  return Cookies.get(TokenKey)
-    ? JSON.parse(Cookies.get(TokenKey))
-    : storageLocal().getItem(userKey);
+export function getToken(): DataInfo<number> | null {
+  const raw = Cookies.get(TokenKey);
+  if (raw) {
+    try {
+      return JSON.parse(raw) as DataInfo<number>;
+    } catch {
+      Cookies.remove(TokenKey);
+    }
+  }
+  return storageLocal().getItem<DataInfo<number>>(userKey) ?? null;
 }
 
 /**

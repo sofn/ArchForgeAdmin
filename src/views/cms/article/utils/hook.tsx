@@ -118,8 +118,7 @@ export function useArticle() {
           summary: row?.summary ?? "",
           content: row?.content ?? "",
           coverImageFileId: row?.coverImageFileId ?? null,
-          coverImageUrl: row?.coverImageUrl ?? "",
-          status: row?.status ?? 0
+          coverImageUrl: row?.coverImageUrl ?? ""
         }
       },
       width: "60%",

@@ -2,10 +2,10 @@
 import { useFile } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import { getToken } from "@/utils/auth";
+import { http } from "@/utils/http";
+import type { ApiResponse } from "@/utils/http/types.d";
 import { message } from "@/utils/message";
-import { i18n } from "@/plugins/i18n";
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import Delete from "~icons/ep/delete";
@@ -37,31 +37,31 @@ const {
   handleSelectionChange
 } = useFile();
 
-const uploadHeaders = computed(() => {
-  const token = getToken()?.accessToken;
-  return {
-    Authorization: token ? `Bearer ${token}` : ""
-  };
-});
-
-const uploadData = computed(() => {
-  const locale = i18n.global.locale as any;
-  return {
-    lang: typeof locale === "string" ? locale : locale.value
-  };
-});
-
-function handleUploadSuccess(response) {
-  if (response.code === 0) {
-    message(t("repeat.uploadSuccess"), { type: "success" });
-    onSearch();
-  } else {
-    message(response.message || t("repeat.uploadFail"), { type: "error" });
+async function handleUploadRequest(options: any) {
+  const formData = new FormData();
+  formData.append("file", options.file);
+  try {
+    const response = await http.request<ApiResponse<unknown>>(
+      "post",
+      "/admin/file/upload",
+      {
+        data: formData,
+        headers: {
+          "Content-Type": "multipart/form-data"
+        }
+      }
+    );
+    if (response.code === 0) {
+      message(t("repeat.uploadSuccess"), { type: "success" });
+      onSearch();
+      options.onSuccess?.(response);
+    } else {
+      message(response.message || t("repeat.uploadFail"), { type: "error" });
+      options.onError?.(new Error(response.message || "upload failed"));
+    }
+  } catch (error) {
+    options.onError?.(error);
   }
-}
-
-function handleUploadError() {
-  message(t("repeat.uploadFail"), { type: "error" });
 }
 </script>
 
@@ -116,12 +116,9 @@ function handleUploadError() {
         <el-upload
           ref="uploadRef"
           v-perms="'tool:file:upload'"
-          action="/api/file/upload"
-          :headers="uploadHeaders"
-          :data="uploadData"
+          action="#"
+          :http-request="handleUploadRequest"
           :show-file-list="false"
-          :on-success="handleUploadSuccess"
-          :on-error="handleUploadError"
         >
           <el-button type="primary" :icon="useRenderIcon(Upload)">
             上传文件

@@ -7,7 +7,6 @@ interface FormItemProps {
   content: string;
   coverImageFileId?: number | null;
   coverImageUrl?: string;
-  status: number;
 }
 interface FormProps {
   formInline: FormItemProps;

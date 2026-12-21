@@ -17,8 +17,7 @@ const props = defineProps({
       summary: "",
       content: "",
       coverImageFileId: null,
-      coverImageUrl: "",
-      status: 0
+      coverImageUrl: ""
     })
   }
 });
@@ -30,7 +29,7 @@ const categories = ref<any[]>([]);
 const editorOptions = computed(() => ({
   height: 360,
   upload: {
-    url: "/api/cms/file/upload",
+    url: "/api/admin/cms/file/upload",
     fieldName: "file[]",
     headers: {
       Authorization: formatToken(getToken()?.accessToken || "")
@@ -48,12 +47,10 @@ onMounted(async () => {
 async function handleCoverUpload(options: any) {
   const formData = new FormData();
   formData.append("file[]", options.file);
-  const token = getToken();
   const res: any = await http.request("post", "/admin/cms/file/upload", {
     data: formData,
     headers: {
-      "Content-Type": "multipart/form-data",
-      Authorization: token ? formatToken(token.accessToken) : ""
+      "Content-Type": "multipart/form-data"
     }
   });
   const url = Object.values(res?.data?.succMap || {})[0] as string;
@@ -130,13 +127,6 @@ defineExpose({ getRef });
         :src="coverUrl"
         class="mt-2 w-40 h-24 object-cover rounded"
       />
-    </el-form-item>
-    <el-form-item label="状态" prop="status">
-      <el-radio-group v-model="newFormInline.status">
-        <el-radio :value="0">草稿</el-radio>
-        <el-radio :value="1">已发布</el-radio>
-        <el-radio :value="2">已下线</el-radio>
-      </el-radio-group>
     </el-form-item>
     <el-form-item label="正文" prop="content">
       <Vditor v-model="newFormInline.content" :options="editorOptions" />

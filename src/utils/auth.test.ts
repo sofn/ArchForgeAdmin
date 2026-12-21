@@ -1,13 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { cookieSet, storageSet, user } = vi.hoisted(() => ({
-  cookieSet: vi.fn(),
-  storageSet: vi.fn(),
-  user: { permissions: [] as string[] }
-}));
+const { cookieSet, cookieGet, cookieRemove, storageSet, storageGet, user } =
+  vi.hoisted(() => ({
+    cookieSet: vi.fn(),
+    cookieGet: vi.fn(),
+    cookieRemove: vi.fn(),
+    storageSet: vi.fn(),
+    storageGet: vi.fn(),
+    user: { permissions: [] as string[] }
+  }));
 
 vi.mock("js-cookie", () => ({
-  default: { set: cookieSet, get: vi.fn(), remove: vi.fn() }
+  default: { set: cookieSet, get: cookieGet, remove: cookieRemove }
 }));
 vi.mock("@/store/modules/user", () => ({
   useUserStoreHook: () => ({
@@ -25,7 +29,7 @@ vi.mock("@/store/modules/user", () => ({
 }));
 vi.mock("@pureadmin/utils", () => ({
   storageLocal: () => ({
-    getItem: vi.fn(),
+    getItem: storageGet,
     setItem: storageSet,
     removeItem: vi.fn()
   }),
@@ -33,7 +37,13 @@ vi.mock("@pureadmin/utils", () => ({
   isIncludeAllChildren: vi.fn()
 }));
 
-import { setToken, TokenKey, multipleTabsKey, hasAnyPerm } from "./auth";
+import {
+  getToken,
+  setToken,
+  TokenKey,
+  multipleTabsKey,
+  hasAnyPerm
+} from "./auth";
 
 describe("setToken cookies", () => {
   beforeEach(() => {
@@ -101,6 +111,16 @@ describe("hasAnyPerm (direct-URL guard for static pages)", () => {
   it("honours the super-admin wildcard", () => {
     user.permissions = ["*"];
     expect(hasAnyPerm(["meta-table:add"])).toBe(true);
+  });
+});
+
+describe("getToken corrupted cookie recovery (H18)", () => {
+  it("clears malformed token cookie and falls back safely instead of throwing", () => {
+    cookieGet.mockReturnValueOnce("{broken-json");
+    storageGet.mockReturnValueOnce(null);
+
+    expect(getToken()).toBeNull();
+    expect(cookieRemove).toHaveBeenCalledWith(TokenKey);
   });
 });
 

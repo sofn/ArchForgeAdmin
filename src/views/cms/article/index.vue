@@ -79,6 +79,7 @@ const {
     <PureTableBar title="内容管理" :columns="columns" @refresh="onSearch">
       <template #buttons>
         <el-button
+          v-perms="'cms:article:add'"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -106,6 +107,7 @@ const {
         >
           <template #operation="{ row }">
             <el-button
+              v-perms="'cms:article:edit'"
               class="reset-margin"
               link
               type="primary"
@@ -115,7 +117,8 @@ const {
               >修改</el-button
             >
             <el-button
-              v-if="row.status === 0"
+              v-if="row.status !== 1"
+              v-perms="'cms:article:publish'"
               class="reset-margin"
               link
               type="success"
@@ -126,6 +129,7 @@ const {
             >
             <el-button
               v-if="row.status === 1"
+              v-perms="'cms:article:offline'"
               class="reset-margin"
               link
               type="warning"
@@ -140,6 +144,7 @@ const {
             >
               <template #reference>
                 <el-button
+                  v-perms="'cms:article:remove'"
                   class="reset-margin"
                   link
                   type="primary"

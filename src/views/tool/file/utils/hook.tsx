@@ -3,7 +3,7 @@ import { message } from "@/utils/message";
 import { getFileList, deleteFile, downloadFile } from "@/api/file";
 import { ElMessageBox } from "element-plus";
 import type { PaginationProps } from "@pureadmin/table";
-import { reactive, ref, onMounted, toRaw } from "vue";
+import { reactive, ref, onMounted, h, toRaw } from "vue";
 import { latestRequest } from "@/utils/latestRequest";
 
 export function useFile() {
@@ -142,13 +142,16 @@ export function useFile() {
 
   async function handleDelete(row) {
     await ElMessageBox.confirm(
-      `确认要删除文件 <strong>${row.originalName}</strong> 吗？`,
+      h("span", [
+        "确认要删除文件 ",
+        h("strong", String(row.originalName ?? "")),
+        " 吗？"
+      ]),
       "系统提示",
       {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
-        dangerouslyUseHTMLString: true,
         draggable: true
       }
     );

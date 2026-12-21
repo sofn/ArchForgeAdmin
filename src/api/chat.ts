@@ -1,5 +1,5 @@
-import { http } from "@/utils/http";
-import { getToken } from "@/utils/auth";
+import { http, isAccessTokenExpired, refreshAccessToken } from "@/utils/http";
+import { getToken, formatToken } from "@/utils/auth";
 import type { ApiResponse } from "@/utils/http/types.d";
 
 // Backend chat endpoints return Map<String,Object> — no named schema exists in
@@ -28,19 +28,28 @@ export async function streamChatMessage(
   content: string,
   onDelta: (text: string) => void
 ) {
-  const token = getToken();
-  const response = await fetch(
-    `/api/admin/chat/sessions/${encodeURIComponent(sessionId)}/messages`,
-    {
+  const url = `/api/admin/chat/sessions/${encodeURIComponent(sessionId)}/messages`;
+  const send = (accessToken: string | undefined) =>
+    fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
-        Authorization: token?.accessToken ? `Bearer ${token.accessToken}` : ""
+        ...(accessToken ? { Authorization: formatToken(accessToken) } : {})
       },
       body: JSON.stringify({ content })
-    }
-  );
+    });
+
+  const token = getToken();
+  let accessToken = token?.accessToken;
+  if (token && isAccessTokenExpired(token) && token.refreshToken) {
+    accessToken = await refreshAccessToken();
+  }
+  let response = await send(accessToken);
+  if (response.status === 401 && getToken()?.refreshToken) {
+    accessToken = await refreshAccessToken();
+    response = await send(accessToken);
+  }
   if (!response.ok || !response.body) {
     throw new Error(`chat failed: ${response.status}`);
   }
