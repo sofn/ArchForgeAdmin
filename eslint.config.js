@@ -110,6 +110,25 @@ export default defineConfig([
     }
   },
   {
+    files: ["src/**/*.ts", "src/**/*.tsx"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
+      }
+    },
+    rules: {
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        {
+          checksConditionals: true,
+          checksVoidReturn: false
+        }
+      ]
+    }
+  },
+  {
     files: ["**/*.d.ts"],
     rules: {
       "no-restricted-syntax": "off"

@@ -70,18 +70,18 @@ export function useArticle() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -139,7 +139,7 @@ export function useArticle() {
             }
             message(`您${title}了文章${curData.title}`, { type: "success" });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -149,19 +149,19 @@ export function useArticle() {
   async function handleDelete(row) {
     await deleteCmsArticle({ id: row.id });
     message(`您删除了文章${row.title}`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   async function handlePublish(row) {
     await publishCmsArticle(row.id);
     message(`已发布文章${row.title}`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   async function handleOffline(row) {
     await offlineCmsArticle(row.id);
     message(`已下线文章${row.title}`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => onSearch());

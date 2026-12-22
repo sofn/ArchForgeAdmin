@@ -89,12 +89,12 @@ export function useRole(tableRef: Ref) {
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
     pagination.currentPage = 1;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   /** 当CheckBox选择项发生变化时会触发该事件 */
@@ -121,7 +121,7 @@ export function useRole(tableRef: Ref) {
       type: "success"
     });
     tableRef.value.getTableRef().clearSelection();
-    onSearch();
+    void onSearch();
   }
 
   /** 清空日志 */
@@ -130,7 +130,7 @@ export function useRole(tableRef: Ref) {
     message("已删除所有日志数据", {
       type: "success"
     });
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -157,11 +157,11 @@ export function useRole(tableRef: Ref) {
   const resetForm = formEl => {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   };
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

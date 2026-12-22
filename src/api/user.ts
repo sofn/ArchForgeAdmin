@@ -1,29 +1,10 @@
 import { http } from "@/utils/http";
-import type { ApiResponse, PageData } from "@/utils/http/types.d";
+import type { ApiResponse } from "@/utils/http/types.d";
 import type { OpResult } from "@/types/contract";
 
 export type UserResult = OpResult<"/admin/auth/login", "post">;
 
 export type RefreshTokenResult = OpResult<"/admin/auth/refresh-token", "post">;
-
-export type UserInfo = {
-  /** 头像 */
-  avatar: string;
-  /** 用户名 */
-  username: string;
-  /** 昵称 */
-  nickname: string;
-  /** 邮箱 */
-  email: string;
-  /** 联系电话 */
-  phone: string;
-  /** 简介 */
-  description: string;
-};
-
-export type UserInfoResult = ApiResponse<UserInfo>;
-
-type ResultTable = ApiResponse<PageData>;
 
 export type CaptchaResult = OpResult<"/admin/auth/captchaImage", "get">;
 
@@ -59,14 +40,4 @@ export const logoutApi = (data?: { refreshToken?: string }) => {
     { data },
     { silentError: true }
   );
-};
-
-/** 账户设置-个人信息 */
-export const getMine = (data?: object) => {
-  return http.request<UserInfoResult>("get", "/mine", { data });
-};
-
-/** 账户设置-个人安全日志 */
-export const getMineLogs = (data?: object) => {
-  return http.request<ResultTable>("get", "/mine-logs", { data });
 };

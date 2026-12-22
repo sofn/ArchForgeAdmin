@@ -15,9 +15,12 @@ export default defineConfig({
       // unplugin-icons only exists in the app build; component tests get an inert icon
       {
         find: /^~icons\/.*$/,
-        replacement: path.resolve(__dirname, "src/test-support/icon-stub.ts")
+        replacement: path.resolve(
+          import.meta.dirname,
+          "src/test-support/icon-stub.ts"
+        )
       },
-      { find: "@", replacement: path.resolve(__dirname, "src") }
+      { find: "@", replacement: path.resolve(import.meta.dirname, "src") }
     ]
   }
 });

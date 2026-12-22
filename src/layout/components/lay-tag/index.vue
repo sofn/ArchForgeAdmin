@@ -79,7 +79,7 @@ const dynamicTagView = async () => {
       return route.path === item.path;
     }
   });
-  moveToView(index);
+  void moveToView(index);
 };
 
 const moveToView = async (index: number): Promise<void> => {
@@ -251,7 +251,7 @@ function deleteDynamicTag(obj: any, current: any, tag?: string) {
         length
       }) as any;
     }
-    dynamicTagView();
+    void dynamicTagView();
   };
 
   if (tag === "other") {
@@ -526,7 +526,7 @@ onClickOutside(contextmenuRef, closeMenu, {
 
 watch(route, () => {
   activeIndex.value = -1;
-  dynamicTagView();
+  void dynamicTagView();
 });
 
 onMounted(() => {

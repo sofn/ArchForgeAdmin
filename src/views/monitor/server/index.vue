@@ -29,8 +29,10 @@ function getProgressColor(usage: number) {
 }
 
 onMounted(() => {
-  fetchData();
-  timer = setInterval(fetchData, 10000);
+  void fetchData();
+  timer = setInterval(() => {
+    void fetchData();
+  }, 10000);
 });
 
 onUnmounted(() => {

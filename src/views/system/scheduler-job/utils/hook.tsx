@@ -91,7 +91,7 @@ export function useSchedulerJob() {
   function resetForm(formEl: any) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   function openDialog(title: "新增" | "编辑" = "新增", row?: SchedulerJob) {
@@ -127,14 +127,14 @@ export function useSchedulerJob() {
             if (resp.code === 0) {
               message(`已新增定时任务 ${curData.jobName}`, { type: "success" });
               done();
-              onSearch();
+              void onSearch();
             }
           } else {
             const resp = await updateSchedulerJob(row!.id, curData);
             if (resp.code === 0) {
               message(`已更新定时任务 ${curData.jobName}`, { type: "success" });
               done();
-              onSearch();
+              void onSearch();
             }
           }
         });
@@ -160,7 +160,7 @@ export function useSchedulerJob() {
     const { code } = await deleteSchedulerJob(row.id);
     if (code === 0) {
       message(`已删除 ${row.jobName}`, { type: "success" });
-      onSearch();
+      void onSearch();
     }
   }
 
@@ -168,7 +168,7 @@ export function useSchedulerJob() {
     const { code } = await pauseSchedulerJob(row.id);
     if (code === 0) {
       message(`已暂停 ${row.jobName}`, { type: "success" });
-      onSearch();
+      void onSearch();
     }
   }
 
@@ -176,7 +176,7 @@ export function useSchedulerJob() {
     const { code } = await resumeSchedulerJob(row.id);
     if (code === 0) {
       message(`已恢复 ${row.jobName}`, { type: "success" });
-      onSearch();
+      void onSearch();
     }
   }
 
@@ -207,16 +207,16 @@ export function useSchedulerJob() {
 
   function handleSizeChange(size: number) {
     pagination.pageSize = size;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(page: number) {
     pagination.currentPage = page;
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

@@ -94,12 +94,12 @@ export function useTask() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleSelectionChange(val) {
@@ -109,7 +109,7 @@ export function useTask() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -141,20 +141,20 @@ export function useTask() {
     const { code } = await fn({ id: row.id });
     if (code === 0) {
       message(successText, { type: "success" });
-      onSearch();
+      void onSearch();
     }
   }
 
   function handleStart(row: FormItemProps) {
-    handleAction(startTask, row, `您开始了任务"${row.title}"`);
+    void handleAction(startTask, row, `您开始了任务"${row.title}"`);
   }
 
   function handleComplete(row: FormItemProps) {
-    handleAction(completeTask, row, `您完成了任务"${row.title}"`);
+    void handleAction(completeTask, row, `您完成了任务"${row.title}"`);
   }
 
   function handleCancel(row: FormItemProps) {
-    handleAction(cancelTask, row, `您取消了任务"${row.title}"`);
+    void handleAction(cancelTask, row, `您取消了任务"${row.title}"`);
   }
 
   function openDialog(title = "新增", row?: FormItemProps) {
@@ -188,7 +188,7 @@ export function useTask() {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -200,11 +200,11 @@ export function useTask() {
     message(`您删除了任务标题为${row.title}的这条数据`, {
       type: "success"
     });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

@@ -1,4 +1,4 @@
-import { http } from "@/utils/http";
+import { http, LONG_REQUEST_TIMEOUT } from "@/utils/http";
 import type { OpResult } from "@/types/contract";
 
 /** 获取CMS目录列表 */
@@ -96,6 +96,7 @@ export const uploadCmsImage = (data?: object) => {
     "/admin/cms/file/upload",
     {
       data,
+      timeout: LONG_REQUEST_TIMEOUT,
       headers: { "Content-Type": "multipart/form-data" }
     }
   );

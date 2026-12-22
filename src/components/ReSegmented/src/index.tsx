@@ -96,7 +96,7 @@ export default defineComponent({
     }
 
     function handleInit(index = curIndex.value) {
-      nextTick(() => {
+      void nextTick(() => {
         const curLabelRef = instance?.proxy?.$refs[`labelRef${index}`] as ElRef;
         if (!curLabelRef) return;
         width.value = curLabelRef.clientWidth;
@@ -107,7 +107,7 @@ export default defineComponent({
 
     function handleResizeInit() {
       useResizeObserver(".pure-segmented", () => {
-        nextTick(() => {
+        void nextTick(() => {
           handleInit(curIndex.value);
         });
       });
@@ -118,7 +118,7 @@ export default defineComponent({
     watch(
       () => curIndex.value,
       index => {
-        nextTick(() => {
+        void nextTick(() => {
           handleInit(index);
         });
       },

@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { formRules } from "./utils/rule";
 import type { FormProps } from "./utils/types";
-import Vditor from "@/views/markdown/components/Vditor.vue";
+import Vditor from "./components/Vditor.vue";
 import { getCmsCategoryList } from "@/api/cms";
 import { getToken, formatToken } from "@/utils/auth";
 import { http } from "@/utils/http";

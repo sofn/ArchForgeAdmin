@@ -171,7 +171,7 @@ export function useRole(treeRef: Ref) {
   async function handleDelete(row) {
     await deleteRole({ id: row.id });
     message(`您删除了角色名称为${row.name}的这条数据`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   function handleSizeChange(val: number) {
@@ -206,7 +206,7 @@ export function useRole(treeRef: Ref) {
   const resetForm = formEl => {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   };
 
   function openDialog(title = "新增", row?: FormItemProps) {
@@ -239,7 +239,7 @@ export function useRole(treeRef: Ref) {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -312,7 +312,7 @@ export function useRole(treeRef: Ref) {
         type: "success"
       });
       dataScopeShow.value = false;
-      onSearch();
+      void onSearch();
     }
   }
 
@@ -325,7 +325,7 @@ export function useRole(treeRef: Ref) {
   };
 
   onMounted(async () => {
-    onSearch();
+    void onSearch();
     const { code, data } = await getRoleMenu();
     if (code === 0) {
       treeIds.value = getKeyList(data, "id");

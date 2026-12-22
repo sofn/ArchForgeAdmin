@@ -1,4 +1,5 @@
 name: Lint Code
+
 on:
   push:
     branches:
@@ -7,75 +8,56 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: Lint Code
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: ArchForgeAdmin
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ArchForgeAdmin
 
       # gen:api resolves ../ArchForge/spec/openapi.yaml from the repo root —
       # keep the two repos side by side.
       - name: Checkout ArchForge (contract source)
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/ArchForge
           path: ArchForge
 
-      - name: Install Node.js
-        uses: actions/setup-node@v6
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: ArchForgeAdmin/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
           cache-dependency-path: ArchForgeAdmin/pnpm-lock.yaml
 
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        with:
-          version: 11
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v5
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: SDK sync check (generated types must match the contract)
+      - name: Enum sync check
         run: |
-          pnpm gen:api
-          git diff --exit-code src/types/schema.d.ts \
-            || (echo "::error::schema.d.ts is out of sync with ArchForge/spec/openapi.yaml — run pnpm gen:api and commit" && exit 1)
-          (cd ../ArchForge/scripts && npm ci --silent)
+          (cd ../ArchForge/scripts && npm ci --silent --ignore-scripts)
           node ../ArchForge/scripts/gen-enums.mjs
           git diff --exit-code src/types/enums.generated.ts \
             || (echo "::error::enums.generated.ts is out of sync with ArchForge/spec/enums.yaml" && exit 1)
 
-      - name: Test
-        run: pnpm test
-
-      - name: Start Lint Code
-        run: |
-          pnpm lint
-          pnpm typecheck
-        env:
-          VALIDATE_ALL_CODEBASE: false
-          DEFAULT_BRANCH: main
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify (lint, typecheck, test, build, contract, audit)
+        run: pnpm verify --contract --audit

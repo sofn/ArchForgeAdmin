@@ -16,6 +16,9 @@ import { getToken, formatToken, type DataInfo } from "@/utils/auth";
 import { isTokenFree } from "./tokenFree";
 import { useUserStoreHook } from "@/store/modules/user";
 
+/** 上传、下载、导入、导出等耗时请求的超时时间（2 分钟） */
+export const LONG_REQUEST_TIMEOUT = 120_000;
+
 // 相关配置请参考：www.axios-js.com/zh-cn/docs/#axios-request-config-1
 const defaultConfig: AxiosRequestConfig = {
   // API基础路径，通过vite proxy代理到后端
@@ -74,12 +77,12 @@ class PureHttp {
 
   /** 刷新`token`（同一时刻仅允许一次刷新；失败则清理会话） */
   public static refreshAccessToken(): Promise<string> {
-    if (PureHttp.refreshPromise) {
+    if (PureHttp.refreshPromise !== null) {
       return PureHttp.refreshPromise;
     }
     const data = getToken();
     if (!data?.refreshToken) {
-      useUserStoreHook().logOut({ remote: false });
+      void useUserStoreHook().logOut({ remote: false });
       return Promise.reject(new Error("Missing refresh token"));
     }
     const pending = Promise.resolve()
@@ -96,7 +99,7 @@ class PureHttp {
         return nextToken;
       })
       .catch(error => {
-        useUserStoreHook().logOut({ remote: false });
+        void useUserStoreHook().logOut({ remote: false });
         message(transformI18n($t("login.pureLoginExpired")), {
           type: "warning"
         });
@@ -113,12 +116,10 @@ class PureHttp {
   private httpInterceptorsRequest(): void {
     PureHttp.axiosInstance.interceptors.request.use(
       async (config: PureHttpRequestConfig): Promise<any> => {
-        // 同步当前语言到后端
-        if (!config.params) {
-          config.params = {};
-        }
+        // 同步当前语言到后端（不修改调用方传入的 params 对象）
         const locale = i18n.global.locale as any;
-        config.params.lang = typeof locale === "string" ? locale : locale.value;
+        const lang = typeof locale === "string" ? locale : locale.value;
+        config.params = { ...(config.params ?? {}), lang };
 
         // 优先判断post/get等方法是否传入回调，否则执行初始化设置等回调
         if (typeof config.beforeRequestCallback === "function") {
@@ -191,10 +192,12 @@ class PureHttp {
                 config.headers["Authorization"] = formatToken(nextToken);
                 return PureHttp.axiosInstance.request(config);
               })
-              .catch(() => Promise.reject($error));
+              .catch(() => {
+                throw $error;
+              });
           }
           if (config._retried) {
-            useUserStoreHook().logOut({ remote: false });
+            void useUserStoreHook().logOut({ remote: false });
           }
         }
 

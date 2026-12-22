@@ -1,53 +1,6 @@
-// 完整版菜单比较多，将 rank 抽离出来，在此方便维护
-
-const home = 0, // 平台规定只有 home 路由的 rank 才能为 0 ，所以后端在返回 rank 的时候需要从非 0 开始
-  chatai = 1,
-  components = 4,
-  able = 5,
-  table = 6,
-  form = 7,
-  list = 8,
-  result = 9,
+// 平台规定只有 home 路由的 rank 才能为 0，后端动态路由的 rank 从非 0 开始
+const home = 0,
   error = 10,
-  frame = 11,
-  nested = 12,
-  permission = 13,
-  system = 14,
-  monitor = 15,
-  tabs = 16,
-  about = 17,
-  markdown = 19,
-  editor = 20,
-  formdesign = 22,
-  board = 23,
-  ppt = 24,
-  mind = 25,
-  guide = 26,
   cms = 28;
 
-export {
-  home,
-  chatai,
-  components,
-  able,
-  table,
-  form,
-  list,
-  result,
-  error,
-  frame,
-  nested,
-  permission,
-  system,
-  monitor,
-  tabs,
-  about,
-  markdown,
-  editor,
-  formdesign,
-  board,
-  ppt,
-  mind,
-  guide,
-  cms
-};
+export { home, error, cms };

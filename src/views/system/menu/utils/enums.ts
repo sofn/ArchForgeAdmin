@@ -1,21 +1,22 @@
 import type { OptionsType } from "@/components/ReSegmented";
+import { MenuTypeEnum, MenuTypeEnumLabel } from "@/types/enums.generated";
 
 const menuTypeOptions: Array<OptionsType> = [
   {
-    label: "页面",
-    value: 1
+    label: MenuTypeEnumLabel[MenuTypeEnum.MENU],
+    value: MenuTypeEnum.MENU
   },
   {
-    label: "目录",
-    value: 2
+    label: MenuTypeEnumLabel[MenuTypeEnum.CATALOG],
+    value: MenuTypeEnum.CATALOG
   },
   {
-    label: "iframe",
-    value: 3
+    label: MenuTypeEnumLabel[MenuTypeEnum.IFRAME],
+    value: MenuTypeEnum.IFRAME
   },
   {
-    label: "外链",
-    value: 4
+    label: MenuTypeEnumLabel[MenuTypeEnum.OUTSIDE_LINK_REDIRECT],
+    value: MenuTypeEnum.OUTSIDE_LINK_REDIRECT
   }
 ];
 

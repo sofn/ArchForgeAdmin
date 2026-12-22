@@ -98,18 +98,18 @@ export function useMetaTable() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -149,7 +149,7 @@ export function useMetaTable() {
         dynamicLevel: 5
       }
     });
-    router.push({ name: "MetaTableDesign", query });
+    void router.push({ name: "MetaTableDesign", query });
   }
 
   async function handleCopy(row: MetaTable) {
@@ -180,7 +180,7 @@ export function useMetaTable() {
         await assertOk(deleteMetaTable(row.tableCode, false));
       }
       message(`您删除了元表格"${row.tableName}"`, { type: "success" });
-      onSearch();
+      void onSearch();
     } catch (e) {
       if (e instanceof EnvelopeError) message(e.message, { type: "error" });
     }
@@ -223,14 +223,14 @@ export function useMetaTable() {
           onClose: () => closeDialog(options, index),
           onSuccess: () => {
             closeDialog(options, index);
-            onSearch();
+            void onSearch();
           }
         })
     });
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

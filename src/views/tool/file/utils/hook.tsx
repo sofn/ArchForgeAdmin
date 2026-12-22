@@ -89,12 +89,12 @@ export function useFile() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleSelectionChange(val) {
@@ -104,7 +104,7 @@ export function useFile() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -158,12 +158,12 @@ export function useFile() {
     const { code } = await deleteFile({ id: row.id });
     if (code === 0) {
       message(`已删除 ${row.originalName}`, { type: "success" });
-      onSearch();
+      void onSearch();
     }
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

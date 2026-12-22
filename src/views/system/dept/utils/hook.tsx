@@ -76,7 +76,7 @@ export function useDept() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -150,7 +150,7 @@ export function useDept() {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -160,11 +160,11 @@ export function useDept() {
   async function handleDelete(row) {
     await deleteDeptApi({ id: row.id });
     message(`您删除了部门名称为${row.name}的这条数据`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

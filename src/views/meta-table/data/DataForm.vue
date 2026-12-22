@@ -51,7 +51,7 @@ async function loadColumnDicts() {
 }
 
 onMounted(() => {
-  loadColumnDicts();
+  void loadColumnDicts();
 });
 
 watch(() => props.columns, loadColumnDicts, { deep: true });

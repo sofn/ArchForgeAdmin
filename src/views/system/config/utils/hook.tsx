@@ -87,12 +87,12 @@ export function useConfig() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleSelectionChange(val) {
@@ -102,7 +102,7 @@ export function useConfig() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -158,7 +158,7 @@ export function useConfig() {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -170,11 +170,11 @@ export function useConfig() {
     message(`您删除了参数名称为${row.configName}的这条数据`, {
       type: "success"
     });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

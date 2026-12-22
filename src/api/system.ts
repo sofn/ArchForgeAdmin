@@ -1,10 +1,5 @@
 import { http } from "@/utils/http";
-import type { ApiResponse, PageData } from "@/utils/http/types.d";
 import type { OpResult } from "@/types/contract";
-
-type Result = ApiResponse;
-
-type ResultTable = ApiResponse<PageData>;
 
 /** 获取系统管理-用户管理列表 */
 export const getUserList = (data?: object) => {
@@ -76,16 +71,6 @@ export const getOperationLogsList = (data?: object) => {
     "/admin/operation-log",
     { data }
   );
-};
-
-/** 获取系统监控-系统日志列表 —— mock backlog，契约中暂无此路径 */
-export const getSystemLogsList = (data?: object) => {
-  return http.request<ResultTable>("post", "/system-logs", { data });
-};
-
-/** 获取系统监控-系统日志-根据 id 查日志详情 —— mock backlog */
-export const getSystemLogsDetail = (data?: object) => {
-  return http.request<Result>("post", "/system-logs-detail", { data });
 };
 
 /** 获取系统监控-缓存监控信息 */

@@ -56,19 +56,34 @@ export async function streamChatMessage(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+
+  const emitEvent = (eventBlock: string) => {
+    const dataLines: string[] = [];
+    for (const line of eventBlock.split("\n")) {
+      if (!line.startsWith("data:")) continue;
+      // SSE spec: strip "data:" and at most one single leading space, preserving all other whitespace.
+      const value = line.startsWith("data: ") ? line.slice(6) : line.slice(5);
+      dataLines.push(value);
+    }
+    if (dataLines.length === 0) return;
+    const payload = dataLines.join("\n");
+    if (payload.length > 0 && payload !== "[DONE]") {
+      onDelta(payload);
+    }
+  };
+
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
     const chunks = buffer.split("\n\n");
     buffer = chunks.pop() ?? "";
     for (const chunk of chunks) {
-      const dataLine = chunk.split("\n").find(line => line.startsWith("data:"));
-      if (!dataLine) continue;
-      const payload = dataLine.slice(5).trim();
-      if (payload && payload !== "[DONE]") {
-        onDelta(payload);
-      }
+      emitEvent(chunk);
     }
+  }
+  buffer += decoder.decode().replace(/\r\n/g, "\n");
+  if (buffer.length > 0) {
+    emitEvent(buffer);
   }
 }
