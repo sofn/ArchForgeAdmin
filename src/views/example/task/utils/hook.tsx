@@ -17,13 +17,21 @@ import { reactive, ref, onMounted, h, toRaw } from "vue";
 import type { FormItemProps } from "./types";
 import { deviceDetection } from "@pureadmin/utils";
 import { latestRequest } from "@/utils/latestRequest";
+import { assertOk, EnvelopeError } from "@/utils/http/envelope";
+import { TaskStatus, TaskStatusLabel } from "@/types/enums.generated";
 
-const statusMap: Record<string, { label: string; type: any }> = {
-  CREATED: { label: "待处理", type: "info" },
-  IN_PROGRESS: { label: "进行中", type: "primary" },
-  COMPLETED: { label: "已完成", type: "success" },
-  CANCELLED: { label: "已取消", type: "danger" }
-};
+const statusTagType: Record<string, "info" | "primary" | "success" | "danger"> =
+  {
+    [TaskStatus.CREATED]: "info",
+    [TaskStatus.IN_PROGRESS]: "primary",
+    [TaskStatus.COMPLETED]: "success",
+    [TaskStatus.CANCELLED]: "danger"
+  };
+
+/** Business failures arrive as HTTP 200 with code≠0; HTTP errors are already toasted by the http interceptor. */
+function showFailure(e: unknown) {
+  if (e instanceof EnvelopeError) message(e.message, { type: "error" });
+}
 
 export function useTask() {
   const form = reactive({
@@ -63,19 +71,17 @@ export function useTask() {
       label: "状态",
       prop: "status",
       width: 100,
-      cellRenderer: ({ row, props }) => {
-        const config = statusMap[row.status] ?? { label: row.status, type: "" };
-        return (
-          <el-tag size={props.size} type={config.type}>
-            {config.label}
-          </el-tag>
-        );
-      }
+      cellRenderer: ({ row, props }) => (
+        <el-tag size={props.size} type={statusTagType[row.status]}>
+          {TaskStatusLabel[row.status] ?? row.status}
+        </el-tag>
+      )
     },
     {
       label: "负责人",
-      prop: "uid",
-      width: 100
+      prop: "ownerName",
+      minWidth: 120,
+      formatter: ({ ownerName, uid }) => ownerName ?? `用户 ${uid}（已删除）`
     },
     {
       label: "创建时间",
@@ -138,10 +144,12 @@ export function useTask() {
     row: any,
     successText: string
   ) {
-    const { code } = await fn({ id: row.id });
-    if (code === 0) {
+    try {
+      await assertOk(fn({ id: row.id }));
       message(successText, { type: "success" });
       void onSearch();
+    } catch (e) {
+      showFailure(e);
     }
   }
 
@@ -165,7 +173,8 @@ export function useTask() {
           id: row?.id ?? undefined,
           title: row?.title ?? "",
           description: row?.description ?? "",
-          uid: row?.uid ?? undefined
+          uid: row?.uid ?? undefined,
+          version: row?.version
         }
       },
       width: "50%",
@@ -178,17 +187,18 @@ export function useTask() {
         const FormRef = formRef.value.getRef();
         const curData = options.props.formInline as FormItemProps;
         FormRef.validate(async valid => {
-          if (valid) {
-            if (title === "新增") {
-              await createTask(curData);
-            } else {
-              await updateTask(curData);
-            }
+          if (!valid) return;
+          try {
+            await assertOk(
+              title === "新增" ? createTask(curData) : updateTask(curData)
+            );
             message(`您${title}了任务标题为${curData.title}的这条数据`, {
               type: "success"
             });
             done();
             void onSearch();
+          } catch (e) {
+            showFailure(e);
           }
         });
       }
@@ -196,11 +206,15 @@ export function useTask() {
   }
 
   async function handleDelete(row: FormItemProps) {
-    await deleteTask({ id: row.id });
-    message(`您删除了任务标题为${row.title}的这条数据`, {
-      type: "success"
-    });
-    void onSearch();
+    try {
+      await assertOk(deleteTask({ id: row.id }));
+      message(`您删除了任务标题为${row.title}的这条数据`, {
+        type: "success"
+      });
+      void onSearch();
+    } catch (e) {
+      showFailure(e);
+    }
   }
 
   onMounted(() => {
