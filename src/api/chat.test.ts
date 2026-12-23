@@ -29,14 +29,14 @@ describe("streamChatMessage SSE parsing", () => {
     vi.restoreAllMocks();
   });
 
-  it("joins all data: lines in a multiline SSE event and preserves whitespace", async () => {
+  it("joins all data: lines in Spring SseEmitter format and preserves leading/trailing indentation", async () => {
     const sse =
-      "event: delta\n" +
-      "data: Line 1\n" +
-      "data:   indented line 2\n" +
+      "event:delta\n" +
+      "data:def answer():\n" +
+      "data:    return 1\n" +
       "data:\n" +
-      "data: Line 4  \n\n" +
-      "data: [DONE]\n\n";
+      "data:  - nested  \n\n" +
+      "data:[DONE]\n\n";
 
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(makeSseStream([sse]), {
@@ -48,14 +48,14 @@ describe("streamChatMessage SSE parsing", () => {
     const deltas: string[] = [];
     await streamChatMessage("sess-1", "hello", text => deltas.push(text));
 
-    expect(deltas).toEqual(["Line 1\n  indented line 2\n\nLine 4  "]);
+    expect(deltas).toEqual(["def answer():\n    return 1\n\n  - nested  "]);
   });
 
   it("handles chunk boundaries, CRLF line endings, and trailing buffered event", async () => {
     const chunks = [
-      "data: Hello ",
-      "world\r\ndata: second line\r\n\r\ndata:  leading space",
-      "\r\n\r\ndata: final without trailing blank"
+      "data:Hello ",
+      "world\r\ndata:  second line\r\n\r\ndata: leading space",
+      "\r\n\r\ndata:final without trailing blank"
     ];
 
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
@@ -69,7 +69,7 @@ describe("streamChatMessage SSE parsing", () => {
     await streamChatMessage("sess-2", "hi", text => deltas.push(text));
 
     expect(deltas).toEqual([
-      "Hello world\nsecond line",
+      "Hello world\n  second line",
       " leading space",
       "final without trailing blank"
     ]);

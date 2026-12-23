@@ -44,7 +44,7 @@ function hideLoading() {
 }
 
 function init() {
-  nextTick(() => {
+  void nextTick(() => {
     const iframe = unref(frameRef);
     if (!iframe) return;
     const _frame = iframe as any;

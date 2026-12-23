@@ -83,7 +83,7 @@ const {
 onMounted(() => {
   useResizeObserver(contentRef, async () => {
     await nextTick();
-    delay(60).then(() => {
+    void delay(60).then(() => {
       treeHeight.value = parseFloat(
         subBefore(tableRef.value.getTableDoms().tableWrapper.style.height, "px")
       );

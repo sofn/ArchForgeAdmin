@@ -122,7 +122,7 @@ const onLogin = async (formEl: FormInstance | undefined) => {
           // 获取后端路由
           await initRouter();
           disabled.value = true;
-          router.push(getTopMenu(true).path).then(() => {
+          void router.push(getTopMenu(true).path).then(() => {
             message(t("login.pureLoginSuccess"), { type: "success" });
           });
         })

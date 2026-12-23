@@ -4,7 +4,6 @@ import NProgress from "@/utils/progress";
 import { transformI18n } from "@/plugins/i18n";
 import { buildHierarchyTree } from "@/utils/tree";
 import remainingRouter from "./modules/remaining";
-import { selectStaticRouteModules } from "./staticModules";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import { usePermissionStoreHook } from "@/store/modules/permission";
 import { isUrl, openLink, cloneDeep, isAllEmpty } from "@pureadmin/utils";
@@ -43,13 +42,8 @@ const modules: Record<string, any> = import.meta.glob(
   }
 );
 
-const showDemoMenus =
-  import.meta.env.DEV && import.meta.env.VITE_SHOW_DEMO_MENUS === "true";
-
 /** 原始静态路由（未做任何处理） */
-const routes = selectStaticRouteModules(modules, showDemoMenus).map(
-  mod => mod.default
-);
+const routes = Object.values(modules).map(mod => mod.default);
 
 /** 导出处理后的静态路由（三级及以上的路由全部拍成二级） */
 export const constantRoutes: Array<RouteRecordRaw> = formatTwoStageRoutes(

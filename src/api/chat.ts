@@ -61,9 +61,8 @@ export async function streamChatMessage(
     const dataLines: string[] = [];
     for (const line of eventBlock.split("\n")) {
       if (!line.startsWith("data:")) continue;
-      // SSE spec: strip "data:" and at most one single leading space, preserving all other whitespace.
-      const value = line.startsWith("data: ") ? line.slice(6) : line.slice(5);
-      dataLines.push(value);
+      // Spring SseEmitter writes `data:<payload>` with no separator space, so preserve leading spaces verbatim.
+      dataLines.push(line.slice(5));
     }
     if (dataLines.length === 0) return;
     const payload = dataLines.join("\n");

@@ -209,7 +209,7 @@ function dynamicRouteTag(value: string): void {
 function onFresh() {
   NProgress.start();
   const { fullPath, query } = unref(route);
-  router.replace({
+  void router.replace({
     path: "/redirect" + fullPath,
     query
   });
@@ -269,21 +269,21 @@ function deleteDynamicTag(obj: any, current: any, tag?: string) {
     // 如果删除当前激活tag就自动切换到最后一个tag
     if (tag === "left") return;
     if (newRoute[0]?.query) {
-      router.push({ name: newRoute[0].name, query: newRoute[0].query });
+      void router.push({ name: newRoute[0].name, query: newRoute[0].query });
     } else if (newRoute[0]?.params) {
-      router.push({ name: newRoute[0].name, params: newRoute[0].params });
+      void router.push({ name: newRoute[0].name, params: newRoute[0].params });
     } else {
-      router.push({ path: newRoute[0].path });
+      void router.push({ path: newRoute[0].path });
     }
   } else {
     if (!multiTags.value.length) return;
     if (multiTags.value.some(item => item.path === route.path)) return;
     if (newRoute[0]?.query) {
-      router.push({ name: newRoute[0].name, query: newRoute[0].query });
+      void router.push({ name: newRoute[0].name, query: newRoute[0].query });
     } else if (newRoute[0]?.params) {
-      router.push({ name: newRoute[0].name, params: newRoute[0].params });
+      void router.push({ name: newRoute[0].name, params: newRoute[0].params });
     } else {
-      router.push({ path: newRoute[0].path });
+      void router.push({ path: newRoute[0].path });
     }
   }
 }
@@ -337,7 +337,7 @@ function onClickDrop(key, item, selectRoute?: RouteConfigs) {
         startIndex: fixedTags.length,
         length: multiTags.value.length
       });
-      router.push(topPath);
+      void router.push(topPath);
       // router.push(fixedTags[fixedTags.length - 1]?.path);
       handleAliveRoute(route as ToRouteType);
       break;
@@ -492,7 +492,7 @@ function openMenu(tag, e) {
   useSettingStoreHook().hiddenSideBar
     ? (buttonTop.value = e.clientY)
     : (buttonTop.value = e.clientY - 40);
-  nextTick(() => {
+  void nextTick(() => {
     visible.value = true;
   });
 }
@@ -502,20 +502,20 @@ function tagOnClick(item) {
   const { name, path } = item;
   if (name) {
     if (item.query) {
-      router.push({
+      void router.push({
         name,
         query: item.query
       });
     } else if (item.params) {
-      router.push({
+      void router.push({
         name,
         params: item.params
       });
     } else {
-      router.push({ name });
+      void router.push({ name });
     }
   } else {
-    router.push({ path });
+    void router.push({ path });
   }
   emitter.emit("tagOnClick", item);
 }
@@ -555,7 +555,7 @@ onMounted(() => {
   });
 
   useResizeObserver(scrollbarDom, dynamicTagView);
-  delay().then(() => dynamicTagView());
+  void delay().then(() => dynamicTagView());
 });
 
 onBeforeUnmount(() => {

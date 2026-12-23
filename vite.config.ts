@@ -58,7 +58,9 @@ export default async ({ mode }: ConfigEnv): Promise<UserConfigExport> => {
       // https://cn.vitejs.dev/guide/build.html#browser-compatibility
       target: "es2022",
       sourcemap: false,
-      chunkSizeWarningLimit: 1500,
+      // Element Plus is currently registered globally in src/plugins/elementPlus.ts (~2.36 MB raw, ~786 kB gzip);
+      // raise warning threshold to 2500 kB until components are switched to on-demand imports.
+      chunkSizeWarningLimit: 2500,
       rolldownOptions: {
         input: {
           index: pathResolve("./index.html", import.meta.url)

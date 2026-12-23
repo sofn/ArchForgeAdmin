@@ -61,3 +61,34 @@ jobs:
 
       - name: Verify (lint, typecheck, test, build, contract, audit)
         run: pnpm verify --contract --audit
+
+  image:
+    name: Docker Image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ArchForgeAdmin
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ArchForgeAdmin
+
+      - name: Build image
+        run: docker build -t archforge-admin:ci .
+
+      - name: Container smoke test
+        run: |
+          docker run -d --name admin-smoke --add-host backend:127.0.0.1 -p 127.0.0.1:18080:8080 archforge-admin:ci
+          trap 'docker logs admin-smoke || true; docker rm -f admin-smoke || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/ >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          headers=$(curl -sSI -H "Accept-Encoding: gzip" http://127.0.0.1:18080/)
+          echo "$headers" | grep -qi "Cache-Control:.*no-cache" \
+            || { echo "::error::index.html missing no-cache header"; echo "$headers"; exit 1; }
+          status=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/swagger-ui/index.html)
+          [ "$status" = "404" ] \
+            || { echo "::error::/swagger-ui/ expected 404, got $status"; exit 1; }

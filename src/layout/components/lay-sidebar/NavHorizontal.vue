@@ -42,7 +42,7 @@ const defaultActive = computed(() =>
   !isAllEmpty(route.meta?.activePath) ? route.meta.activePath : route.path
 );
 
-nextTick(() => {
+void nextTick(() => {
   menuRef.value?.handleResize();
 });
 

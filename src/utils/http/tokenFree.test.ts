@@ -17,6 +17,8 @@ describe("isTokenFree", () => {
   it("does not exempt anything else", () => {
     expect(isTokenFree("/admin/user")).toBe(false);
     expect(isTokenFree("/admin/auth/getLoginUserInfo")).toBe(false);
+    expect(isTokenFree("/admin/audit/login")).toBe(false);
+    expect(isTokenFree("/custom/refresh-token")).toBe(false);
     expect(isTokenFree(undefined)).toBe(false);
   });
 });

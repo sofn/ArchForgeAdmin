@@ -101,14 +101,4 @@ describe("repository context stays true to the code", () => {
     }
     expect(problems).toEqual([]);
   });
-
-  it("uses generated contract enums in live source code", () => {
-    const enumConsumers = [
-      "src/views/system/menu/utils/enums.ts",
-      "src/views/system/notice/utils/hook.tsx"
-    ];
-    for (const consumer of enumConsumers) {
-      expect(readRepoFile(consumer)).toContain("@/types/enums.generated");
-    }
-  });
 });

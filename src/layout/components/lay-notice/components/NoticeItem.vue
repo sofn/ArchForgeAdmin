@@ -23,7 +23,7 @@ const { tooltipEffect } = useNav();
 const isMobile = deviceDetection();
 
 function hoverTitle() {
-  nextTick(() => {
+  void nextTick(() => {
     titleRef.value?.scrollWidth > titleRef.value?.clientWidth
       ? (titleTooltip.value = true)
       : (titleTooltip.value = false);

@@ -133,7 +133,7 @@ function handleBack() {
 function closeTabAndBack() {
   const currentPath = route.path;
   useMultiTagsStoreHook().handleTags("splice", currentPath);
-  router.push("/meta-table/index");
+  void router.push("/meta-table/index");
 }
 </script>
 

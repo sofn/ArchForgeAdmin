@@ -48,7 +48,7 @@ onMounted(() => {
   getDefaultActive(route.path);
 });
 
-nextTick(() => {
+void nextTick(() => {
   menuRef.value?.handleResize();
 });
 

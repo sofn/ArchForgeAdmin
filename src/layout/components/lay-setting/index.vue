@@ -310,7 +310,7 @@ function watchSystemThemeChange() {
 
 onBeforeMount(() => {
   /* 初始化系统配置 */
-  nextTick(() => {
+  void nextTick(() => {
     watchSystemThemeChange();
     settings.greyVal &&
       document.querySelector("html")?.classList.add("html-grey");

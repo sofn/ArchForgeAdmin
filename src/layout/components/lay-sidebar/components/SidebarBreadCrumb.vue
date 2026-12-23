@@ -67,24 +67,24 @@ const getBreadcrumb = (): void => {
 const handleLink = item => {
   const { redirect, name, path } = item;
   if (redirect) {
-    router.push(redirect as any);
+    void router.push(redirect as any);
   } else {
     if (name) {
       if (item.query) {
-        router.push({
+        void router.push({
           name,
           query: item.query
         });
       } else if (item.params) {
-        router.push({
+        void router.push({
           name,
           params: item.params
         });
       } else {
-        router.push({ name });
+        void router.push({ name });
       }
     } else {
-      router.push({ path });
+      void router.push({ path });
     }
   }
 };

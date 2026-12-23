@@ -82,7 +82,7 @@ function setTheme(menuLayout: string) {
 
 function toggle(device: string, bool: boolean) {
   useAppStoreHook().toggleDevice(device);
-  useAppStoreHook().toggleSideBar(bool, "resize");
+  void useAppStoreHook().toggleSideBar(bool, "resize");
 }
 
 // 判断是否可自动关闭菜单栏

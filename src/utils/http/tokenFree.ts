@@ -4,9 +4,7 @@ const TOKEN_FREE_URLS = [
   "/admin/auth/login",
   // public: the login page needs them before anyone is logged in (incl. the RSA public key in getConfig)
   "/admin/auth/getConfig",
-  "/admin/auth/captchaImage",
-  "/refresh-token",
-  "/login"
+  "/admin/auth/captchaImage"
 ];
 
 export function isTokenFree(url?: string): boolean {

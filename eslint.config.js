@@ -110,10 +110,11 @@ export default defineConfig([
     }
   },
   {
-    files: ["src/**/*.ts", "src/**/*.tsx"],
+    files: ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
     languageOptions: {
       parserOptions: {
         projectService: true,
+        extraFileExtensions: [".vue"],
         tsconfigRootDir: import.meta.dirname
       }
     },
