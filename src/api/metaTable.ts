@@ -1,4 +1,4 @@
-import { http } from "@/utils/http";
+import { http, LONG_REQUEST_TIMEOUT } from "@/utils/http";
 import type { ApiResponse } from "@/utils/http/types.d";
 import type { OpResult, Schema } from "@/types/contract";
 
@@ -136,7 +136,8 @@ export const exportMetaData = (tableCode: string, format = "EXCEL") => {
     "get",
     `/admin/meta-table/${encodeURIComponent(tableCode)}/export?format=${format}`,
     {
-      responseType: "blob"
+      responseType: "blob",
+      timeout: LONG_REQUEST_TIMEOUT
     }
   );
 };
@@ -154,6 +155,7 @@ export const importMetaData = (
     `/admin/meta-table/${encodeURIComponent(tableCode)}/import?format=${format}`,
     {
       data: formData,
+      timeout: LONG_REQUEST_TIMEOUT,
       headers: { "Content-Type": "multipart/form-data" }
     }
   );

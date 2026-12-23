@@ -196,7 +196,7 @@ function handleEnter() {
   } else {
     updateHistory();
   }
-  router.push(options[index].path);
+  void router.push(options[index].path);
   handleClose();
 }
 

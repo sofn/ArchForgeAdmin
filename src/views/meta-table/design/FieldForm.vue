@@ -175,7 +175,7 @@ watch(
       newFormInline.value.searchType = defaultType;
     }
     if (type === "REFERENCE") {
-      loadMetaTables();
+      void loadMetaTables();
     }
   },
   { immediate: true }
@@ -257,9 +257,9 @@ async function loadMetaTables() {
 }
 
 onMounted(() => {
-  loadDictTypes();
+  void loadDictTypes();
   if (newFormInline.value.dataType === "REFERENCE") {
-    loadMetaTables();
+    void loadMetaTables();
   }
 });
 

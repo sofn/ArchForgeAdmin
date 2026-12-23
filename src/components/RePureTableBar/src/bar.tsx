@@ -112,7 +112,7 @@ export default defineComponent({
     function onReFresh() {
       loading.value = true;
       emit("refresh");
-      delay(500).then(() => (loading.value = false));
+      void delay(500).then(() => (loading.value = false));
     }
 
     function onExpand() {
@@ -205,7 +205,7 @@ export default defineComponent({
     /** 列展示拖拽排序 */
     const rowDrop = (event: { preventDefault: () => void }) => {
       event.preventDefault();
-      nextTick(() => {
+      void nextTick(() => {
         const wrapper: HTMLElement = (
           instance?.proxy?.$refs[`GroupRef${unref(props.tableKey)}`] as any
         ).$el.firstElementChild;

@@ -4,7 +4,6 @@ import NProgress from "@/utils/progress";
 import { transformI18n } from "@/plugins/i18n";
 import { buildHierarchyTree } from "@/utils/tree";
 import remainingRouter from "./modules/remaining";
-import { selectStaticRouteModules } from "./staticModules";
 import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import { usePermissionStoreHook } from "@/store/modules/permission";
 import { isUrl, openLink, cloneDeep, isAllEmpty } from "@pureadmin/utils";
@@ -43,13 +42,8 @@ const modules: Record<string, any> = import.meta.glob(
   }
 );
 
-const showDemoMenus =
-  import.meta.env.DEV && import.meta.env.VITE_SHOW_DEMO_MENUS === "true";
-
 /** 原始静态路由（未做任何处理） */
-const routes = selectStaticRouteModules(modules, showDemoMenus).map(
-  mod => mod.default
-);
+const routes = Object.values(modules).map(mod => mod.default);
 
 /** 导出处理后的静态路由（三级及以上的路由全部拍成二级） */
 export const constantRoutes: Array<RouteRecordRaw> = formatTwoStageRoutes(
@@ -171,7 +165,7 @@ router.beforeEach((to: ToRouteType, _from) => {
         usePermissionStoreHook().wholeMenus.length === 0 &&
         to.path !== "/login"
       ) {
-        initRouter().then((router: Router) => {
+        void initRouter().then((router: Router) => {
           if (!useMultiTagsStoreHook().getMultiTagsCache) {
             const { path } = to;
             const route = findRouteByPath(
@@ -200,7 +194,7 @@ router.beforeEach((to: ToRouteType, _from) => {
             }
           }
           // 确保动态路由完全加入路由列表并且不影响静态路由（注意：动态路由刷新时router.beforeEach可能会触发两次，第一次触发动态路由还未完全添加，第二次动态路由才完全添加到路由列表，如果需要在router.beforeEach做一些判断可以在to.name存在的条件下去判断，这样就只会触发一次）
-          if (isAllEmpty(to.name)) router.push(to.fullPath);
+          if (isAllEmpty(to.name)) void router.push(to.fullPath);
         });
       }
       return toCorrectRoute();

@@ -19,7 +19,7 @@ export function useCache() {
   }
 
   onMounted(() => {
-    fetchData();
+    void fetchData();
     timer = setInterval(fetchData, 10000);
   });
 

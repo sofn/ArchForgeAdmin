@@ -1,4 +1,4 @@
-import { http } from "@/utils/http";
+import { http, LONG_REQUEST_TIMEOUT } from "@/utils/http";
 import type { OpResult } from "@/types/contract";
 
 /** 获取文件列表 */
@@ -15,6 +15,7 @@ export const uploadFile = (data: FormData) => {
     "/admin/file/upload",
     {
       data,
+      timeout: LONG_REQUEST_TIMEOUT,
       headers: { "Content-Type": "multipart/form-data" }
     }
   );
@@ -31,6 +32,7 @@ export const deleteFile = (data?: { id: number }) => {
 /** 下载文件 */
 export const downloadFile = (id: number) => {
   return http.request<Blob>("get", `/admin/file/download/${id}`, {
-    responseType: "blob"
+    responseType: "blob",
+    timeout: LONG_REQUEST_TIMEOUT
   });
 };

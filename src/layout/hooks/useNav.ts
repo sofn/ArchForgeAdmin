@@ -98,23 +98,19 @@ export function useNav() {
 
   /** 退出登录 */
   function logout() {
-    useUserStoreHook().logOut();
+    void useUserStoreHook().logOut();
   }
 
   function backTopMenu() {
-    router.push(getTopMenu()?.path);
+    void router.push(getTopMenu()?.path);
   }
 
   function onPanel() {
     emitter.emit("openPanel");
   }
 
-  function toAccountSettings() {
-    router.push({ name: "AccountSettings" });
-  }
-
   function toggleSideBar() {
-    pureApp.toggleSideBar();
+    void pureApp.toggleSideBar();
   }
 
   function handleResize(menuRef) {
@@ -173,7 +169,6 @@ export function useNav() {
     userAvatar,
     avatarsStyle,
     tooltipEffect,
-    toAccountSettings,
     getDropdownItemStyle,
     getDropdownItemClass
   };

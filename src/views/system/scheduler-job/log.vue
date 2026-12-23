@@ -42,9 +42,9 @@ async function load() {
 }
 
 function startPolling() {
-  load();
+  void load();
   pollTimer = setInterval(() => {
-    load();
+    void load();
   }, 3000);
 }
 
@@ -58,13 +58,13 @@ onUnmounted(() => {
 
 function onPageChange(page: number) {
   pagination.value.currentPage = page;
-  load();
+  void load();
 }
 
 function onPageSizeChange(size: number) {
   pagination.value.pageSize = size;
   pagination.value.currentPage = 1;
-  load();
+  void load();
 }
 </script>
 

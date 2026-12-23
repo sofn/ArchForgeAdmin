@@ -109,7 +109,7 @@ export function useMenu() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -197,7 +197,7 @@ export function useMenu() {
               }
             );
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -209,11 +209,11 @@ export function useMenu() {
     message(`您删除了菜单名称为${transformI18n(row.title)}的这条数据`, {
       type: "success"
     });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

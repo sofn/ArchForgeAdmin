@@ -53,10 +53,18 @@ const handleGenerate = async (row: any) => {
         overwrite: false
       })
     );
-    message(
-      `代码生成成功：后端 ${data.backendDir}，前端 ${data.frontendDir}，共 ${data.files} 个文件`,
-      { type: "success" }
-    );
+    const skipped = data.skippedFiles ?? [];
+    if (skipped.length > 0) {
+      message(
+        `代码生成完成：共 ${data.files} 个文件；已跳过 ${skipped.length} 个已修改文件（${skipped.join("、")}）`,
+        { type: "warning", duration: 6000 }
+      );
+    } else {
+      message(
+        `代码生成成功：后端 ${data.backendDir}，前端 ${data.frontendDir}，共 ${data.files} 个文件`,
+        { type: "success" }
+      );
+    }
   } catch (e) {
     // HTTP errors are toasted by the http interceptor; envelope failures and
     // ElMessageBox cancel land here — only envelope failures carry feedback

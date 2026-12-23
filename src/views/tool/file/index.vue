@@ -2,8 +2,7 @@
 import { useFile } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import { http } from "@/utils/http";
-import type { ApiResponse } from "@/utils/http/types.d";
+import { uploadFile } from "@/api/file";
 import { message } from "@/utils/message";
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -41,19 +40,10 @@ async function handleUploadRequest(options: any) {
   const formData = new FormData();
   formData.append("file", options.file);
   try {
-    const response = await http.request<ApiResponse<unknown>>(
-      "post",
-      "/admin/file/upload",
-      {
-        data: formData,
-        headers: {
-          "Content-Type": "multipart/form-data"
-        }
-      }
-    );
+    const response = await uploadFile(formData);
     if (response.code === 0) {
       message(t("repeat.uploadSuccess"), { type: "success" });
-      onSearch();
+      void onSearch();
       options.onSuccess?.(response);
     } else {
       message(response.message || t("repeat.uploadFail"), { type: "error" });

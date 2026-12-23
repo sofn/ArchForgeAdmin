@@ -14,6 +14,12 @@ import { reactive, ref, onMounted, h, toRaw } from "vue";
 import type { FormItemProps } from "./types";
 import { deviceDetection } from "@pureadmin/utils";
 import { latestRequest } from "@/utils/latestRequest";
+import {
+  NoticeStatusEnum,
+  NoticeStatusEnumLabel,
+  NoticeTypeEnum,
+  NoticeTypeEnumLabel
+} from "@/types/enums.generated";
 
 export function useNotice() {
   const form = reactive({
@@ -51,9 +57,13 @@ export function useNotice() {
       cellRenderer: ({ row, props }) => (
         <el-tag
           size={props.size}
-          type={row.noticeType === 1 ? undefined : "warning"}
+          type={
+            row.noticeType === NoticeTypeEnum.NOTIFICATION
+              ? undefined
+              : "warning"
+          }
         >
-          {row.noticeType === 1 ? "通知" : "公告"}
+          {NoticeTypeEnumLabel[row.noticeType] ?? "公告"}
         </el-tag>
       )
     },
@@ -63,7 +73,8 @@ export function useNotice() {
       width: 100,
       cellRenderer: ({ row, props }) => (
         <el-tag size={props.size} style={tagStyle.value(row.status)}>
-          {row.status === 1 ? "正常" : "关闭"}
+          {NoticeStatusEnumLabel[row.status] ??
+            NoticeStatusEnumLabel[NoticeStatusEnum.CLOSE]}
         </el-tag>
       )
     },
@@ -84,12 +95,12 @@ export function useNotice() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleSelectionChange(val) {
@@ -99,7 +110,7 @@ export function useNotice() {
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -155,7 +166,7 @@ export function useNotice() {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -167,11 +178,11 @@ export function useNotice() {
     message(`您删除了公告标题为${row.noticeTitle}的这条数据`, {
       type: "success"
     });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {

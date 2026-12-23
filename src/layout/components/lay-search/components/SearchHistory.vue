@@ -57,7 +57,7 @@ watch(
   newValue => {
     if (newValue) {
       if (stopMouseEvent.value) {
-        delay(100).then(() => (stopMouseEvent.value = false));
+        void delay(100).then(() => (stopMouseEvent.value = false));
       }
     }
   }
@@ -116,7 +116,7 @@ watch(
   collectList,
   val => {
     if (val.length > 1) {
-      nextTick(() => {
+      void nextTick(() => {
         const wrapper: HTMLElement =
           document.querySelector(".collect-container");
         if (!wrapper || sortableInstance) return;

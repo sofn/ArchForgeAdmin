@@ -113,17 +113,17 @@ async function onSearch() {
 function resetForm(formEl: any) {
   if (!formEl) return;
   formEl.resetFields();
-  onSearch();
+  void onSearch();
 }
 
 function handleSizeChange(val: number) {
   pagination.pageSize = val;
-  onSearch();
+  void onSearch();
 }
 
 function handleCurrentChange(val: number) {
   pagination.currentPage = val;
-  onSearch();
+  void onSearch();
 }
 
 function openDialog(title = "新增字典") {
@@ -165,7 +165,7 @@ async function handleDelete(row: DictType) {
   const { code } = await deleteDictType(row.id);
   if (code === 0) {
     message("删除成功", { type: "success" });
-    onSearch();
+    void onSearch();
   }
 }
 
@@ -241,11 +241,11 @@ async function submitForm() {
 
   message(`${dialogTitle.value}成功`, { type: "success" });
   dialogVisible.value = false;
-  onSearch();
+  void onSearch();
 }
 
 onMounted(() => {
-  onSearch();
+  void onSearch();
 });
 </script>
 

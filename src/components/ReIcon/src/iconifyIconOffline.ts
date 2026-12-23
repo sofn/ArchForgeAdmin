@@ -11,7 +11,9 @@ export default defineComponent({
     }
   },
   render() {
-    if (typeof this.icon === "object") addIcon(this.icon, this.icon);
+    if (this.icon && typeof this.icon === "object") {
+      addIcon(this.icon as any, this.icon as any);
+    }
     const attrs = this.$attrs;
     if (typeof this.icon === "string") {
       return h(

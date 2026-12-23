@@ -57,18 +57,18 @@ export function useCategory() {
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function resetForm(formEl) {
     if (!formEl) return;
     formEl.resetFields();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -121,7 +121,7 @@ export function useCategory() {
             }
             message(`您${title}了目录${curData.name}`, { type: "success" });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -131,7 +131,7 @@ export function useCategory() {
   async function handleDelete(row) {
     await deleteCmsCategory({ id: row.id });
     message(`您删除了目录${row.name}`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   onMounted(() => onSearch());

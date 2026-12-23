@@ -150,7 +150,7 @@ export default defineComponent({
         ready: () => {
           isReady.value = true;
           realTimeCroppered();
-          delay(400).then(() => emit("readied", cropper.value));
+          void delay(400).then(() => emit("readied", cropper.value));
         },
         crop() {
           debounceRealTimeCroppered();
@@ -239,7 +239,7 @@ export default defineComponent({
         inSrc.value = e.target?.result as string;
       };
       reader.onloadend = () => {
-        init();
+        void init();
       };
       return false;
     }

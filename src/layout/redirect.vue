@@ -13,7 +13,7 @@ const { path } = params;
 
 const _path = Array.isArray(path) ? path.join("/") : path;
 
-replace({
+void replace({
   path: "/" + _path,
   query
 });

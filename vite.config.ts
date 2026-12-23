@@ -10,8 +10,9 @@ import {
 } from "./build/utils";
 
 export default async ({ mode }: ConfigEnv): Promise<UserConfigExport> => {
-  const { VITE_CDN, VITE_PORT, VITE_COMPRESSION, VITE_PUBLIC_PATH } =
-    wrapperEnv(loadEnv(mode, root));
+  const { VITE_PORT, VITE_COMPRESSION, VITE_PUBLIC_PATH } = wrapperEnv(
+    loadEnv(mode, root)
+  );
   return {
     base: VITE_PUBLIC_PATH,
     root,
@@ -22,7 +23,6 @@ export default async ({ mode }: ConfigEnv): Promise<UserConfigExport> => {
     server: {
       // 端口号
       port: VITE_PORT,
-      host: "0.0.0.0",
       // 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy
       proxy: {
         "/api": {
@@ -48,7 +48,7 @@ export default async ({ mode }: ConfigEnv): Promise<UserConfigExport> => {
         clientFiles: ["./index.html", "./src/{views,components}/*"]
       }
     },
-    plugins: await getPluginsList(VITE_CDN, VITE_COMPRESSION),
+    plugins: await getPluginsList(VITE_COMPRESSION),
     // https://cn.vitejs.dev/config/dep-optimization-options.html#dep-optimization-options
     optimizeDeps: {
       include,
@@ -56,10 +56,11 @@ export default async ({ mode }: ConfigEnv): Promise<UserConfigExport> => {
     },
     build: {
       // https://cn.vitejs.dev/guide/build.html#browser-compatibility
-      target: "es2015",
+      target: "es2022",
       sourcemap: false,
-      // 消除打包大小超过500kb警告
-      chunkSizeWarningLimit: 4000,
+      // Element Plus is currently registered globally in src/plugins/elementPlus.ts (~2.36 MB raw, ~786 kB gzip);
+      // raise warning threshold to 2500 kB until components are switched to on-demand imports.
+      chunkSizeWarningLimit: 2500,
       rolldownOptions: {
         input: {
           index: pathResolve("./index.html", import.meta.url)

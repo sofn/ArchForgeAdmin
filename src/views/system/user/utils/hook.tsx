@@ -247,7 +247,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
   async function handleDelete(row) {
     await deleteUser({ id: row.id });
     message(`您删除了用户编号为${row.id}的这条数据`, { type: "success" });
-    onSearch();
+    void onSearch();
   }
 
   function handleSizeChange(val: number) {
@@ -284,7 +284,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
       type: "success"
     });
     tableRef.value.getTableRef().clearSelection();
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -309,12 +309,12 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
     formEl.resetFields();
     form.deptId = "";
     treeRef.value.onTreeReset();
-    onSearch();
+    void onSearch();
   };
 
   function onTreeSelect({ id, selected }) {
     form.deptId = selected ? id : "";
-    onSearch();
+    void onSearch();
   }
 
   function formatHigherDeptOptions(treeList) {
@@ -368,7 +368,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -393,7 +393,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
         console.log("裁剪后的图片信息：", avatarInfo.value);
         // 根据实际业务使用avatarInfo.value和row里的某些字段去调用上传头像接口即可
         done(); // 关闭弹框
-        onSearch(); // 刷新表格数据
+        void onSearch(); // 刷新表格数据
       },
       closeCallBack: () => cropRef.value.hidePopover()
     });
@@ -472,7 +472,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
               type: "success"
             });
             done();
-            onSearch();
+            void onSearch();
           }
         });
       }
@@ -510,7 +510,7 @@ export function useUser(tableRef: Ref, treeRef: Ref) {
 
   onMounted(async () => {
     treeLoading.value = true;
-    onSearch();
+    void onSearch();
 
     // 归属部门（与后端 DeptController 一致：任一 list 权限即可查询）
     if (

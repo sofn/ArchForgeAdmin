@@ -61,7 +61,7 @@ export function useMetaData(
 
   const tableColumns: TableColumnList = columns.map(c => {
     if (c.dataType === "ENUM" && c.dictCode) {
-      loadDict(c.dictCode);
+      void loadDict(c.dictCode);
       return {
         label: c.columnName,
         prop: c.columnCode,
@@ -107,12 +107,12 @@ export function useMetaData(
 
   function handleSizeChange(val: number) {
     pagination.pageSize = val;
-    onSearch();
+    void onSearch();
   }
 
   function handleCurrentChange(val: number) {
     pagination.currentPage = val;
-    onSearch();
+    void onSearch();
   }
 
   function resetForm(formEl) {
@@ -124,7 +124,7 @@ export function useMetaData(
           ? { start: "", end: "" }
           : "";
     });
-    onSearch();
+    void onSearch();
   }
 
   async function onSearch() {
@@ -176,7 +176,7 @@ export function useMetaData(
               message("数据修改成功", { type: "success" });
             }
             done();
-            onSearch();
+            void onSearch();
           } catch (e) {
             // HTTP errors are toasted by the http interceptor; envelope failures here
             if (e instanceof EnvelopeError)
@@ -195,7 +195,7 @@ export function useMetaData(
         return;
       }
       message("数据删除成功", { type: "success" });
-      onSearch();
+      void onSearch();
     } catch (e) {
       if (e instanceof EnvelopeError) message(e.message, { type: "error" });
     }
@@ -250,7 +250,7 @@ export function useMetaData(
         if (data.errors?.length) {
           console.warn("导入错误详情：", data.errors);
         }
-        onSearch();
+        void onSearch();
       } else {
         message(res.message || "导入失败", { type: "error" });
       }
@@ -259,7 +259,7 @@ export function useMetaData(
   }
 
   onMounted(() => {
-    onSearch();
+    void onSearch();
   });
 
   return {
