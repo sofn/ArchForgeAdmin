@@ -17,6 +17,8 @@ export class EnvelopeError extends Error {
  * (`title`/`detail`/`status`, no `data` field); returns `res` otherwise.
  */
 export function assertOk<T>(res: T): T {
+  // pages write `await assertOk(request())`: check what the request resolves to, not the promise object
+  if (res instanceof Promise) return res.then(assertOk) as T;
   if (!res || typeof res !== "object") return res;
   const payload = res as Record<string, unknown>;
   const isEnvelopeError = payload.code !== undefined && payload.code !== 0;

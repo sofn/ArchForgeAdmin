@@ -43,4 +43,14 @@ describe("assertOk", () => {
     const res = { title: "t", detail: "d" };
     expect(assertOk(res)).toBe(res);
   });
+
+  it("checks what a promise resolves to, the way pages call it", async () => {
+    const ok = { code: 0, message: "ok", data: 1 };
+    await expect(assertOk(Promise.resolve(ok))).resolves.toBe(ok);
+    await expect(
+      assertOk(
+        Promise.resolve({ code: 10304, message: "已被修改", data: null })
+      )
+    ).rejects.toBeInstanceOf(EnvelopeError);
+  });
 });
