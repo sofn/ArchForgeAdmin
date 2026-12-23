@@ -89,6 +89,24 @@ export const offlineCmsArticle = (id: number) => {
   );
 };
 
+/** 退回CMS文章（原因会显示给作者） */
+export const rejectCmsArticle = (id: number, reason: string) => {
+  return http.request<OpResult<"/admin/cms/article/{id}/reject", "post">>(
+    "post",
+    `/admin/cms/article/${id}/reject`,
+    { data: { reason } }
+  );
+};
+
+/** 定时发布CMS文章；publishAt 为 null 时取消定时。格式 YYYY-MM-DD HH:mm:ss */
+export const scheduleCmsArticle = (id: number, publishAt: string | null) => {
+  return http.request<OpResult<"/admin/cms/article/{id}/schedule", "post">>(
+    "post",
+    `/admin/cms/article/${id}/schedule`,
+    { data: { publishAt } }
+  );
+};
+
 /** 上传CMS图片 */
 export const uploadCmsImage = (data?: object) => {
   return http.request<OpResult<"/admin/cms/file/upload", "post">>(

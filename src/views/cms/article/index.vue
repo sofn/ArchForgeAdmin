@@ -3,6 +3,10 @@ import { useArticle } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import { ref } from "vue";
+import {
+  CmsArticleStatus,
+  CmsArticleStatusLabel
+} from "@/types/enums.generated";
 
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -27,6 +31,8 @@ const {
   handleDelete,
   handlePublish,
   handleOffline,
+  handleReject,
+  handleSchedule,
   handleSizeChange,
   handleCurrentChange
 } = useArticle();
@@ -55,9 +61,12 @@ const {
           clearable
           class="w-45!"
         >
-          <el-option label="草稿" value="0" />
-          <el-option label="已发布" value="1" />
-          <el-option label="已下线" value="2" />
+          <el-option
+            v-for="(label, value) in CmsArticleStatusLabel"
+            :key="value"
+            :label="label"
+            :value="String(value)"
+          />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -117,7 +126,10 @@ const {
               >修改</el-button
             >
             <el-button
-              v-if="row.status !== 1"
+              v-if="
+                row.status === CmsArticleStatus.DRAFT ||
+                row.status === CmsArticleStatus.OFFLINE
+              "
               v-perms="'cms:article:publish'"
               class="reset-margin"
               link
@@ -128,7 +140,27 @@ const {
               >发布</el-button
             >
             <el-button
-              v-if="row.status === 1"
+              v-if="row.status === CmsArticleStatus.DRAFT"
+              v-perms="'cms:article:publish'"
+              class="reset-margin"
+              link
+              type="primary"
+              :size="size"
+              @click="handleSchedule(row)"
+              >定时</el-button
+            >
+            <el-button
+              v-if="row.status === CmsArticleStatus.DRAFT"
+              v-perms="'cms:article:publish'"
+              class="reset-margin"
+              link
+              type="danger"
+              :size="size"
+              @click="handleReject(row)"
+              >退回</el-button
+            >
+            <el-button
+              v-if="row.status === CmsArticleStatus.PUBLISHED"
               v-perms="'cms:article:offline'"
               class="reset-margin"
               link
