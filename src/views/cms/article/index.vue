@@ -33,6 +33,7 @@ const {
   handleOffline,
   handleReject,
   handleSchedule,
+  handleCancelSchedule,
   handleSizeChange,
   handleCurrentChange
 } = useArticle();
@@ -148,6 +149,16 @@ const {
               :size="size"
               @click="handleSchedule(row)"
               >定时</el-button
+            >
+            <el-button
+              v-if="row.scheduledPublishTime"
+              v-perms="'cms:article:publish'"
+              class="reset-margin"
+              link
+              type="warning"
+              :size="size"
+              @click="handleCancelSchedule(row)"
+              >取消定时</el-button
             >
             <el-button
               v-if="row.status === CmsArticleStatus.DRAFT"

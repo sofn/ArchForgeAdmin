@@ -74,10 +74,11 @@ export const deleteCmsArticle = (data?: object) => {
 };
 
 /** 发布CMS文章 */
-export const publishCmsArticle = (id: number) => {
+export const publishCmsArticle = (id: number, version: number) => {
   return http.request<OpResult<"/admin/cms/article/{id}/publish", "post">>(
     "post",
-    `/admin/cms/article/${id}/publish`
+    `/admin/cms/article/${id}/publish`,
+    { data: { version } }
   );
 };
 

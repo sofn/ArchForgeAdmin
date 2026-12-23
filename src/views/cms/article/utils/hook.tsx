@@ -199,7 +199,7 @@ export function useArticle() {
   }
 
   function handlePublish(row) {
-    void act(publishCmsArticle(row.id), `已发布文章${row.title}`);
+    void act(publishCmsArticle(row.id, row.version), `已发布文章${row.title}`);
   }
 
   function handleOffline(row) {
@@ -232,7 +232,7 @@ export function useArticle() {
     let publishAt: string;
     try {
       const { value } = await ElMessageBox.prompt(
-        "到点后由定时任务发布",
+        "到点后由定时任务发布（按服务器时间 Asia/Shanghai）",
         `定时发布文章${row.title}`,
         {
           inputType: "datetime-local",
@@ -252,6 +252,13 @@ export function useArticle() {
     );
   }
 
+  function handleCancelSchedule(row) {
+    void act(
+      scheduleCmsArticle(row.id, null),
+      `已取消文章${row.title}的定时发布`
+    );
+  }
+
   onMounted(() => onSearch());
 
   return {
@@ -268,6 +275,7 @@ export function useArticle() {
     handleOffline,
     handleReject,
     handleSchedule,
+    handleCancelSchedule,
     handleSizeChange,
     handleCurrentChange,
     hasPerms
