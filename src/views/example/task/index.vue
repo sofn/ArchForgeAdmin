@@ -3,6 +3,7 @@ import { useTask } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
 import { ref } from "vue";
+import { TaskStatus, TaskStatusLabel } from "@/types/enums.generated";
 
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -61,10 +62,12 @@ const {
           clearable
           class="w-45!"
         >
-          <el-option label="待处理" value="CREATED" />
-          <el-option label="进行中" value="IN_PROGRESS" />
-          <el-option label="已完成" value="COMPLETED" />
-          <el-option label="已取消" value="CANCELLED" />
+          <el-option
+            v-for="(label, value) in TaskStatusLabel"
+            :key="value"
+            :label="label"
+            :value="value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -143,7 +146,9 @@ const {
               </template>
             </el-popconfirm>
             <el-button
-              v-if="hasPerms(['task:start']) && row.status === 'CREATED'"
+              v-if="
+                hasPerms(['task:start']) && row.status === TaskStatus.CREATED
+              "
               class="reset-margin"
               link
               type="primary"
@@ -154,7 +159,10 @@ const {
               开始
             </el-button>
             <el-button
-              v-if="hasPerms(['task:complete']) && row.status === 'IN_PROGRESS'"
+              v-if="
+                hasPerms(['task:complete']) &&
+                row.status === TaskStatus.IN_PROGRESS
+              "
               class="reset-margin"
               link
               type="success"
@@ -165,7 +173,11 @@ const {
               完成
             </el-button>
             <el-button
-              v-if="hasPerms(['task:cancel']) && row.status === 'IN_PROGRESS'"
+              v-if="
+                hasPerms(['task:cancel']) &&
+                (row.status === TaskStatus.CREATED ||
+                  row.status === TaskStatus.IN_PROGRESS)
+              "
               class="reset-margin"
               link
               type="danger"

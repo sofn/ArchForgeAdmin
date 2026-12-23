@@ -33,13 +33,20 @@ defineExpose({ getRef });
     label-width="100px"
   >
     <el-form-item label="任务标题" prop="title">
-      <el-input v-model="newFormInline.title" placeholder="请输入任务标题" />
+      <el-input
+        v-model="newFormInline.title"
+        maxlength="255"
+        show-word-limit
+        placeholder="请输入任务标题"
+      />
     </el-form-item>
     <el-form-item label="任务描述" prop="description">
       <el-input
         v-model="newFormInline.description"
         type="textarea"
         :rows="4"
+        maxlength="255"
+        show-word-limit
         placeholder="请输入任务描述"
       />
     </el-form-item>

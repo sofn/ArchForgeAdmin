@@ -5,6 +5,8 @@ interface FormItemProps {
   status?: string;
   statusLabel?: string;
   uid?: number;
+  ownerName?: string;
+  version?: number;
   createTime?: number;
 }
 
