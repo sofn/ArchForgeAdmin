@@ -4,7 +4,7 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN corepack install && pnpm install --frozen-lockfile --config.fetch-timeout=300000
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm build
