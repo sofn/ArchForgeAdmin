@@ -9,6 +9,6 @@ export function hasMetaPermission(
 ): boolean {
   return (
     /^[a-z][a-z0-9_]{0,63}$/.test(tableCode) &&
-    hasPerms(`${tableCode}:${action}`)
+    (hasPerms(`${tableCode}:${action}`) || hasPerms(`${tableCode}:*`))
   );
 }

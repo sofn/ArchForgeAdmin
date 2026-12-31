@@ -70,6 +70,35 @@ describe("streamChatMessage SSE parsing", () => {
     expect(delta.mock.calls).toEqual([["partial"]]);
   });
 
+  it("preserves literal completion text in a delta and reports a later error", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        makeSseStream([
+          "event:delta\ndata:[DONE]\n\nevent:delta\ndata:continued\n\nevent:error\ndata:生成失败\n\n"
+        ]),
+        { headers: { "Content-Type": "text/event-stream" } }
+      )
+    );
+    const delta = vi.fn();
+    await expect(streamChatMessage("session", "hello", delta)).rejects.toThrow(
+      "生成失败"
+    );
+    expect(delta.mock.calls).toEqual([["[DONE]"], ["continued"]]);
+  });
+
+  it("requires an explicit done event even after literal completion text", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(makeSseStream(["event:delta\ndata:[DONE]\n\n"]), {
+        headers: { "Content-Type": "text/event-stream" }
+      })
+    );
+    const delta = vi.fn();
+    await expect(streamChatMessage("session", "hello", delta)).rejects.toThrow(
+      "聊天连接在生成完成前中断"
+    );
+    expect(delta).toHaveBeenCalledWith("[DONE]");
+  });
+
   it("rejects an interrupted stream and an invalid completion frame", async () => {
     for (const wire of [
       "event:delta\ndata:partial\n\n",
@@ -138,7 +167,7 @@ describe("streamChatMessage SSE parsing", () => {
       "data:    return 1\n" +
       "data:\n" +
       "data:  - nested  \n\n" +
-      "data:[DONE]\n\n";
+      "event:done\ndata:[DONE]\n\n";
 
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(makeSseStream([sse]), {

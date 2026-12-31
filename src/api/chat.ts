@@ -85,7 +85,7 @@ export async function streamChatMessage(
     }
     const payload = dataLines.join("\n");
     if (event === "error") throw new Error(payload || "聊天生成失败");
-    if (payload === "[DONE]") {
+    if (event === "done" && payload === "[DONE]") {
       completed = true;
     } else if (event === "done") {
       throw new Error("聊天服务返回了无效的完成事件");

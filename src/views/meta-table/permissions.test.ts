@@ -112,6 +112,36 @@ describe("runtime table permissions", () => {
     expect(hasMetaPermission("inventory:list", "edit")).toBe(false);
   });
 
+  it("accepts a table wildcard for every action without granting another table", () => {
+    state.permissions.add("inventory:*");
+    for (const action of [
+      "list",
+      "add",
+      "edit",
+      "remove",
+      "import",
+      "export"
+    ] as const) {
+      expect(hasMetaPermission("inventory", action)).toBe(true);
+      expect(hasMetaPermission("other", action)).toBe(false);
+    }
+  });
+
+  it("shows wildcard-authorized writes only for the granted table", async () => {
+    state.permissions.add("inventory:*");
+    for (const tableCode of ["inventory", "other"]) {
+      const wrapper = mount(DataManage, {
+        props: { tableCode, columns: [], allColumns: [] },
+        global: { stubs }
+      });
+      await flushPromises();
+      for (const action of ["新增数据", "修改", "删除", "导入", "导出"]) {
+        expect(wrapper.text().includes(action)).toBe(tableCode === "inventory");
+      }
+      wrapper.unmount();
+    }
+  });
+
   it("renders writes for the target table and keeps import separate from add", async () => {
     state.permissions.add("inventory:list");
     state.permissions.add("inventory:add");
