@@ -18,6 +18,12 @@ export default [
         name: "AccountPassword",
         component: () => import("@/views/account/password/index.vue"),
         meta: { title: "修改密码", showLink: false }
+      },
+      {
+        path: "/account/security",
+        name: "AccountSecurity",
+        component: () => import("@/views/account/security/index.vue"),
+        meta: { title: "账号安全", showLink: false }
       }
     ]
   },

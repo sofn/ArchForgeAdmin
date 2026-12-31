@@ -30,6 +30,7 @@ import {
   removeToken,
   multipleTabsKey
 } from "@/utils/auth";
+import { useUserStoreHook } from "@/store/modules/user";
 
 /** 自动导入全部静态路由，无需再手动引入！匹配 src/router/modules 目录（任何嵌套级别）中具有 .ts 扩展名的所有文件，除了 remaining.ts 文件
  * 如何匹配所有文件请看：https://github.com/mrmlnc/fast-glob#basic-syntax
@@ -109,7 +110,7 @@ const whiteList = ["/login"];
 
 const { VITE_HIDE_HOME } = import.meta.env;
 
-router.beforeEach((to: ToRouteType, _from) => {
+router.beforeEach(async (to: ToRouteType, _from) => {
   to.meta.loaded = loadedPaths.has(to.path);
 
   if (!to.meta.loaded) {
@@ -139,6 +140,23 @@ router.beforeEach((to: ToRouteType, _from) => {
     return whiteList.includes(to.fullPath) ? _from.fullPath : undefined;
   }
   if (Cookies.get(multipleTabsKey) && userInfo) {
+    const userStore = useUserStoreHook();
+    // 页面刷新后先同步服务端密码生命周期状态，再决定是否放行或初始化业务路由
+    if (!userStore.accountStateLoaded) {
+      try {
+        await userStore.loadAccountState();
+      } catch {
+        await userStore.logOut({ remote: false });
+        return false;
+      }
+    }
+    // 受限会话只开放改密页，不初始化业务菜单或动态路由
+    if (userStore.passwordChangeRequired) {
+      if (to.path !== "/account/password") {
+        return { path: "/account/password", replace: true };
+      }
+      return true;
+    }
     // 无权限跳转403页面
     if (to.meta?.roles && !isOneOfArray(to.meta?.roles, userInfo?.roles)) {
       return { path: "/error/403" };

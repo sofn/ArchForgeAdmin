@@ -1,6 +1,6 @@
 import { http } from "@/utils/http";
 import type { ApiResponse } from "@/utils/http/types.d";
-import type { OpResult } from "@/types/contract";
+import type { OpBody, OpResult } from "@/types/contract";
 
 export type UserResult = OpResult<"/admin/auth/login", "post">;
 
@@ -41,3 +41,12 @@ export const logoutApi = (data?: { refreshToken?: string }) => {
     { silentError: true }
   );
 };
+
+export type TotpLoginRequest = OpBody<"/admin/auth/totp/verify", "post">;
+
+export const verifyTotpLogin = (data: TotpLoginRequest) =>
+  http.request<OpResult<"/admin/auth/totp/verify", "post">>(
+    "post",
+    "/admin/auth/totp/verify",
+    { data }
+  );

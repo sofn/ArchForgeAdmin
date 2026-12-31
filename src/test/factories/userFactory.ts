@@ -19,6 +19,9 @@ export function userFactory(overrides: Partial<UserPayload> = {}): UserPayload {
     accessToken: `access-token-${sequence}`,
     refreshToken: `refresh-token-${sequence}`,
     expires: new Date(Date.now() + 3600_000).toISOString(),
+    challengeId: "",
+    totpRequired: false,
+    passwordChangeRequired: false,
     ...overrides
   };
 }

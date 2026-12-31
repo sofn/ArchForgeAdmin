@@ -22,3 +22,10 @@ describe("isTokenFree", () => {
     expect(isTokenFree(undefined)).toBe(false);
   });
 });
+
+it("allows only the exact TOTP verification path", () => {
+  expect(isTokenFree("/admin/auth/totp/verify")).toBe(true);
+  expect(isTokenFree("/prefix/admin/auth/totp/verify")).toBe(false);
+  expect(isTokenFree("/admin/auth/totp/verify/other")).toBe(false);
+  expect(isTokenFree("/admin/user/totp/setup")).toBe(false);
+});

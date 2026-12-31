@@ -12,18 +12,26 @@ import {
   type RefreshTokenResult,
   getLogin,
   logoutApi,
-  refreshTokenApi
+  refreshTokenApi,
+  verifyTotpLogin,
+  type TotpLoginRequest
 } from "@/api/user";
+import { getMyProfile } from "@/api/profile";
+import { EnvelopeError } from "@/utils/http/envelope";
 import { useMultiTagsStoreHook } from "./multiTags";
 import {
   getStoredUserInfo,
   getToken,
   setToken,
-  removeToken
+  removeToken,
+  updatePasswordChangeRequired
 } from "@/utils/auth";
 
 export const useUserStore = defineStore("pure-user", {
   state: (): userType => ({
+    passwordChangeRequired:
+      getStoredUserInfo()?.passwordChangeRequired ?? false,
+    accountStateLoaded: false,
     // 头像
     avatar: getStoredUserInfo()?.avatar ?? "",
     // 用户名
@@ -40,6 +48,50 @@ export const useUserStore = defineStore("pure-user", {
     loginDay: 7
   }),
   actions: {
+    SET_PASSWORD_CHANGE_REQUIRED(required: boolean) {
+      this.passwordChangeRequired = required;
+    },
+    acceptLogin(response: UserResult) {
+      if (response.code !== 0)
+        throw new EnvelopeError(response.message || "登录失败", response.code);
+      const data = response.data;
+      if (data.totpRequired) {
+        if (!/^[a-f0-9]{32}$/.test(data.challengeId || ""))
+          throw new Error("验证挑战无效，请重新登录");
+        return response;
+      }
+      const { accessToken, refreshToken } = data;
+      if (!accessToken?.trim() || !refreshToken?.trim())
+        throw new Error("登录令牌缺失，请重新登录");
+      const required = data.passwordChangeRequired === true;
+      setToken({
+        ...data,
+        accessToken,
+        refreshToken,
+        expires: data.expires || "",
+        roles: required ? [] : data.roles || [],
+        permissions: required ? [] : data.permissions || []
+      });
+      this.passwordChangeRequired = required;
+      this.accountStateLoaded = true;
+      return response;
+    },
+    async verifyTotpChallenge(data: TotpLoginRequest) {
+      return this.acceptLogin(await verifyTotpLogin(data));
+    },
+    async loadAccountState() {
+      if (this.accountStateLoaded) return;
+      const response = await getMyProfile();
+      if (
+        response.code !== 0 ||
+        typeof response.data.passwordChangeRequired !== "boolean"
+      ) {
+        throw new Error(response.message || "账号状态加载失败");
+      }
+      updatePasswordChangeRequired(response.data.passwordChangeRequired);
+      this.passwordChangeRequired = response.data.passwordChangeRequired;
+      this.accountStateLoaded = true;
+    },
     /** 存储头像 */
     SET_AVATAR(avatar: string) {
       this.avatar = avatar;
@@ -69,21 +121,8 @@ export const useUserStore = defineStore("pure-user", {
       this.loginDay = Number(value);
     },
     /** 登入 */
-    async loginByUsername(data) {
-      return new Promise<UserResult>((resolve, reject) => {
-        getLogin(data)
-          .then(data => {
-            if (data.code === 0) {
-              setToken(data.data);
-              resolve(data);
-            } else {
-              reject(data.message);
-            }
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
+    async loginByUsername(data: object) {
+      return this.acceptLogin(await getLogin(data));
     },
     /** 登出：默认通知后端销毁当前会话与 refreshToken，无论接口成功与否都清理本地状态 */
     async logOut(options?: { remote?: boolean }) {
@@ -98,6 +137,8 @@ export const useUserStore = defineStore("pure-user", {
           // 服务端会话可能已过期或网络不可达，仍然继续清理本地状态
         }
       }
+      this.passwordChangeRequired = false;
+      this.accountStateLoaded = false;
       this.avatar = "";
       this.username = "";
       this.nickname = "";

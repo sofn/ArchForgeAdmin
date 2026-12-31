@@ -92,6 +92,9 @@ onMounted(() => {
             <el-dropdown-item @click="$router.push('/account/password')">
               修改密码
             </el-dropdown-item>
+            <el-dropdown-item @click="$router.push('/account/security')">
+              账号安全
+            </el-dropdown-item>
             <el-dropdown-item @click="logout">
               <IconifyIconOffline
                 :icon="LogoutCircleRLine"

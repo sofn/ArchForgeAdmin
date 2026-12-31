@@ -8,5 +8,6 @@ const TOKEN_FREE_URLS = [
 ];
 
 export function isTokenFree(url?: string): boolean {
+  if (url === "/admin/auth/totp/verify") return true;
   return !!url && TOKEN_FREE_URLS.some(free => url.endsWith(free));
 }

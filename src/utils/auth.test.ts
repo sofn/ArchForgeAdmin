@@ -33,6 +33,7 @@ vi.mock("@/store/modules/user", () => ({
       return user.isRemembered;
     },
     loginDay: 7,
+    SET_PASSWORD_CHANGE_REQUIRED: vi.fn(),
     SET_AVATAR: vi.fn(),
     SET_USERNAME: vi.fn(),
     SET_NICKNAME: vi.fn(),
@@ -192,3 +193,27 @@ function withUrl(url: string, run: () => void) {
     ).happyDOM.setURL(previous);
   }
 }
+
+describe("password lifecycle metadata", () => {
+  it("persists the required flag and refuses missing credentials before writing cookies", () => {
+    sessionSet.mockClear();
+    user.isRemembered = false;
+    setToken({
+      accessToken: "at",
+      refreshToken: "rt",
+      expires: "",
+      username: "admin",
+      roles: [],
+      passwordChangeRequired: true
+    });
+    expect(sessionSet).toHaveBeenCalledWith(
+      "user-info",
+      expect.objectContaining({ passwordChangeRequired: true })
+    );
+    cookieSet.mockClear();
+    expect(() =>
+      setToken({ accessToken: "", refreshToken: "rt", expires: "" })
+    ).toThrow("登录令牌缺失");
+    expect(cookieSet).not.toHaveBeenCalled();
+  });
+});

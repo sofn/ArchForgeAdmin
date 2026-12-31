@@ -94,62 +94,144 @@ const ruleForm = reactive({
   verifyCode: ""
 });
 
+/** 登录 TOTP 挑战只保存在当前页面内存中，绝不写入 cookie 或 storage。 */
+const totpChallengeId = ref<string | null>(null);
+const totpMode = ref<"code" | "recoveryCode">("code");
+const totpCode = ref("");
+const totpRecoveryCode = ref("");
+const challengeError = ref("");
+
+async function enterAfterLogin(passwordChangeRequired: boolean) {
+  if (passwordChangeRequired) {
+    totpChallengeId.value = null;
+    disabled.value = true;
+    await router.push("/account/password");
+    return;
+  }
+  // 获取后端路由（仅在非受限的最终登录后初始化）
+  await initRouter();
+  disabled.value = true;
+  void router.push(getTopMenu(true).path).then(() => {
+    message(t("login.pureLoginSuccess"), { type: "success" });
+  });
+}
+
 const onLogin = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return;
+  if (!formEl || totpChallengeId.value) return;
   await formEl.validate(async valid => {
     if (valid) {
       loading.value = true;
-      // prod rejects a password it cannot decrypt; non-prod servers offer no key and accept it as typed
-      if (!rsaPublicKey.value) {
-        await loadLoginConfig().catch(() => undefined);
-      }
-      const password = await encryptPassword(
-        ruleForm.password,
-        rsaPublicKey.value
-      );
-      useUserStoreHook()
-        .loginByUsername({
+      try {
+        // prod rejects a password it cannot decrypt; non-prod servers offer no key and accept it as typed
+        if (!rsaPublicKey.value) {
+          await loadLoginConfig().catch(() => undefined);
+        }
+        const password = await encryptPassword(
+          ruleForm.password,
+          rsaPublicKey.value
+        );
+        const response = await useUserStoreHook().loginByUsername({
           username: ruleForm.username,
           password,
           captchaCode: ruleForm.verifyCode,
           captchaCodeKey: captchaCodeKey.value
-        })
-        .then(async () => {
-          // 获取后端路由
-          await initRouter();
-          disabled.value = true;
-          void router.push(getTopMenu(true).path).then(() => {
-            message(t("login.pureLoginSuccess"), { type: "success" });
-          });
-        })
-        .catch(async _err => {
-          message(t("login.pureLoginFail"), { type: "error" });
-          if (isCaptchaOn.value) {
-            ruleForm.verifyCode = "";
-            await loadCaptcha();
-          }
-        })
-        .finally(() => {
-          disabled.value = false;
-          loading.value = false;
         });
+        if (response.data.totpRequired) {
+          totpChallengeId.value = response.data.challengeId;
+          totpMode.value = "code";
+          totpCode.value = "";
+          totpRecoveryCode.value = "";
+          challengeError.value = "";
+          return;
+        }
+        await enterAfterLogin(response.data.passwordChangeRequired === true);
+      } catch (cause) {
+        message(
+          cause instanceof Error && cause.message
+            ? cause.message
+            : t("login.pureLoginFail"),
+          { type: "error" }
+        );
+        if (isCaptchaOn.value) {
+          ruleForm.verifyCode = "";
+          await loadCaptcha().catch(() => undefined);
+        }
+      } finally {
+        disabled.value = false;
+        loading.value = false;
+      }
     }
   });
 };
+
+function resetTotpChallenge() {
+  totpChallengeId.value = null;
+  totpCode.value = "";
+  totpRecoveryCode.value = "";
+  totpMode.value = "code";
+  challengeError.value = "";
+}
+
+async function backToPasswordLogin() {
+  resetTotpChallenge();
+  if (isCaptchaOn.value) {
+    ruleForm.verifyCode = "";
+    await loadCaptcha().catch(() => undefined);
+  }
+}
+
+async function onVerifyTotp() {
+  if (!totpChallengeId.value || loading.value) return;
+  loading.value = true;
+  challengeError.value = "";
+  try {
+    const challengeId = totpChallengeId.value;
+    const request =
+      totpMode.value === "code"
+        ? { challengeId, code: totpCode.value.trim() }
+        : { challengeId, recoveryCode: totpRecoveryCode.value.trim() };
+    const response = await useUserStoreHook().verifyTotpChallenge(request);
+    totpChallengeId.value = null;
+    totpCode.value = "";
+    totpRecoveryCode.value = "";
+    await enterAfterLogin(response.data.passwordChangeRequired === true);
+  } catch (cause) {
+    const code = Number((cause as { code?: unknown } | undefined)?.code);
+    const text =
+      cause instanceof Error && cause.message
+        ? cause.message
+        : "验证失败，请重试";
+    challengeError.value = text;
+    message(text, { type: "error" });
+    // 10138（TOTP_CHALLENGE_INVALID）：挑战过期、已被消费或5次尝试耗尽，需重新登录获取新挑战
+    if (code === 10138 || text.includes("验证挑战无效")) {
+      resetTotpChallenge();
+      if (isCaptchaOn.value) {
+        ruleForm.verifyCode = "";
+        await loadCaptcha().catch(() => undefined);
+      }
+    }
+  } finally {
+    loading.value = false;
+  }
+}
 
 const immediateDebounce: any = debounce(
   formRef => onLogin(formRef),
   1000,
   true
 );
+const immediateTotpDebounce: any = debounce(onVerifyTotp, 1000, true);
 
 useEventListener(document, "keydown", ({ code }) => {
   if (
     ["Enter", "NumpadEnter"].includes(code) &&
     !disabled.value &&
     !loading.value
-  )
-    immediateDebounce(ruleFormRef.value);
+  ) {
+    if (totpChallengeId.value) immediateTotpDebounce();
+    else immediateDebounce(ruleFormRef.value);
+  }
 });
 
 watch(checked, bool => {
@@ -193,6 +275,66 @@ onMounted(() => {
           </Motion>
 
           <el-form
+            v-if="totpChallengeId"
+            label-position="top"
+            size="large"
+            data-test="totp-challenge-form"
+            @submit.prevent="onVerifyTotp"
+          >
+            <h3 class="mb-4 text-center text-base">双重验证</h3>
+            <p class="mb-4 text-sm text-gray-600">
+              请输入验证器6位动态验证码，或切换到24位恢复码完成登录。
+            </p>
+            <div v-if="challengeError" role="alert" class="mb-4 text-red-600">
+              {{ challengeError }}
+            </div>
+            <el-radio-group v-model="totpMode" class="mb-4">
+              <el-radio value="code">动态验证码</el-radio>
+              <el-radio value="recoveryCode">恢复码</el-radio>
+            </el-radio-group>
+            <el-form-item v-if="totpMode === 'code'">
+              <el-input
+                v-model="totpCode"
+                aria-label="动态验证码"
+                placeholder="6位动态验证码"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                :disabled="loading"
+              />
+            </el-form-item>
+            <el-form-item v-else>
+              <el-input
+                v-model="totpRecoveryCode"
+                aria-label="恢复码"
+                placeholder="24位恢复码"
+                autocomplete="off"
+                :disabled="loading"
+              />
+            </el-form-item>
+            <el-button
+              class="w-full mt-4!"
+              type="primary"
+              native-type="submit"
+              :loading="loading"
+              :disabled="loading"
+              data-test="totp-submit"
+            >
+              验证并登录
+            </el-button>
+            <el-button
+              class="w-full ml-0! mt-3"
+              link
+              :disabled="loading"
+              data-test="totp-back"
+              @click="backToPasswordLogin"
+            >
+              返回账号密码登录
+            </el-button>
+          </el-form>
+
+          <el-form
+            v-else
             ref="ruleFormRef"
             :model="ruleForm"
             :rules="loginRules"

@@ -8,6 +8,7 @@ import {
 } from "@pureadmin/utils";
 
 export interface DataInfo<T> {
+  passwordChangeRequired?: boolean;
   /** token */
   accessToken: string;
   /** `accessToken`的过期时间（时间戳） */
@@ -76,9 +77,21 @@ export function getToken(): DataInfo<number> | null {
 export function setToken(data: DataInfo<string>) {
   let expires = 0;
   const { accessToken, refreshToken } = data;
+  if (!accessToken?.trim() || !refreshToken?.trim()) {
+    throw new Error("登录令牌缺失，请重新登录");
+  }
+  const passwordChangeRequired =
+    data.passwordChangeRequired ??
+    getStoredUserInfo()?.passwordChangeRequired ??
+    false;
   const { isRemembered, loginDay } = useUserStoreHook();
   expires = new Date(data.expires).getTime(); // 如果后端直接设置时间戳，将此处代码改为expires = data.expires，然后把上面的DataInfo<Date>改成DataInfo<number>即可
-  const cookieString = JSON.stringify({ accessToken, expires, refreshToken });
+  const cookieString = JSON.stringify({
+    accessToken,
+    expires,
+    refreshToken,
+    passwordChangeRequired
+  });
 
   expires > 0
     ? Cookies.set(TokenKey, cookieString, {
@@ -99,12 +112,14 @@ export function setToken(data: DataInfo<string>) {
   );
 
   function setUserKey({ avatar, username, nickname, roles, permissions }) {
+    useUserStoreHook().SET_PASSWORD_CHANGE_REQUIRED(passwordChangeRequired);
     useUserStoreHook().SET_AVATAR(avatar);
     useUserStoreHook().SET_USERNAME(username);
     useUserStoreHook().SET_NICKNAME(nickname);
     useUserStoreHook().SET_ROLES(roles);
     useUserStoreHook().SET_PERMS(permissions);
     const payload = {
+      passwordChangeRequired,
       refreshToken,
       expires,
       avatar,
@@ -177,3 +192,16 @@ export const hasPerms = (value: string | Array<string>): boolean => {
 /** 持有任一权限即可（不传 = 无要求）。静态路由不经后端菜单过滤，用它守住直接输入 URL 的访问 */
 export const hasAnyPerm = (perms?: Array<string>): boolean =>
   !perms || perms.some(perm => hasPerms(perm));
+
+/** Keep only the current lifecycle flag alongside existing auth metadata. */
+export function updatePasswordChangeRequired(required: boolean) {
+  useUserStoreHook().SET_PASSWORD_CHANGE_REQUIRED(required);
+  for (const storage of [storageSession(), storageLocal()]) {
+    const current = storage.getItem<DataInfo<number>>(userKey);
+    if (current)
+      storage.setItem(userKey, {
+        ...current,
+        passwordChangeRequired: required
+      });
+  }
+}

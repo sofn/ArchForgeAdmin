@@ -3,6 +3,10 @@ import { createPinia, setActivePinia } from "pinia";
 
 const {
   logoutApiMock,
+  loginMock,
+  verifyMock,
+  setTokenMock,
+  profileMock,
   getTokenMock,
   removeTokenMock,
   resetRouterMock,
@@ -11,6 +15,10 @@ const {
   storageRemoveMock
 } = vi.hoisted(() => ({
   logoutApiMock: vi.fn(),
+  loginMock: vi.fn(),
+  verifyMock: vi.fn(),
+  setTokenMock: vi.fn(),
+  profileMock: vi.fn(),
   getTokenMock: vi.fn(),
   removeTokenMock: vi.fn(),
   resetRouterMock: vi.fn(),
@@ -20,7 +28,8 @@ const {
 }));
 
 vi.mock("@/api/user", () => ({
-  getLogin: vi.fn(),
+  getLogin: loginMock,
+  verifyTotpLogin: verifyMock,
   refreshTokenApi: vi.fn(),
   logoutApi: logoutApiMock
 }));
@@ -28,7 +37,8 @@ vi.mock("@/utils/auth", () => ({
   userKey: "user-info",
   getStoredUserInfo: () => null,
   getToken: getTokenMock,
-  setToken: vi.fn(),
+  setToken: setTokenMock,
+  updatePasswordChangeRequired: vi.fn(),
   removeToken: removeTokenMock
 }));
 vi.mock("./multiTags", () => ({
@@ -41,6 +51,8 @@ vi.mock("../utils", () => ({
   routerArrays: [],
   storageLocal: () => ({ getItem: () => null, removeItem: storageRemoveMock })
 }));
+
+vi.mock("@/api/profile", () => ({ getMyProfile: profileMock }));
 
 import { useUserStore } from "./user";
 
@@ -108,5 +120,131 @@ describe("useUserStore.logOut", () => {
     expect(logoutApiMock).not.toHaveBeenCalled();
     expect(removeTokenMock).toHaveBeenCalledTimes(1);
     expect(pushMock).toHaveBeenCalledWith("/login");
+  });
+});
+
+describe("login challenge and restricted session", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    vi.clearAllMocks();
+  });
+
+  it("keeps a TOTP challenge out of token storage", async () => {
+    loginMock.mockResolvedValue({
+      code: 0,
+      data: {
+        totpRequired: true,
+        challengeId: "a".repeat(32),
+        passwordChangeRequired: true
+      }
+    });
+    const user = useUserStore();
+    expect(
+      (await user.loginByUsername({ username: "admin" })).data.challengeId
+    ).toBe("a".repeat(32));
+    expect(setTokenMock).not.toHaveBeenCalled();
+    expect(user.accountStateLoaded).toBe(false);
+  });
+
+  it("stores only completed verification and drops restricted business grants", async () => {
+    verifyMock.mockResolvedValue({
+      code: 0,
+      data: {
+        accessToken: "access",
+        refreshToken: "refresh",
+        passwordChangeRequired: true,
+        roles: ["admin"],
+        permissions: ["*"],
+        expires: ""
+      }
+    });
+    const user = useUserStore();
+    await user.verifyTotpChallenge({
+      challengeId: "a".repeat(32),
+      code: "123456"
+    });
+    expect(setTokenMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        accessToken: "access",
+        roles: [],
+        permissions: [],
+        passwordChangeRequired: true
+      })
+    );
+    expect(user.passwordChangeRequired).toBe(true);
+    expect(user.accountStateLoaded).toBe(true);
+  });
+
+  it("rejects failed verification and an incomplete token pair", async () => {
+    const user = useUserStore();
+    verifyMock.mockResolvedValue({ code: 10137, message: "验证码无效" });
+    await expect(
+      user.verifyTotpChallenge({ challengeId: "a".repeat(32), code: "000000" })
+    ).rejects.toThrow("验证码无效");
+    loginMock.mockResolvedValue({
+      code: 0,
+      data: { accessToken: "access", refreshToken: "" }
+    });
+    await expect(user.loginByUsername({})).rejects.toThrow("登录令牌缺失");
+    expect(setTokenMock).not.toHaveBeenCalled();
+  });
+
+  it("reloads current server lifecycle state once before business routing", async () => {
+    profileMock.mockResolvedValue({
+      code: 0,
+      data: { passwordChangeRequired: true }
+    });
+    const user = useUserStore();
+    await user.loadAccountState();
+    await user.loadAccountState();
+    expect(profileMock).toHaveBeenCalledTimes(1);
+    expect(user.passwordChangeRequired).toBe(true);
+  });
+
+  it("rejects malformed challenge ids without writing tokens", async () => {
+    loginMock.mockResolvedValue({
+      code: 0,
+      data: { totpRequired: true, challengeId: "not-a-valid-challenge" }
+    });
+    const user = useUserStore();
+    await expect(user.loginByUsername({})).rejects.toThrow("验证挑战无效");
+    expect(setTokenMock).not.toHaveBeenCalled();
+    expect(user.accountStateLoaded).toBe(false);
+  });
+
+  it("preserves the backend business error code on failed TOTP verification", async () => {
+    verifyMock.mockResolvedValue({
+      code: 10138,
+      message: "验证挑战无效或已过期"
+    });
+    const user = useUserStore();
+    await expect(
+      user.verifyTotpChallenge({ challengeId: "b".repeat(32), code: "123456" })
+    ).rejects.toMatchObject({
+      name: "EnvelopeError",
+      code: 10138,
+      message: "验证挑战无效或已过期"
+    });
+    expect(setTokenMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when server lifecycle state cannot be loaded and resets on logout", async () => {
+    profileMock.mockResolvedValueOnce({
+      code: 500,
+      message: "服务不可用"
+    });
+    const user = useUserStore();
+    await expect(user.loadAccountState()).rejects.toThrow("服务不可用");
+    expect(user.accountStateLoaded).toBe(false);
+
+    profileMock.mockResolvedValueOnce({
+      code: 0,
+      data: { passwordChangeRequired: true }
+    });
+    await user.loadAccountState();
+    expect(user.passwordChangeRequired).toBe(true);
+    await user.logOut({ remote: false });
+    expect(user.passwordChangeRequired).toBe(false);
+    expect(user.accountStateLoaded).toBe(false);
   });
 });
