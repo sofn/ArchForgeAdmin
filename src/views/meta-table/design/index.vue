@@ -8,7 +8,7 @@ import {
   createMetaTable,
   updateMetaTable,
   previewMetaTableSchema,
-  getMetaTableDetail
+  getMetaTableDefinition
 } from "@/api/metaTable";
 import type { SchemaPreview } from "@/api/metaTable";
 import { message } from "@/utils/message";
@@ -40,7 +40,7 @@ onMounted(async () => {
   if (typeof queryCode === "string" && queryCode) {
     isEdit.value = true;
     tableCode.value = queryCode;
-    const { code, data } = await getMetaTableDetail(queryCode);
+    const { code, data } = await getMetaTableDefinition(queryCode);
     if (code === 0) {
       formInline.value = {
         ...(data as MetaTable),
@@ -56,8 +56,8 @@ onMounted(async () => {
   }
 });
 
-async function submitUpdate(curData: MetaTable) {
-  await assertOk(updateMetaTable(tableCode.value!, curData));
+async function submitUpdate(curData: MetaTable, force = false) {
+  await assertOk(updateMetaTable(tableCode.value!, { ...curData, force }));
   message(`已修改元表格"${curData.tableName}"`, { type: "success" });
   closeTabAndBack();
 }
@@ -75,7 +75,7 @@ function openPreviewDialog(curData: MetaTable, preview: SchemaPreview) {
     contentRenderer: () => h(SchemaPreviewContent, { preview }),
     beforeSure: async done => {
       try {
-        await submitUpdate(curData);
+        await submitUpdate(curData, true);
         done();
       } catch (e) {
         if (e instanceof EnvelopeError) {

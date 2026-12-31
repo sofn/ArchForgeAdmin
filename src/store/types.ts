@@ -38,6 +38,8 @@ export type setType = {
 };
 
 export type userType = {
+  passwordChangeRequired: boolean;
+  accountStateLoaded: boolean;
   avatar?: string;
   username?: string;
   nickname?: string;

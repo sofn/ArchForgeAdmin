@@ -16,6 +16,7 @@ import { deviceDetection } from "@pureadmin/utils";
 import type { MetaColumn } from "../../utils/types";
 import { useDict } from "@/utils/dict";
 import { latestRequest } from "@/utils/latestRequest";
+import { hasMetaPermission } from "../../permissions";
 
 function defaultSearchType(column: MetaColumn): string {
   if (column.searchType) {
@@ -128,6 +129,11 @@ export function useMetaData(
   }
 
   async function onSearch() {
+    if (!hasMetaPermission(tableCode, "list")) {
+      dataList.value = [];
+      loading.value = false;
+      return;
+    }
     const isLatest = searchTicket();
     loading.value = true;
     try {
@@ -149,6 +155,8 @@ export function useMetaData(
   }
 
   function openDataForm(title = "新增", row?: any) {
+    if (!hasMetaPermission(tableCode, title === "新增" ? "add" : "edit"))
+      return;
     addDialog({
       title: `${title}数据`,
       props: {
@@ -168,6 +176,10 @@ export function useMetaData(
         FormRef.validate(async valid => {
           if (!valid) return;
           try {
+            if (
+              !hasMetaPermission(tableCode, title === "新增" ? "add" : "edit")
+            )
+              return;
             if (title === "新增") {
               await assertOk(createMetaData(tableCode, curData));
               message("数据新增成功", { type: "success" });
@@ -188,6 +200,7 @@ export function useMetaData(
   }
 
   async function handleDeleteData(row: any) {
+    if (!hasMetaPermission(tableCode, "remove")) return;
     try {
       const { data } = await assertOk(deleteMetaData(tableCode, row.id));
       if (data !== true) {
@@ -208,6 +221,7 @@ export function useMetaData(
   ];
 
   async function handleExport(format = "EXCEL") {
+    if (!hasMetaPermission(tableCode, "export")) return;
     const res = await exportMetaData(tableCode, format);
     const typeMap = {
       EXCEL:
@@ -227,12 +241,14 @@ export function useMetaData(
   }
 
   function handleImport(format = "CSV") {
+    if (!hasMetaPermission(tableCode, "import")) return;
     const input = document.createElement("input");
     input.type = "file";
     input.accept = format === "CSV" ? ".csv" : ".json";
     input.onchange = async (event: any) => {
       const file = event.target.files?.[0];
       if (!file) return;
+      if (!hasMetaPermission(tableCode, "import")) return;
       const res = await importMetaData(tableCode, file, format);
       if (res.code === 0) {
         const data = res.data as {

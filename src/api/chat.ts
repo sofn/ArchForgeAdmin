@@ -26,12 +26,15 @@ export const listChatSessions = () =>
 export async function streamChatMessage(
   sessionId: string,
   content: string,
-  onDelta: (text: string) => void
+  onDelta: (text: string) => void,
+  signal?: AbortSignal
 ) {
+  signal?.throwIfAborted();
   const url = `/api/admin/chat/sessions/${encodeURIComponent(sessionId)}/messages`;
   const send = (accessToken: string | undefined) =>
     fetch(url, {
       method: "POST",
+      signal,
       headers: {
         "Content-Type": "application/json",
         Accept: "text/event-stream",
@@ -53,36 +56,74 @@ export async function streamChatMessage(
   if (!response.ok || !response.body) {
     throw new Error(`chat failed: ${response.status}`);
   }
+  if (
+    !response.headers
+      .get("Content-Type")
+      ?.toLowerCase()
+      .startsWith("text/event-stream")
+  ) {
+    await response.body.cancel();
+    throw new Error("聊天服务未返回事件流");
+  }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let completed = false;
+  const abort = () => {
+    void reader.cancel(signal?.reason).catch(() => undefined);
+  };
+  signal?.addEventListener("abort", abort, { once: true });
 
   const emitEvent = (eventBlock: string) => {
+    if (completed) return;
     const dataLines: string[] = [];
-    for (const line of eventBlock.split("\n")) {
-      if (!line.startsWith("data:")) continue;
-      // Spring SseEmitter writes `data:<payload>` with no separator space, so preserve leading spaces verbatim.
-      dataLines.push(line.slice(5));
+    let event = "";
+    for (const line of eventBlock.split(/\r\n|\r|\n/)) {
+      if (line.startsWith("event:")) event = line.slice(6).trim();
+      // Spring sends data:<payload> with no separator space; preserve code indentation.
+      if (line.startsWith("data:")) dataLines.push(line.slice(5));
     }
-    if (dataLines.length === 0) return;
     const payload = dataLines.join("\n");
-    if (payload.length > 0 && payload !== "[DONE]") {
+    if (event === "error") throw new Error(payload || "聊天生成失败");
+    if (event === "done" && payload === "[DONE]") {
+      completed = true;
+    } else if (event === "done") {
+      throw new Error("聊天服务返回了无效的完成事件");
+    } else if (
+      payload &&
+      (!event || event === "delta" || event === "message")
+    ) {
       onDelta(payload);
     }
   };
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
-    const chunks = buffer.split("\n\n");
-    buffer = chunks.pop() ?? "";
-    for (const chunk of chunks) {
-      emitEvent(chunk);
+  const consume = () => {
+    let separator: RegExpExecArray | null;
+    while ((separator = /\r?\n\r?\n|\r\r/.exec(buffer)) !== null) {
+      const block = buffer.slice(0, separator.index);
+      buffer = buffer.slice(separator.index + separator[0].length);
+      emitEvent(block);
+      if (completed) break;
     }
-  }
-  buffer += decoder.decode().replace(/\r\n/g, "\n");
-  if (buffer.length > 0) {
-    emitEvent(buffer);
+  };
+
+  try {
+    while (!completed) {
+      signal?.throwIfAborted();
+      const { done, value } = await reader.read();
+      signal?.throwIfAborted();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      consume();
+    }
+    buffer += decoder.decode();
+    consume();
+    if (!completed && buffer) emitEvent(buffer);
+    signal?.throwIfAborted();
+    if (!completed) throw new Error("聊天连接在生成完成前中断");
+  } finally {
+    signal?.removeEventListener("abort", abort);
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
   }
 }

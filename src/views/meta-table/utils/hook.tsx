@@ -4,8 +4,12 @@ import ImportTable from "../import/ImportTable.vue";
 import { message } from "@/utils/message";
 import { assertOk, EnvelopeError } from "@/utils/http/envelope";
 import { hasPerms } from "@/utils/auth";
+import { getLoginConfig } from "@/api/user";
+import { hasMetaPermission } from "../permissions";
+import { latestRequest } from "@/utils/latestRequest";
 import {
   getMetaTableList,
+  getMetaTableDesignerList,
   copyMetaTable,
   deleteMetaTable,
   checkDeleteMetaTable,
@@ -19,12 +23,15 @@ import { useMultiTagsStoreHook } from "@/store/modules/multiTags";
 import type { MetaTable } from "./types";
 
 export function useMetaTable() {
+  const designerAvailable = ref(false);
+  const mode = ref<"runtime" | "designer">("runtime");
   const form = reactive({
     keyword: ""
   });
 
   const dataList = ref([]);
   const loading = ref(true);
+  const searchTicket = latestRequest();
   const pagination = reactive<PaginationProps>({
     total: 0,
     pageSize: 10,
@@ -33,11 +40,6 @@ export function useMetaTable() {
   });
 
   const columns: TableColumnList = [
-    {
-      label: "ID",
-      prop: "id",
-      width: 80
-    },
     {
       label: "表格编码",
       prop: "tableCode",
@@ -113,22 +115,41 @@ export function useMetaTable() {
   }
 
   async function onSearch() {
+    const isLatest = searchTicket();
     loading.value = true;
     try {
-      const { code, data } = await getMetaTableList({
+      const list =
+        mode.value === "designer" &&
+        designerAvailable.value &&
+        hasPerms("meta-table:list")
+          ? getMetaTableDesignerList
+          : getMetaTableList;
+      const { code, data } = await list({
         ...toRaw(form),
         currentPage: pagination.currentPage,
         pageSize: pagination.pageSize
       });
+      if (!isLatest()) return;
       if (code === 0) {
         dataList.value = data.list;
         pagination.total = data.total;
         pagination.pageSize = data.pageSize;
         pagination.currentPage = data.currentPage;
       }
+    } catch (error) {
+      if (!isLatest()) return;
+      dataList.value = [];
+      pagination.total = 0;
+      if (error instanceof EnvelopeError)
+        message(error.message, { type: "error" });
     } finally {
-      loading.value = false;
+      if (isLatest()) loading.value = false;
     }
+  }
+
+  async function onModeChange() {
+    pagination.currentPage = 1;
+    await onSearch();
   }
 
   const router = useRouter();
@@ -187,6 +208,7 @@ export function useMetaTable() {
   }
 
   async function openDataDialog(row: MetaTable) {
+    if (!hasMetaPermission(row.tableCode, "list")) return;
     const detail = await getMetaTableDetail(row.tableCode);
     if (detail.code !== 0) return;
     const table = detail.data as MetaTable;
@@ -229,8 +251,18 @@ export function useMetaTable() {
     });
   }
 
-  onMounted(() => {
-    void onSearch();
+  onMounted(async () => {
+    await onSearch();
+    if (!hasPerms("meta-table:list")) return;
+    try {
+      const { data } = await assertOk(getLoginConfig());
+      designerAvailable.value =
+        "designerEnabled" in data && data.designerEnabled === true;
+    } catch (error) {
+      designerAvailable.value = false;
+      if (error instanceof EnvelopeError)
+        message(error.message, { type: "error" });
+    }
   });
 
   return {
@@ -240,7 +272,11 @@ export function useMetaTable() {
     dataList,
     pagination,
     hasPerms,
+    hasMetaPermission,
+    designerAvailable,
+    mode,
     onSearch,
+    onModeChange,
     resetForm,
     openTableTab,
     handleCopy,

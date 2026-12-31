@@ -116,6 +116,14 @@ onBeforeUnmount(clearPasswords);
   <el-card v-loading="loadingConfig" shadow="never">
     <template #header>修改密码</template>
     <p class="mb-4">修改成功后，所有已登录会话将失效，请重新登录。</p>
+    <el-alert
+      v-if="userStore.passwordChangeRequired"
+      type="warning"
+      :closable="false"
+      title="当前账号须先修改密码才能访问其他功能，修改成功后请使用新密码重新登录。"
+      class="mb-4"
+      data-test="password-change-required-hint"
+    />
     <div v-if="error" role="alert" class="mb-4">
       <p>{{ error }}</p>
       <el-button v-if="!configReady" @click="loadConfig">重试</el-button>

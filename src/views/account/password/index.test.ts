@@ -7,19 +7,31 @@ import type { Plugin } from "vue";
 const ElementPlus = createRequire(import.meta.url)("element-plus")
   .default as Plugin;
 
-const { changeMyPassword, getLoginConfig, encryptPassword, logOut, message } =
-  vi.hoisted(() => ({
-    changeMyPassword: vi.fn(),
-    getLoginConfig: vi.fn(),
-    encryptPassword: vi.fn(),
-    logOut: vi.fn(),
-    message: vi.fn()
-  }));
+const {
+  changeMyPassword,
+  getLoginConfig,
+  encryptPassword,
+  logOut,
+  message,
+  userState
+} = vi.hoisted(() => ({
+  changeMyPassword: vi.fn(),
+  getLoginConfig: vi.fn(),
+  encryptPassword: vi.fn(),
+  logOut: vi.fn(),
+  message: vi.fn(),
+  userState: { passwordChangeRequired: false }
+}));
 vi.mock("@/api/profile", () => ({ changeMyPassword }));
 vi.mock("@/api/user", () => ({ getLoginConfig }));
 vi.mock("@/utils/passwordCipher", () => ({ encryptPassword }));
 vi.mock("@/store/modules/user", () => ({
-  useUserStoreHook: () => ({ logOut })
+  useUserStoreHook: () => ({
+    logOut,
+    get passwordChangeRequired() {
+      return userState.passwordChangeRequired;
+    }
+  })
 }));
 vi.mock("@/utils/message", () => ({ message }));
 
@@ -44,6 +56,20 @@ describe("change my password", () => {
     changeMyPassword.mockResolvedValue({ code: 0, data: true });
     encryptPassword.mockImplementation(async value => `encrypted:${value}`);
     logOut.mockResolvedValue(undefined);
+    userState.passwordChangeRequired = false;
+  });
+
+  it("shows a forced-change hint in restricted sessions and clears the session on success", async () => {
+    userState.passwordChangeRequired = true;
+    const wrapper = await setup();
+    expect(
+      wrapper.get('[data-test="password-change-required-hint"]').text()
+    ).toContain("须先修改密码");
+
+    await wrapper.get("form").trigger("submit");
+    await flushPromises();
+    expect(changeMyPassword).toHaveBeenCalledTimes(1);
+    expect(logOut).toHaveBeenCalledExactlyOnceWith({ remote: false });
   });
 
   it("encrypts all three fields and clears the local session after success", async () => {
