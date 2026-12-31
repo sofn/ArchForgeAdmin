@@ -23,7 +23,9 @@ if (!repository || !/^[\w.-]+\/[\w.-]+$/.test(repository)) {
 }
 
 const endpoint = `repos/${repository}/branches/main/protection`;
-const current = spawnSync("gh", ["api", endpoint], { encoding: "utf8" });
+const current = spawnSync("/usr/bin/gh", ["api", endpoint], {
+  encoding: "utf8"
+});
 if (current.error) throw current.error;
 if (current.status !== 0 && !current.stderr.includes("HTTP 404")) {
   throw new Error(`Cannot read existing protection: ${current.stderr.trim()}`);
@@ -103,7 +105,7 @@ if (!apply) {
   );
 } else {
   const result = spawnSync(
-    "gh",
+    "/usr/bin/gh",
     ["api", "--method", "PUT", endpoint, "--input", "-"],
     {
       encoding: "utf8",

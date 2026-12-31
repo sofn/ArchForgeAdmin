@@ -31,10 +31,24 @@ jobs:
 
       # gen:api resolves ../ArchForge/spec/openapi.yaml from the repo root —
       # keep the two repos side by side.
+      - name: Select the reviewed backend contract
+        id: contract
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          ref=main
+          if [ "$EVENT_NAME" = pull_request ]; then
+            ref=$(cat ArchForgeAdmin/.github/backend-contract-ref)
+            [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
       - name: Checkout ArchForge (contract source)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/ArchForge
+          ref: ${{ steps.contract.outputs.ref }}
           path: ArchForge
 
       - name: Setup pnpm
@@ -84,6 +98,7 @@ jobs:
           trap 'docker logs admin-smoke || true; docker rm -f admin-smoke || true' EXIT
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:18080/ >/dev/null 2>&1; then break; fi
+            if [ $((i % 10)) -eq 0 ]; then echo "Waiting for admin image ($i/30 probes)"; fi
             sleep 1
           done
           headers=$(curl -sSI -H "Accept-Encoding: gzip" http://127.0.0.1:18080/)
