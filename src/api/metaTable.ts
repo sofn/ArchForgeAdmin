@@ -15,6 +15,22 @@ export const getMetaTableList = (data?: object) => {
   );
 };
 
+/** 设计管理读取包含禁用定义，运行期列表仍仅返回可读的启用表。 */
+export const getMetaTableDesignerList = (data?: object) => {
+  return http.request<OpResult<"/admin/meta-table/designer/list", "post">>(
+    "post",
+    "/admin/meta-table/designer/list",
+    { data }
+  );
+};
+
+export const getMetaTableDefinition = (tableCode: string) => {
+  return http.request<Result>(
+    "get",
+    `/admin/meta-table/${encodeURIComponent(tableCode)}/definition`
+  );
+};
+
 /** 获取元表格详情（按 tableCode 寻址）—— detail.data 含 options.value:Object 的透传字段，契约类型比视图类型弱，保持宽松 */
 export const getMetaTableDetail = (tableCode: string) => {
   return http.request<Result>(

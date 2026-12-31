@@ -1,10 +1,11 @@
 import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
+import vueJsx from "@vitejs/plugin-vue-jsx";
 import path from "node:path";
 
 export default defineConfig({
   // compiles .vue single-file components so component tests can mount them
-  plugins: [vue()],
+  plugins: [vue(), vueJsx()],
   test: {
     environment: "happy-dom",
     include: ["src/**/*.test.{ts,tsx}"],

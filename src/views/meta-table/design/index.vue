@@ -8,7 +8,7 @@ import {
   createMetaTable,
   updateMetaTable,
   previewMetaTableSchema,
-  getMetaTableDetail
+  getMetaTableDefinition
 } from "@/api/metaTable";
 import type { SchemaPreview } from "@/api/metaTable";
 import { message } from "@/utils/message";
@@ -40,7 +40,7 @@ onMounted(async () => {
   if (typeof queryCode === "string" && queryCode) {
     isEdit.value = true;
     tableCode.value = queryCode;
-    const { code, data } = await getMetaTableDetail(queryCode);
+    const { code, data } = await getMetaTableDefinition(queryCode);
     if (code === 0) {
       formInline.value = {
         ...(data as MetaTable),

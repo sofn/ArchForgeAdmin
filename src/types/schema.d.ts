@@ -896,6 +896,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/meta-table/designer/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 获取设计期元表格列表（含已停用定义） */
+        post: operations["listDefinitions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/meta-table/import": {
         parameters: {
             query?: never;
@@ -1046,6 +1063,23 @@ export interface paths {
         put?: never;
         /** 删除元表格数据 */
         post: operations["deleteData"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/meta-table/{tableCode}/definition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 获取设计期元表格定义（含已停用定义） */
+        get: operations["definition"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3433,6 +3467,15 @@ export interface components {
             label: string;
             value: Record<string, never>;
         };
+        PageResponseTaskResponse: {
+            /** Format: int32 */
+            currentPage: number;
+            list: components["schemas"]["TaskResponse"][];
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int64 */
+            total: number;
+        };
         PermissionMenuNode: {
             button: boolean;
             children: components["schemas"]["PermissionMenuNode"][];
@@ -3655,15 +3698,6 @@ export interface components {
             title: string;
             /** Format: int64 */
             uid: number;
-        };
-        TaskPageResponseTaskResponse: {
-            /** Format: int32 */
-            currentPage: number;
-            list: components["schemas"]["TaskResponse"][];
-            /** Format: int32 */
-            pageSize: number;
-            /** Format: int64 */
-            total: number;
         };
         TaskResponse: {
             /** Format: int64 */
@@ -5281,6 +5315,31 @@ export interface operations {
             "4XX": components["responses"]["Error"];
         };
     };
+    listDefinitions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaTableListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPageResponseMetaTableResponse"];
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
     importTable: {
         parameters: {
             query?: never;
@@ -5580,6 +5639,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": boolean;
+                };
+            };
+            "4XX": components["responses"]["Error"];
+        };
+    };
+    definition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tableCode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetaTableResponse"];
                 };
             };
             "4XX": components["responses"]["Error"];
@@ -6736,7 +6818,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TaskPageResponseTaskResponse"];
+                    "application/json": components["schemas"]["PageResponseTaskResponse"];
                 };
             };
             "4XX": components["responses"]["Error"];

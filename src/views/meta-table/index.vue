@@ -28,7 +28,11 @@ const {
   dataList,
   pagination,
   hasPerms,
+  hasMetaPermission,
+  designerAvailable,
+  mode,
   onSearch,
+  onModeChange,
   resetForm,
   openTableTab,
   handleCopy,
@@ -75,6 +79,15 @@ const handleGenerate = async (row: any) => {
 
 <template>
   <div class="main">
+    <el-radio-group
+      v-if="designerAvailable"
+      v-model="mode"
+      class="mb-4"
+      @change="onModeChange"
+    >
+      <el-radio-button value="runtime">表格数据</el-radio-button>
+      <el-radio-button value="designer">设计管理</el-radio-button>
+    </el-radio-group>
     <el-form
       ref="formRef"
       :inline="true"
@@ -107,6 +120,7 @@ const handleGenerate = async (row: any) => {
     <PureTableBar title="元表格" :columns="columns" @refresh="onSearch">
       <template #buttons>
         <el-button
+          v-if="mode === 'designer' && designerAvailable"
           v-perms="['meta-table:add']"
           type="primary"
           :icon="useRenderIcon(AddFill)"
@@ -115,6 +129,7 @@ const handleGenerate = async (row: any) => {
           新增表格
         </el-button>
         <el-button
+          v-if="mode === 'designer' && designerAvailable"
           v-perms="['meta-table:add']"
           :icon="useRenderIcon('ri/database-2-line')"
           @click="openImportDialog"
@@ -143,7 +158,11 @@ const handleGenerate = async (row: any) => {
         >
           <template #operation="{ row }">
             <el-button
-              v-if="hasPerms(['meta-table:edit'])"
+              v-if="
+                mode === 'designer' &&
+                designerAvailable &&
+                hasPerms(['meta-table:edit'])
+              "
               class="reset-margin"
               link
               type="primary"
@@ -154,7 +173,11 @@ const handleGenerate = async (row: any) => {
               修改
             </el-button>
             <el-button
-              v-if="hasPerms(['meta-table:add'])"
+              v-if="
+                mode === 'designer' &&
+                designerAvailable &&
+                hasPerms(['meta-table:add'])
+              "
               class="reset-margin"
               link
               type="primary"
@@ -165,7 +188,9 @@ const handleGenerate = async (row: any) => {
               复制
             </el-button>
             <el-button
-              v-if="hasPerms(['meta-table:data'])"
+              v-if="
+                hasMetaPermission(row.tableCode, 'list') && row.status === 1
+              "
               class="reset-margin"
               link
               type="primary"
@@ -176,7 +201,11 @@ const handleGenerate = async (row: any) => {
               数据
             </el-button>
             <el-button
-              v-if="hasPerms(['meta-table:generate'])"
+              v-if="
+                mode === 'designer' &&
+                designerAvailable &&
+                hasPerms(['meta-table:generate'])
+              "
               class="reset-margin"
               link
               type="primary"
@@ -187,7 +216,11 @@ const handleGenerate = async (row: any) => {
               生成代码
             </el-button>
             <el-popconfirm
-              v-if="hasPerms(['meta-table:remove'])"
+              v-if="
+                mode === 'designer' &&
+                designerAvailable &&
+                hasPerms(['meta-table:remove'])
+              "
               :title="`是否确认删除表格 ${row.tableName}`"
               @confirm="handleDelete(row)"
             >

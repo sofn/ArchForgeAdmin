@@ -3,7 +3,7 @@ import { ref } from "vue";
 import { useMetaData } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
-import { hasPerms } from "@/utils/auth";
+import { hasMetaPermission } from "../permissions";
 import AddFill from "~icons/ri/add-circle-line";
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -203,14 +203,17 @@ const {
     >
       <template #buttons>
         <el-button
-          v-if="hasPerms(['meta-table:add'])"
+          v-if="hasMetaPermission(props.tableCode, 'add')"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDataForm()"
         >
           新增数据
         </el-button>
-        <el-button-group v-if="hasPerms(['meta-table:export'])" class="mr-2">
+        <el-button-group
+          v-if="hasMetaPermission(props.tableCode, 'export')"
+          class="mr-2"
+        >
           <el-select
             v-model="exportFormat"
             class="w-30!"
@@ -230,7 +233,7 @@ const {
             导出
           </el-button>
         </el-button-group>
-        <el-button-group v-if="hasPerms(['meta-table:add'])">
+        <el-button-group v-if="hasMetaPermission(props.tableCode, 'import')">
           <el-select
             v-model="importFormat"
             class="w-30!"
@@ -268,7 +271,7 @@ const {
         >
           <template #operation="{ row }">
             <el-button
-              v-if="hasPerms(['meta-table:edit'])"
+              v-if="hasMetaPermission(props.tableCode, 'edit')"
               class="reset-margin"
               link
               type="primary"
@@ -279,7 +282,7 @@ const {
               修改
             </el-button>
             <el-popconfirm
-              v-if="hasPerms(['meta-table:remove'])"
+              v-if="hasMetaPermission(props.tableCode, 'remove')"
               title="是否确认删除该数据"
               @confirm="handleDeleteData(row)"
             >
