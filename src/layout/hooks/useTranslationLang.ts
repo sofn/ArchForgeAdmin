@@ -8,18 +8,6 @@ export function useTranslationLang(ref?: Ref) {
   const { locale, t } = useI18n();
   const route = useRoute();
 
-  function translationCh() {
-    $storage.locale = { locale: "zh" };
-    locale.value = "zh";
-    ref && handleResize(ref.value);
-  }
-
-  function translationEn() {
-    $storage.locale = { locale: "en" };
-    locale.value = "en";
-    ref && handleResize(ref.value);
-  }
-
   watch(
     () => locale.value,
     () => {
@@ -28,14 +16,14 @@ export function useTranslationLang(ref?: Ref) {
   );
 
   onBeforeMount(() => {
-    locale.value = $storage.locale?.locale ?? "zh";
+    $storage.locale = { locale: "zh" };
+    locale.value = "zh";
+    ref && handleResize(ref.value);
   });
 
   return {
     t,
     route,
-    locale,
-    translationCh,
-    translationEn
+    locale
   };
 }

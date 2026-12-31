@@ -3,6 +3,25 @@ const Layout = () => import("@/layout/index.vue");
 
 export default [
   {
+    path: "/account",
+    component: Layout,
+    meta: { title: "我的账号", showLink: false },
+    children: [
+      {
+        path: "/account/profile",
+        name: "AccountProfile",
+        component: () => import("@/views/account/profile/index.vue"),
+        meta: { title: "个人资料", showLink: false }
+      },
+      {
+        path: "/account/password",
+        name: "AccountPassword",
+        component: () => import("@/views/account/password/index.vue"),
+        meta: { title: "修改密码", showLink: false }
+      }
+    ]
+  },
+  {
     path: "/login",
     name: "Login",
     component: () => import("@/views/login/index.vue"),

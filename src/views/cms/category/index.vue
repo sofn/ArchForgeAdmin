@@ -2,6 +2,7 @@
 import { useCategory } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 import { ref } from "vue";
 
 import Delete from "~icons/ep/delete";
@@ -64,6 +65,7 @@ const {
     <PureTableBar title="目录管理" :columns="columns" @refresh="onSearch">
       <template #buttons>
         <el-button
+          v-perms="'cms:category:add'"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -91,6 +93,7 @@ const {
         >
           <template #operation="{ row }">
             <el-button
+              v-perms="'cms:category:edit'"
               class="reset-margin"
               link
               type="primary"
@@ -100,6 +103,7 @@ const {
               >修改</el-button
             >
             <el-popconfirm
+              v-if="hasPerms('cms:category:remove')"
               :title="`是否确认删除分类${row.name}`"
               @confirm="handleDelete(row)"
             >

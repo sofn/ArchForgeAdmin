@@ -4,6 +4,7 @@ import tree from "./tree.vue";
 import { useUser } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 
 import Upload from "~icons/ri/upload-line";
 import Role from "~icons/ri/admin-line";
@@ -113,6 +114,7 @@ const {
       <PureTableBar title="用户管理" :columns="columns" @refresh="onSearch">
         <template #buttons>
           <el-button
+            v-perms="'system:user:add'"
             type="primary"
             :icon="useRenderIcon(AddFill)"
             @click="openDialog()"
@@ -137,7 +139,11 @@ const {
                 取消选择
               </el-button>
             </div>
-            <el-popconfirm title="是否确认删除?" @confirm="onbatchDel">
+            <el-popconfirm
+              v-if="hasPerms('system:user:remove')"
+              title="是否确认删除?"
+              @confirm="onbatchDel"
+            >
               <template #reference>
                 <el-button type="danger" text class="mr-1!">
                   批量删除
@@ -167,6 +173,7 @@ const {
           >
             <template #operation="{ row }">
               <el-button
+                v-perms="'system:user:edit'"
                 class="reset-margin"
                 link
                 type="primary"
@@ -177,6 +184,7 @@ const {
                 修改
               </el-button>
               <el-popconfirm
+                v-if="hasPerms('system:user:remove')"
                 :title="`是否确认删除用户编号为${row.id}的这条数据`"
                 @confirm="handleDelete(row)"
               >
@@ -192,7 +200,12 @@ const {
                   </el-button>
                 </template>
               </el-popconfirm>
-              <el-dropdown>
+              <el-dropdown
+                v-if="
+                  hasPerms('system:user:edit') ||
+                  hasPerms('system:user:resetPwd')
+                "
+              >
                 <el-button
                   class="ml-3! mt-0.5!"
                   link
@@ -203,7 +216,7 @@ const {
                 />
                 <template #dropdown>
                   <el-dropdown-menu>
-                    <el-dropdown-item>
+                    <el-dropdown-item v-if="hasPerms('system:user:edit')">
                       <el-button
                         :class="buttonClass"
                         link
@@ -215,7 +228,7 @@ const {
                         上传头像
                       </el-button>
                     </el-dropdown-item>
-                    <el-dropdown-item>
+                    <el-dropdown-item v-if="hasPerms('system:user:resetPwd')">
                       <el-button
                         :class="buttonClass"
                         link
@@ -227,7 +240,7 @@ const {
                         重置密码
                       </el-button>
                     </el-dropdown-item>
-                    <el-dropdown-item>
+                    <el-dropdown-item v-if="hasPerms('system:user:edit')">
                       <el-button
                         :class="buttonClass"
                         link

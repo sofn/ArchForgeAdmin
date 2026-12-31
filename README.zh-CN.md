@@ -9,6 +9,13 @@ ArchForge 的 **管理端 UI**（Vue 3.5 + Vite 8 + Element Plus 2.14 + Pinia 4 
 
 文档：[https://archforge.lesofn.com](https://archforge.lesofn.com)
 
+管理端产品仅支持中文；英文 README 是项目说明，不表示业务页面提供英文版。
+
+在线体验：[管理台](https://admin-demo.lesofn.com)、[C 端](https://demo.lesofn.com)。
+公开账号：`demo`、`demo.lead`、`demo.dev`、`demo.market`；密码：`demo123`。
+共享演示账号不能修改密码或上传文件，数据每日重置。
+问题和建议请提交到 [GitHub Issues](https://github.com/sofn/ArchForgeAdmin/issues)。
+
 ## 三仓地图
 
 ```
@@ -121,3 +128,9 @@ docker run -dp 8848:8080 --name archforge-admin archforge-admin
 ## 许可证
 
 MIT。初始 UI 骨架源自 vue-pure-admin（MIT）。
+
+## main 分支保护
+
+待审阅配置位于 `.github/main-protection.json`，要求 `Lint Code` 与 `Docker Image` 检查通过并由人工批准 PR。
+在已经登录的 GitHub CLI 环境中，`node scripts/protect-main.mjs` 默认读取现有保护并打印合并后的配置，
+保留已有检查、评审要求和访问限制。只有显式 `--apply` 才会修改 GitHub 设置，由 owner 在审阅 PR 后执行。

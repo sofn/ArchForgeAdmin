@@ -4,6 +4,7 @@ import { useMenu } from "./utils/hook";
 import { transformI18n } from "@/plugins/i18n";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -75,6 +76,7 @@ function onFullscreen() {
     >
       <template #buttons>
         <el-button
+          v-perms="'system:menu:add'"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -103,6 +105,7 @@ function onFullscreen() {
         >
           <template #operation="{ row }">
             <el-button
+              v-perms="'system:menu:edit'"
               class="reset-margin"
               link
               type="primary"
@@ -114,6 +117,7 @@ function onFullscreen() {
             </el-button>
             <el-button
               v-show="!row.isButton"
+              v-perms="'system:menu:add'"
               class="reset-margin"
               link
               type="primary"
@@ -124,6 +128,7 @@ function onFullscreen() {
               新增
             </el-button>
             <el-popconfirm
+              v-if="hasPerms('system:menu:remove')"
               :title="`是否确认删除菜单名称为${transformI18n(row.title)}的这条数据${row?.children?.length > 0 ? '。注意下级菜单也会一并删除，请谨慎操作' : ''}`"
               @confirm="handleDelete(row)"
             >

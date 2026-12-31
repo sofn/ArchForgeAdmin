@@ -14,6 +14,7 @@ import {
 import type { DictType, DictItem } from "@/api/dict";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 import AddFill from "~icons/ri/add-circle-line";
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -283,6 +284,7 @@ onMounted(() => {
     <PureTableBar title="字典配置" :columns="columns" @refresh="onSearch">
       <template #buttons>
         <el-button
+          v-perms="'system:dict:add'"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -311,6 +313,7 @@ onMounted(() => {
         >
           <template #operation="{ row }">
             <el-button
+              v-perms="'system:dict:edit'"
               class="reset-margin"
               link
               type="primary"
@@ -321,6 +324,7 @@ onMounted(() => {
               编辑
             </el-button>
             <el-popconfirm
+              v-if="hasPerms('system:dict:remove')"
               :title="`是否确认删除字典${row.dictName}`"
               @confirm="handleDelete(row)"
             >
@@ -405,7 +409,9 @@ onMounted(() => {
 
         <div class="flex-bc mb-2">
           <span class="font-bold">字典项</span>
-          <el-button type="primary" @click="addItem">新增项</el-button>
+          <el-button v-perms="'system:dict:add'" type="primary" @click="addItem"
+            >新增项</el-button
+          >
         </div>
         <el-table :data="dictForm.items" border style="width: 100%">
           <el-table-column type="index" width="50" />
@@ -435,7 +441,12 @@ onMounted(() => {
           </el-table-column>
           <el-table-column label="操作" width="80" fixed="right">
             <template #default="{ $index }">
-              <el-button link type="danger" @click="removeItem($index)">
+              <el-button
+                v-perms="'system:dict:remove'"
+                link
+                type="danger"
+                @click="removeItem($index)"
+              >
                 删除
               </el-button>
             </template>
@@ -445,7 +456,12 @@ onMounted(() => {
 
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitForm">保存</el-button>
+        <el-button
+          v-if="hasPerms(isEdit ? 'system:dict:edit' : 'system:dict:add')"
+          type="primary"
+          @click="submitForm"
+          >保存</el-button
+        >
       </template>
     </el-dialog>
   </div>

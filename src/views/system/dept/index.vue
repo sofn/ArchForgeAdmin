@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { useDept } from "./utils/hook";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 
 import Delete from "~icons/ep/delete";
 import EditPen from "~icons/ep/edit-pen";
@@ -84,6 +85,7 @@ function onFullscreen() {
     >
       <template #buttons>
         <el-button
+          v-perms="'system:dept:add'"
           type="primary"
           :icon="useRenderIcon(AddFill)"
           @click="openDialog()"
@@ -113,6 +115,7 @@ function onFullscreen() {
         >
           <template #operation="{ row }">
             <el-button
+              v-perms="'system:dept:edit'"
               class="reset-margin"
               link
               type="primary"
@@ -123,6 +126,7 @@ function onFullscreen() {
               修改
             </el-button>
             <el-button
+              v-perms="'system:dept:add'"
               class="reset-margin"
               link
               type="primary"
@@ -133,6 +137,7 @@ function onFullscreen() {
               新增
             </el-button>
             <el-popconfirm
+              v-if="hasPerms('system:dept:remove')"
               :title="`是否确认删除部门名称为${row.name}的这条数据`"
               @confirm="handleDelete(row)"
             >

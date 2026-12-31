@@ -103,14 +103,18 @@ export const $t = (key: string) => key;
 
 export const i18n: I18n = createI18n({
   legacy: false,
-  locale:
-    storageLocal().getItem<StorageConfigs>(
-      `${responsiveStorageNameSpace()}locale`
-    )?.locale ?? "zh",
-  fallbackLocale: "en",
+  locale: "zh",
+  fallbackLocale: "zh",
   messages: localesConfigs
 });
 
 export function useI18n(app: App) {
+  // Runtime configuration and responsive storage are ready before installation.
+  // Normalize older English preferences in the configured namespace as well.
+  const locale = { locale: "zh" };
+  storageLocal().setItem(`${responsiveStorageNameSpace() ?? ""}locale`, locale);
+  if (app.config.globalProperties.$storage) {
+    app.config.globalProperties.$storage.locale = locale;
+  }
   app.use(i18n);
 }
