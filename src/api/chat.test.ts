@@ -29,6 +29,108 @@ describe("streamChatMessage SSE parsing", () => {
     vi.restoreAllMocks();
   });
 
+  it("delivers a delta before the completion frame arrives", async () => {
+    let controller: ReadableStreamDefaultController<Uint8Array>;
+    const stream = new ReadableStream<Uint8Array>({
+      start(value) {
+        controller = value;
+      }
+    });
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(stream, {
+        headers: { "Content-Type": "text/event-stream" }
+      })
+    );
+    const delta = vi.fn();
+    let completed = false;
+    const pending = streamChatMessage("session", "hello", delta).then(() => {
+      completed = true;
+    });
+    controller.enqueue(new TextEncoder().encode("event:delta\ndata:first\n\n"));
+    await vi.waitFor(() => expect(delta).toHaveBeenCalledWith("first"));
+    expect(completed).toBe(false);
+    controller.enqueue(new TextEncoder().encode("event:done\ndata:[DONE]\n\n"));
+    await pending;
+    expect(completed).toBe(true);
+  });
+
+  it("rejects error events without treating them as model text or completion", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        makeSseStream([
+          "event:delta\ndata:partial\n\nevent:error\ndata:生成失败\n\nevent:done\ndata:[DONE]\n\n"
+        ]),
+        { headers: { "Content-Type": "text/event-stream" } }
+      )
+    );
+    const delta = vi.fn();
+    await expect(streamChatMessage("session", "hello", delta)).rejects.toThrow(
+      "生成失败"
+    );
+    expect(delta.mock.calls).toEqual([["partial"]]);
+  });
+
+  it("rejects an interrupted stream and an invalid completion frame", async () => {
+    for (const wire of [
+      "event:delta\ndata:partial\n\n",
+      "event:done\ndata:wrong\n\n"
+    ]) {
+      vi.spyOn(globalThis, "fetch").mockResolvedValue(
+        new Response(makeSseStream([wire]), {
+          headers: { "Content-Type": "text/event-stream" }
+        })
+      );
+      await expect(
+        streamChatMessage("session", "hello", vi.fn())
+      ).rejects.toThrow();
+    }
+  });
+
+  it("aborts the fetch and cancels its reader when stopped", async () => {
+    const cancel = vi.fn();
+    let controller: ReadableStreamDefaultController<Uint8Array>;
+    const stream = new ReadableStream<Uint8Array>({
+      start(value) {
+        controller = value;
+      },
+      cancel
+    });
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(stream, {
+        headers: { "Content-Type": "text/event-stream" }
+      })
+    );
+    const abort = new AbortController();
+    const delta = vi.fn();
+    const pending = streamChatMessage("session", "hello", delta, abort.signal);
+    controller.enqueue(new TextEncoder().encode("event:delta\ndata:first\n\n"));
+    await vi.waitFor(() => expect(delta).toHaveBeenCalled());
+    abort.abort();
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+    expect(cancel).toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ signal: abort.signal })
+    );
+  });
+
+  it("handles CRLF split between chunks and ignores unrelated event types", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        makeSseStream([
+          "event:heartbeat\ndata:ignore\n\nevent:delta\r",
+          "\ndata:  indented\r",
+          "\n\r",
+          "\nevent:done\r\ndata:[DONE]\r\n\r\n"
+        ]),
+        { headers: { "Content-Type": "text/event-stream" } }
+      )
+    );
+    const delta = vi.fn();
+    await streamChatMessage("session", "hello", delta);
+    expect(delta.mock.calls).toEqual([["  indented"]]);
+  });
+
   it("joins all data: lines in Spring SseEmitter format and preserves leading/trailing indentation", async () => {
     const sse =
       "event:delta\n" +
@@ -55,7 +157,7 @@ describe("streamChatMessage SSE parsing", () => {
     const chunks = [
       "data:Hello ",
       "world\r\ndata:  second line\r\n\r\ndata: leading space",
-      "\r\n\r\ndata:final without trailing blank"
+      "\r\n\r\ndata:final without trailing blank\r\n\r\nevent:done\r\ndata:[DONE]"
     ];
 
     vi.spyOn(globalThis, "fetch").mockResolvedValue(

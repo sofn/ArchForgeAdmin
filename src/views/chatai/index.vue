@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onBeforeUnmount, ref } from "vue";
 import {
   createChatSession,
   getChatConfig,
@@ -17,6 +17,12 @@ const sessionId = ref("");
 const input = ref("");
 const reply = ref("");
 const sending = ref(false);
+let activeStream: AbortController | undefined;
+onBeforeUnmount(() => activeStream?.abort());
+
+function onStop() {
+  activeStream?.abort();
+}
 
 onMounted(async () => {
   const status = await getChatConfig();
@@ -26,23 +32,31 @@ onMounted(async () => {
 });
 
 async function onSend() {
-  if (!input.value.trim() || !sessionId.value) return;
+  if (sending.value || !input.value.trim() || !sessionId.value) return;
   if (!config.value?.configured) {
     message("请先在后端配置 LLM_API_KEY / LLM_PROVIDER / LLM_BASE_URL", {
       type: "warning"
     });
     return;
   }
+  const controller = new AbortController();
+  activeStream = controller;
   sending.value = true;
   reply.value = "";
   try {
-    await streamChatMessage(sessionId.value, input.value, text => {
-      reply.value += text;
-    });
+    await streamChatMessage(
+      sessionId.value,
+      input.value,
+      text => {
+        reply.value += text;
+      },
+      controller.signal
+    );
     input.value = "";
   } catch (error) {
-    message(String(error), { type: "error" });
+    if (!controller.signal.aborted) message(String(error), { type: "error" });
   } finally {
+    if (activeStream === controller) activeStream = undefined;
     sending.value = false;
   }
 }
@@ -71,6 +85,7 @@ async function onSend() {
       <el-button type="primary" :loading="sending" @click="onSend"
         >发送</el-button
       >
+      <el-button v-if="sending" @click="onStop">停止生成</el-button>
     </div>
     <el-input
       class="mt-4"
