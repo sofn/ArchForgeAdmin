@@ -173,8 +173,9 @@ onMounted(async () => {
           </div>
           <div class="flex justify-between items-start mt-3">
             <ChartBar
-              :requireData="trends.map(point => Number(point.users))"
-              :questionData="trends.map(point => Number(point.articles))"
+              :dates="trends.map(point => point.date)"
+              :userData="trends.map(point => Number(point.users))"
+              :articleData="trends.map(point => Number(point.articles))"
             />
           </div>
         </el-card>

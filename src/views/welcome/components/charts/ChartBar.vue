@@ -3,11 +3,15 @@ import { useDark, useECharts } from "@pureadmin/utils";
 import { type PropType, ref, computed, watch, nextTick } from "vue";
 
 const props = defineProps({
-  requireData: {
+  dates: {
+    type: Array as PropType<Array<string>>,
+    default: () => []
+  },
+  userData: {
     type: Array as PropType<Array<number>>,
     default: () => []
   },
-  questionData: {
+  articleData: {
     type: Array as PropType<Array<number>>,
     default: () => []
   }
@@ -41,7 +45,7 @@ watch(
         right: 0
       },
       legend: {
-        data: ["需求人数", "提问数量"],
+        data: ["用户", "文章"],
         textStyle: {
           color: "#606266",
           fontSize: "0.875rem"
@@ -51,7 +55,7 @@ watch(
       xAxis: [
         {
           type: "category",
-          data: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+          data: props.dates,
           axisLabel: {
             fontSize: "0.875rem"
           },
@@ -74,24 +78,24 @@ watch(
       ],
       series: [
         {
-          name: "需求人数",
+          name: "用户",
           type: "bar",
           barWidth: 10,
           itemStyle: {
             color: "#41b6ff",
             borderRadius: [10, 10, 0, 0]
           },
-          data: props.requireData
+          data: props.userData
         },
         {
-          name: "提问数量",
+          name: "文章",
           type: "bar",
           barWidth: 10,
           itemStyle: {
             color: "#e86033ce",
             borderRadius: [10, 10, 0, 0]
           },
-          data: props.questionData
+          data: props.articleData
         }
       ]
     });

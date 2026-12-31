@@ -23,6 +23,7 @@ import {
 } from "@/api/system";
 import { type Ref, reactive, ref, onMounted, h, toRaw, watch } from "vue";
 import { latestRequest } from "@/utils/latestRequest";
+import { hasPerms } from "@/utils/auth";
 
 export function useRole(treeRef: Ref) {
   const form = reactive({
@@ -78,20 +79,28 @@ export function useRole(treeRef: Ref) {
     },
     {
       label: "状态",
-      cellRenderer: scope => (
-        <el-switch
-          size={scope.props.size === "small" ? "small" : "default"}
-          loading={switchLoadMap.value[scope.index]?.loading}
-          v-model={scope.row.status}
-          active-value={1}
-          inactive-value={0}
-          active-text="已启用"
-          inactive-text="已停用"
-          inline-prompt
-          style={switchStyle.value}
-          onChange={() => onChange(scope as any)}
-        />
-      ),
+      cellRenderer: scope =>
+        hasPerms("system:role:edit") ? (
+          <el-switch
+            size={scope.props.size === "small" ? "small" : "default"}
+            loading={switchLoadMap.value[scope.index]?.loading}
+            v-model={scope.row.status}
+            active-value={1}
+            inactive-value={0}
+            active-text="已启用"
+            inactive-text="已停用"
+            inline-prompt
+            style={switchStyle.value}
+            onChange={() => onChange(scope as any)}
+          />
+        ) : (
+          <el-tag
+            size={scope.props.size}
+            type={scope.row.status === 1 ? "success" : "info"}
+          >
+            {scope.row.status === 1 ? "已启用" : "已停用"}
+          </el-tag>
+        ),
       minWidth: 90
     },
     {

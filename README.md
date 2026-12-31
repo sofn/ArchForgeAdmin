@@ -9,6 +9,13 @@ ArchForge **admin UI** (Vue 3.5 + Vite 8 + Element Plus 2.14 + Pinia 4 + Vue Rou
 
 Docs: [https://archforge.lesofn.com](https://archforge.lesofn.com)
 
+The admin product supports Chinese. The English README describes the project; it does not imply an English business UI.
+
+Try the [admin demo](https://admin-demo.lesofn.com) and [C-end demo](https://demo.lesofn.com).
+Public accounts: `demo`, `demo.lead`, `demo.dev`, `demo.market`; password: `demo123`.
+The shared demo accounts cannot change passwords or upload files. Data resets daily.
+Report bugs and suggestions in [GitHub Issues](https://github.com/sofn/ArchForgeAdmin/issues).
+
 ## Three-repo map
 
 ```
@@ -121,3 +128,15 @@ The unprivileged Nginx container listens on port 8080 with gzip enabled and immu
 ## License
 
 MIT. Initial UI shell derived from vue-pure-admin (MIT).
+
+## Main branch protection
+
+The reviewed policy is `.github/main-protection.json`. Its required check names match this repository's
+`Lint Code` and `Docker Image` jobs. With authenticated GitHub CLI, preview the payload using:
+
+```bash
+node scripts/protect-main.mjs
+```
+
+The script reads and preserves existing checks, review requirements and access restrictions.
+Only `node scripts/protect-main.mjs --apply` changes GitHub settings; an owner applies it after reviewing the PR.

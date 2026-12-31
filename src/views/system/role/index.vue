@@ -3,6 +3,7 @@ import { useRole } from "./utils/hook";
 import { ref, computed, nextTick, onMounted } from "vue";
 import { PureTableBar } from "@/components/RePureTableBar";
 import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { hasPerms } from "@/utils/auth";
 import {
   delay,
   subBefore,
@@ -155,6 +156,7 @@ onMounted(() => {
       >
         <template #buttons>
           <el-button
+            v-perms="'system:role:add'"
             type="primary"
             :icon="useRenderIcon(AddFill)"
             @click="openDialog()"
@@ -186,6 +188,7 @@ onMounted(() => {
           >
             <template #operation="{ row }">
               <el-button
+                v-perms="'system:role:edit'"
                 class="reset-margin"
                 link
                 type="primary"
@@ -196,6 +199,7 @@ onMounted(() => {
                 修改
               </el-button>
               <el-popconfirm
+                v-if="hasPerms('system:role:remove')"
                 :title="`是否确认删除角色名称为${row.name}的这条数据`"
                 @confirm="handleDelete(row)"
               >
@@ -212,6 +216,7 @@ onMounted(() => {
                 </template>
               </el-popconfirm>
               <el-button
+                v-perms="'system:role:edit'"
                 class="reset-margin"
                 link
                 type="primary"
@@ -222,6 +227,7 @@ onMounted(() => {
                 权限
               </el-button>
               <el-button
+                v-perms="'system:role:edit'"
                 class="reset-margin"
                 link
                 type="primary"
@@ -291,7 +297,10 @@ onMounted(() => {
                 @click="handleMenu"
               />
             </span>
-            <span :class="[iconClass, 'ml-2']">
+            <span
+              v-if="hasPerms('system:role:edit')"
+              :class="[iconClass, 'ml-2']"
+            >
               <IconifyIconOffline
                 v-tippy="{
                   content: '保存菜单权限'
@@ -374,7 +383,12 @@ onMounted(() => {
       </el-form>
       <template #footer>
         <el-button @click="dataScopeShow = false">取消</el-button>
-        <el-button type="primary" @click="handleDataScopeSave">确定</el-button>
+        <el-button
+          v-perms="'system:role:edit'"
+          type="primary"
+          @click="handleDataScopeSave"
+          >确定</el-button
+        >
       </template>
     </el-dialog>
   </div>

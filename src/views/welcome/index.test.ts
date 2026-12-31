@@ -25,7 +25,11 @@ vi.mock("@/components/ReCountTo", () => ({
   ReNormalCountTo: { template: "<span />" }
 }));
 vi.mock("./components/charts", () => ({
-  ChartBar: { template: "<div />" },
+  ChartBar: {
+    name: "ChartBar",
+    props: ["dates", "userData", "articleData"],
+    template: "<div />"
+  },
   ChartLine: { template: "<div />" }
 }));
 vi.mock("~icons/ri/group-line", () => ({ default: {} }));
@@ -99,6 +103,13 @@ describe("Welcome dashboard permission guard", () => {
 
   it("loads dashboard data when holding dashboard:view", async () => {
     hasPermsMock.mockImplementation(perm => perm === "dashboard:view");
+    getTrendsMock.mockResolvedValue({
+      code: 0,
+      data: [
+        { date: "2026-12-30", users: 4, articles: 2 },
+        { date: "2026-12-31", users: 1, articles: 3 }
+      ]
+    });
 
     const wrapper = mountWelcome();
     await flushPromises();
@@ -108,5 +119,9 @@ describe("Welcome dashboard permission guard", () => {
     expect(getActivitiesMock).toHaveBeenCalledTimes(1);
     expect(getTodoMock).toHaveBeenCalledTimes(1);
     expect(wrapper.find("[data-test='empty']").exists()).toBe(false);
+    const bar = wrapper.findComponent({ name: "ChartBar" });
+    expect(bar.props("dates")).toEqual(["2026-12-30", "2026-12-31"]);
+    expect(bar.props("userData")).toEqual([4, 1]);
+    expect(bar.props("articleData")).toEqual([2, 3]);
   });
 });
